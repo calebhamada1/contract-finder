@@ -50,11 +50,12 @@ class Digest:
     new_total: int = 0
     closing: list = field(default_factory=list)
     searches: list = field(default_factory=list)   # (name, new count, search id)
+    changes: list = field(default_factory=list)    # amendments to postings in your pipeline
     made_at: str = ""
 
     @property
     def empty(self) -> bool:
-        return not (self.new_matches or self.closing or any(n for _, n, _ in self.searches))
+        return not (self.new_matches or self.closing or self.changes or any(n for _, n, _ in self.searches))
 
     def subject(self) -> str:
         bits = []
@@ -62,6 +63,8 @@ class Digest:
             bits.append(f"{self.new_total} new match{'es' if self.new_total != 1 else ''}")
         if self.closing:
             bits.append(f"{len(self.closing)} closing this week")
+        if self.changes:
+            bits.append(f"{len(self.changes)} change{'s' if len(self.changes) != 1 else ''} to postings you track")
         hot = [o for o in self.new_matches if (o.get("fit_score") or 0) >= HOT]
         if hot:
             bits.insert(0, f"{len(hot)} excellent fit{'s' if len(hot) > 1 else ''} ({HOT}+)")
@@ -138,6 +141,8 @@ def build(company_id: int | None = None, freq: str | None = None, now: datetime 
         recs = recommendations([o["notice_id"] for o in d.new_matches], cid)
         for o in d.new_matches:
             o["ai"] = recs.get(o["notice_id"])
+    import alerts
+    d.changes = alerts.tracked_changes(cid, since=since, unseen_only=False, limit=10)
     for s in state.saved_searches(cid):
         if s.get("in_digest"):
             f = Filters(query=s["query"], types=s["filters"].get("types", []), show_ineligible=True)
@@ -202,6 +207,14 @@ def render_html(d: Digest, url: str | None = None) -> str:
         parts.append(f'<table role="presentation" width="100%" cellspacing="0" cellpadding="0">{"".join(rows)}</table>')
     else:
         parts.append(f'<p style="color:{MUTED}">Nothing in your pipeline closes in the next 7 days.</p>')
+
+    if d.changes:
+        items = "".join(f'<li style="margin-bottom:6px"><a href="{url}/detail?id={html.escape(c["link_id"])}" '
+                        f'style="color:{BLUE}">{html.escape(tidy_title(c["title"]) or "Posting")}</a><br>'
+                        f'<span style="color:{MUTED};font-size:13px">{html.escape(c["text"])}</span></li>'
+                        for c in d.changes)
+        parts.append(f'<h2 style="font-size:16px;margin:24px 0 4px">Changes to postings you\'re tracking</h2>'
+                     f'<ul style="padding-left:18px">{items}</ul>')
 
     if d.searches:
         items = "".join(f'<li><a href="{url}/search?saved={sid}" style="color:{BLUE}">{html.escape(name)}</a>: '

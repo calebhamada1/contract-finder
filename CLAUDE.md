@@ -13,7 +13,7 @@ digest. The owner is new to coding: keep code simple, commented on the *why*, an
 
 - `app.py`: navigation, logging, last-visit tracking, a last-resort error catcher around every page.
 - `views/`: one file per page: `matches.py` (dashboard), `market.py`, `postings.py`, `search.py`, `detail.py`
-  (posting page, hidden from nav), `pipeline_board.py`, `digest.py`, `profile.py`, `how_scoring.py`, `about.py`.
+  (posting page, hidden from nav), `pipeline_board.py`, `recompetes.py`, `digest.py`, `profile.py`, `how_scoring.py`, `about.py`.
 - `ui.py` (CSS, cards, badges, deadline pills, quick actions), `list_ui.py` (filter rail, chips, result lists).
 - `db.py`: schema. `SCHEMA` is v1 (never edit it); `SCHEMA_V2` and `NEW_COLUMNS` hold every later addition.
 - `sam_pull.py` (SAM.gov API, call guard via `api_calls`), `history.py` (amendments, solicitation keys).
@@ -25,6 +25,9 @@ digest. The owner is new to coding: keep code simple, commented on the *why*, an
   button, shared `api_errors()`).
 - `qa.py` (Ask tab: Haiku answers from description + attachments, quotes verified against the text,
   `posting_questions` table, shares the daily `AI_SPEND_CAP_USD`).
+- `alerts.py` (tracked-posting changes from `notice_history` joined to the pipeline, seen marker in `app_state`;
+  contracts ending soon via 3 size-banded USAspending calls through `awards.post()`, cached weekly in
+  `award_cache`). Page: `views/recompetes.py`. Tests block real HTTP in `conftest.py`.
 - `awards.py` / `awards_ui.py` (USAspending past awards, `award_cache`), `digest.py` (email digest, outbox).
 - `listing.py` (Filters -> SQL), `queries.py` (shared open/latest/biddable SQL), `codes.py` (NAICS/PSC names
   from `data/*.csv`), `clean.py` (text clean-up), `company.py`, `pipeline.py`, `state.py`, `export.py`.

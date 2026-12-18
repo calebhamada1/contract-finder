@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+import attachments
 import awards
 import daily_run
 import digest
@@ -15,7 +16,7 @@ from tests.test_awards import RAW
 
 @pytest.fixture
 def fakes(loaded_db, it_profile, monkeypatch, tmp_path):
-    calls = {"pull": [], "desc": [], "awards": [], "email": []}
+    calls = {"pull": [], "desc": [], "awards": [], "email": [], "files": []}
 
     def fake_pull(days=1, descriptions=0, max_pages=5):
         calls["pull"].append((days, max_pages))
@@ -32,6 +33,8 @@ def fakes(loaded_db, it_profile, monkeypatch, tmp_path):
     client = FakeClient()
     monkeypatch.setattr("ai_briefs._client", lambda: client)
     monkeypatch.setattr(awards, "_post", lambda url, body: calls["awards"].append(body) or RAW)
+    monkeypatch.setattr(attachments, "_download",
+                        lambda url: calls["files"].append(url) or (b"Fake attachment text " * 20, "Fake.txt", "text/plain"))
     monkeypatch.setattr(digest, "_post_json", lambda *a: calls["email"].append(a) or 200)
     monkeypatch.setattr(digest, "OUTBOX", tmp_path)
     monkeypatch.setenv("AI_BRIEFS_PER_RUN", "4")
@@ -53,7 +56,13 @@ def test_full_run_uses_each_limit(fakes, tmp_path):
         checklists = conn.execute("SELECT COUNT(*) FROM ai_results WHERE kind='checklist'").fetchone()[0]
     assert briefs == 4
     assert checklists >= 2            # the two fetched descriptions get checklists
-    assert 1 <= len(fakes["awards"]) <= 3
+    lookups = [b for b in fakes["awards"] if "award_amounts" not in b["filters"]]
+    ending = [b for b in fakes["awards"] if "award_amounts" in b["filters"]]
+    assert 1 <= len(lookups) <= 3      # past awards for top matches (USASPENDING_PER_RUN)
+    assert len(ending) == 3            # weekly "contracts ending soon" refresh: one call per size band
+    daily_run.run()
+    assert len([b for b in fakes["awards"] if "award_amounts" in b["filters"]]) == 3   # not again within a week
+    assert fakes["files"]              # attachments of top matches were "downloaded" (faked)
     assert fakes["email"] == []        # no email service set up -> never sent
     assert list(tmp_path.glob("digest-*.html"))
 

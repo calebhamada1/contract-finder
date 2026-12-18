@@ -26,6 +26,12 @@ def temp_db(tmp_path, monkeypatch):
     # Keep network-using code from finding real keys during tests.
     monkeypatch.setenv("SAM_API_KEY", "test-key-not-real")
     monkeypatch.setenv("ANTHROPIC_API_KEY", "test-key-not-real")
+
+    # No test may use the internet: any real HTTP request fails loudly. Tests fake the services
+    # one level up (sam_pull.http_get, awards._post, attachments._download, the Anthropic client).
+    def no_network(*args, **kwargs):
+        raise RuntimeError("A test tried to use the internet. Fake the call instead.")
+    monkeypatch.setattr("urllib.request.urlopen", no_network)
     db.init_db()
     return path
 

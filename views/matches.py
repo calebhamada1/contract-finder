@@ -10,6 +10,7 @@ from collections import Counter
 import plotly.graph_objects as go
 import streamlit as st
 
+import alerts
 import state
 from company import STATES, load_profile
 from db import get_conn
@@ -73,6 +74,20 @@ elif not prev_visit:
     st.markdown('<div class="cf-banner">Welcome! Here are the best fits for your company right now.</div>',
                 unsafe_allow_html=True)
 
+# Changes to postings in your pipeline (amendments, moved deadlines...) until you mark them seen.
+changes = alerts.tracked_changes(cid)
+if changes:
+    with st.container(border=True, key="tracked_changes"):
+        st.markdown(f"**:material/notifications_active: Changes to postings you're tracking ({len(changes)})**")
+        for c in changes[:8]:
+            st.markdown(f'<div class="cf-mini"><a class="cf-title" href="detail?id={c["link_id"]}" target="_self">'
+                        f'{html.escape(tidy_title(c["title"])[:80])}</a>'
+                        f'<div class="cf-meta">{html.escape(c["text"])} · {html.escape(ago(c["changed_at"]))}</div></div>',
+                        unsafe_allow_html=True)
+        if st.button("Mark as seen", icon=":material/done_all:", type="tertiary", key="changes_seen"):
+            alerts.mark_seen(cid)
+            st.rerun()
+
 # ---- Number tiles --------------------------------------------------------------
 saved = statuses_for(cid)
 active_count = sum(1 for s in saved.values() if s in ACTIVE)
@@ -117,6 +132,17 @@ with right:
             f"<div><b>{counts.get(s, 0)}</b><span>{s}</span></div>" for s in ACTIVE) + "</div>",
             unsafe_allow_html=True)
         st.page_link("views/pipeline_board.py", label="Open the pipeline board", icon=":material/view_kanban:")
+
+    ending = alerts.cached_recompetes(profile)   # saved list only; the page or daily job refreshes it
+    if ending and ending["items"]:
+        st.write("")
+        section("Contracts ending soon", len(ending["items"]))
+        with st.container(border=True):
+            for e in ending["items"][:3]:
+                st.markdown(f'<div class="cf-mini"><b>{html.escape(e["incumbent"][:40])}</b> · '
+                            f'${e["amount"] / 1e6:,.1f}M<div class="cf-meta">{html.escape(e["agency"][:40])} · '
+                            f'ends {e["end"]}</div></div>', unsafe_allow_html=True)
+            st.page_link("views/recompetes.py", label="See contracts ending soon", icon=":material/event_repeat:")
 
     searches = state.saved_searches(cid)
     if searches:

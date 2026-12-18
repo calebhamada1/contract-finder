@@ -29,6 +29,8 @@ pages = {
     ],
     "Business development": [
         st.Page("views/pipeline_board.py", title="Pipeline", icon=":material/view_kanban:"),
+        st.Page("views/recompetes.py", title="Contracts Ending Soon", icon=":material/event_repeat:",
+                url_path="ending_soon"),
         st.Page("views/digest.py", title="Email Digest", icon=":material/mail:", url_path="digest"),
     ],
     "Settings": [

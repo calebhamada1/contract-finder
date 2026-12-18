@@ -150,14 +150,26 @@ def _has_description(notice_id: str) -> bool:
     return bool(row and row[0])
 
 
-@step("Step 6: past awards from USAspending for the top matches")
+@step("Step 6: past awards and contracts ending soon (USAspending)")
 def awards_step() -> bool:
     import awards
     out = awards.prefetch(top_matches(30), _setting("USASPENDING_PER_RUN", DEFAULT_AWARDS))
     print(f"  {out['looked_up']} looked up, {out['already_saved']} already saved")
     for e in out["errors"]:
         print(f"  {e}")
-    return not out["errors"]
+    # Contracts ending soon in your codes: refreshed once a week (3 lookups).
+    import alerts
+    from company import load_profile
+    profile = load_profile()
+    ok = not out["errors"]
+    if profile and profile.get("naics_codes") and not alerts.is_fresh(alerts.cached_recompetes(profile)):
+        try:
+            r = alerts.recompetes(profile)
+            print(f"  contracts ending soon: {len(r['items'])} (refreshed)")
+        except awards.AwardsError as e:
+            print(f"  contracts ending soon: {e}")
+            ok = False
+    return ok
 
 
 @step("Step 7: email digest")

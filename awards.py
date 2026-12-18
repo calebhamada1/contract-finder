@@ -146,13 +146,19 @@ def _post(url: str, body: dict) -> dict:
 
 
 def _call(q: dict) -> dict:
+    return post(request_body(q), "awards")
+
+
+def post(body: dict, kind: str) -> dict:
+    """One guarded USAspending search: checks the daily limit, logs the call, turns errors into AwardsError."""
     if calls_today() >= daily_limit():
         raise AwardsError(f"Today's USAspending lookup limit ({daily_limit()}) is used up. Try again tomorrow, "
                           "or raise USASPENDING_DAILY_CALL_LIMIT in .env.")
     with get_conn() as conn:
-        conn.execute("INSERT INTO api_calls (service, kind) VALUES ('usaspending', 'awards')")
+        conn.execute("INSERT INTO api_calls (service, kind) VALUES ('usaspending', ?)", (kind,))
+    q = body.get("filters", {})
     try:
-        return _post(API, request_body(q))
+        return _post(API, body)
     except urllib.error.HTTPError as e:
         log.warning("USAspending HTTP %s for %s", e.code, q)
         raise AwardsError(f"USAspending.gov answered with an error ({e.code}). Try again later.") from e
