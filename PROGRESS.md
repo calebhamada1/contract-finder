@@ -14,7 +14,7 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 | 6. Past awards (USAspending) | done (123 tests) |
 | 7. Daily digest | done (132 tests) |
 | 8. Launch prep (daily_run, README, CLAUDE.md, DEPLOY.md) | done (137 tests) |
-| MORNING_REPORT.md | in progress |
+| MORNING_REPORT.md | written 03:15 (updated if more is added) |
 
 ## Decisions
 
