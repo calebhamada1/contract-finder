@@ -15,6 +15,7 @@ import streamlit as st
 import history as amendments  # "history" is taken by pipeline.history below
 import ai_briefs
 import attachments
+import qa
 from ai import SummaryError, saved_summary, summarize
 from clean import department_name, dollar_amounts, money
 from codes import naics_label, notice_help, notice_label, psc_label, set_aside_name
@@ -233,6 +234,35 @@ def safe_label(text: str) -> str:
     return re.sub(r"[\[\]*_`#<>|~]", " ", text or "").strip() or "Attachment"
 
 
+SUGGESTED_QUESTIONS = ["What certifications or registrations are required?", "How and where do I submit?",
+                       "Is there a site visit or a deadline for questions?"]
+
+
+def md_safe(text: str) -> str:
+    """Streamlit markdown reads $...$ as math; escape dollar signs in AI text (it's full of prices)."""
+    return (text or "").replace("$", "\\$")
+
+
+def local_time(stamp: str) -> str:
+    """Database times are UTC; show them in the computer's own time zone, like "Dec 18, 11:44 AM"."""
+    try:
+        dt = datetime.fromisoformat(stamp).replace(tzinfo=timezone.utc).astimezone()
+    except (TypeError, ValueError):
+        return stamp or ""
+    return dt.strftime("%b %d, %I:%M %p").replace(" 0", " ")
+
+
+def run_question(question: str) -> None:
+    try:
+        with st.spinner("Claude is reading the posting and its attachments..."):
+            qa.ask(opp, question)
+        st.rerun()
+    except qa.QuestionError as e:
+        st.warning(str(e))
+    except SummaryError as e:
+        st.error(str(e))
+
+
 files_read = attachments.saved(notice_id)
 n_files_read = sum(1 for f in files_read if f["status"] == "read" and f["text"])
 
@@ -251,8 +281,10 @@ def run_summary() -> None:
 files = raw.get("resourceLinks") or []
 with main:
     n_items = len(checklist["items"]) if checklist else 0
-    t_over, t_check, t_desc, t_files, t_hist, t_awards = st.tabs(
-        ["Overview", f"Checklist ({n_items})" if checklist else "Checklist", "Description",
+    asked = qa.history(notice_id)
+    t_over, t_check, t_ask, t_desc, t_files, t_hist, t_awards = st.tabs(
+        ["Overview", f"Checklist ({n_items})" if checklist else "Checklist",
+         f"Ask ({len(asked)})" if asked else "Ask", "Description",
          f"Attachments ({len(files)})", f"History ({len(changes)})", "Award history"])
 
     with t_over:
@@ -364,6 +396,47 @@ with main:
         else:
             st.markdown('<div class="cf-empty">The checklist is made from the full description and attachments. '
                         'Fetch the description or read the attachments first.</div>', unsafe_allow_html=True)
+
+    with t_ask:
+        has_text = (description and description != NO_DESCRIPTION) or n_files_read
+        st.caption("Ask anything about this posting. Claude answers only from the description and the attachments "
+                   "you've read, and quotes where it found the answer. About half a cent a question.")
+        if not has_text:
+            st.markdown('<div class="cf-empty">There\'s nothing to read yet. Fetch the description or read the '
+                        'attachments first.</div>', unsafe_allow_html=True)
+        else:
+            if files and not n_files_read:
+                st.caption(":material/lightbulb: Read the attachments first (Attachments tab): that's where most "
+                           "requirements are.")
+            with st.form("ask_form", clear_on_submit=True, border=False):
+                question = st.text_input("Your question", max_chars=qa.MAX_QUESTION_CHARS,
+                                         placeholder="Do they need a security clearance? Can I subcontract?")
+                if st.form_submit_button("Ask", icon=":material/auto_awesome:", type="primary"):
+                    run_question(question)
+            if not asked:
+                st.caption("Or try one of these:")
+                for i, sq in enumerate(SUGGESTED_QUESTIONS):
+                    if st.button(sq, key=f"ask_suggest_{i}", type="tertiary", icon=":material/chat:"):
+                        run_question(sq)
+        for item in asked:
+            with st.container(border=True):
+                st.markdown(f"**{md_safe(item['question'])}**")
+                st.markdown(md_safe(item["answer"]))
+                for q in item.get("quotes", []):
+                    if q["verified"]:
+                        st.markdown(f":green[:material/verified:] *\u201c{md_safe(q['quote'])}\u201d*  \n"
+                                    f":gray[Found in {md_safe(safe_label(q['source']))}]")
+                    else:
+                        st.markdown(f":orange[:material/help:] *\u201c{md_safe(q['quote'])}\u201d*  \n"
+                                    f":orange[Couldn't find this exact text in {md_safe(safe_label(q['source']))}; "
+                                    "check it before relying on it.]")
+                n_src = len(item.get("sources", []))
+                c1, c2 = st.columns([5, 1], vertical_alignment="center")
+                c1.caption(f"AI-written by {item['model']} from {n_src} source{'s' if n_src != 1 else ''} "
+                           f"(description and attachments) · {local_time(item['at'])}")
+                if c2.button("Delete", key=f"qa_del_{item['id']}", type="tertiary", icon=":material/delete:"):
+                    qa.forget(item["id"])
+                    st.rerun()
 
     with t_desc:
         if description:

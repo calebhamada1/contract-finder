@@ -23,6 +23,8 @@ digest. The owner is new to coding: keep code simple, commented on the *why*, an
 - `ai_briefs.py` (Haiku briefs + checklists from the posting and attachment text, `ai_results` cache keyed by
   prompt version + files read, spend cap), `ai.py` (Opus detailed summary
   button, shared `api_errors()`).
+- `qa.py` (Ask tab: Haiku answers from description + attachments, quotes verified against the text,
+  `posting_questions` table, shares the daily `AI_SPEND_CAP_USD`).
 - `awards.py` / `awards_ui.py` (USAspending past awards, `award_cache`), `digest.py` (email digest, outbox).
 - `listing.py` (Filters -> SQL), `queries.py` (shared open/latest/biddable SQL), `codes.py` (NAICS/PSC names
   from `data/*.csv`), `clean.py` (text clean-up), `company.py`, `pipeline.py`, `state.py`, `export.py`.
@@ -67,5 +69,5 @@ After editing shared modules (`ui.py`), restart the Streamlit server; it doesn't
 
 Steps 1-8 of `OVERNIGHT_PROMPT.md` are done on branch `overnight-build` (see `PROGRESS.md` and
 `MORNING_REPORT.md`). Not done / later: Entity API UEI fill, agency forecasts,
-posting Q&A chat, real per-user unsubscribe (needs accounts), and a Next.js front end for drag-and-drop
+real per-user unsubscribe (needs accounts), and a Next.js front end for drag-and-drop
 and instant filtering.

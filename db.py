@@ -197,6 +197,20 @@ CREATE TABLE IF NOT EXISTS attachments (      -- text read from a posting's atta
 );
 CREATE INDEX IF NOT EXISTS idx_attachments_notice ON attachments(notice_id);
 
+CREATE TABLE IF NOT EXISTS posting_questions (  -- "Ask" tab: questions about a posting and Claude's answers (qa.py)
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    notice_id      TEXT NOT NULL,
+    question       TEXT NOT NULL,
+    result         TEXT NOT NULL,                 -- JSON: answer, found, quotes (each checked against the text)
+    model          TEXT,
+    prompt_version TEXT,
+    input_tokens   INTEGER,
+    output_tokens  INTEGER,
+    cost_usd       REAL,
+    created_at     TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_questions_notice ON posting_questions(notice_id);
+
 CREATE TABLE IF NOT EXISTS app_feedback (     -- notes from the "Send feedback" button, kept on this computer
     id   INTEGER PRIMARY KEY AUTOINCREMENT,
     page TEXT,

@@ -19,6 +19,9 @@ you a short digest.
 - **Posting page:** fit score with reasons, deadline countdown, key facts, an **AI bid / no-bid** with reasons
   from a fixed checklist, a **requirements checklist** you can tick off, amendment history, and **award
   history** (who won similar contracts in the last 3 years).
+- **Ask a posting anything:** type a question ("Do I need a clearance?") and Claude answers from the
+  posting and its attachments, with exact quotes. The app checks every quote really appears in the file it
+  names, and flags any it can't find.
 - **Pipeline:** track what you're pursuing (Interested -> Pending -> Bidding -> Won/Lost) with owner, due date
   and notes.
 - **Email Digest:** daily or weekly email of your best new matches and pipeline deadlines (saved to `outbox/`
@@ -147,6 +150,7 @@ The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder d
 | `sam_pull.py`, `history.py` | SAM.gov pulls, the call guard, amendment history |
 | `scoring.py`, `feedback.py` | Fit scores and learning from your clicks |
 | `attachments.py` | Downloads attachments and reads PDF / Word text |
+| `qa.py` | "Ask" tab: questions answered from the posting, with checked quotes |
 | `ai_briefs.py`, `ai.py` | Claude: quick briefs (Haiku) and detailed summaries (Opus) |
 | `awards.py`, `awards_ui.py` | Past awards from USAspending |
 | `digest.py` | The email digest |
@@ -159,7 +163,6 @@ The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder d
 
 - SAM.gov Entity API to fill in the profile from your UEI
 - Agency procurement forecasts
-- "Ask this posting a question" chat
 - Draft a capability statement / sources-sought response
 - Accounts for teams, so the digest and pipeline are per person
 - A custom front end (Next.js) for drag-and-drop pipeline and instant filtering
