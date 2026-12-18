@@ -1,7 +1,8 @@
 """Email Digest: preview the daily or weekly email, choose how often, and see saved copies."""
 
+import base64
+
 import streamlit as st
-import streamlit.components.v1 as components
 
 import digest
 import state
@@ -47,7 +48,10 @@ with st.container(border=True):
 st.markdown(f"##### Preview · {d.subject()}")
 st.caption("This is what the next digest would look like right now. New = first seen since the last digest "
            f"(at most {digest.FREQUENCIES[d.frequency]} day{'s' if d.frequency == 'weekly' else ''} back).")
-components.html(digest.render_html(d), height=720, scrolling=True)
+# Shown from a data: URL so the preview runs in its own sealed-off page: even though every title and AI note
+# is escaped, outside text never shares the app's origin. (st.iframe replaces the retired components.html.)
+preview = base64.b64encode(digest.render_html(d).encode("utf-8")).decode("ascii")
+st.iframe(f"data:text/html;charset=utf-8;base64,{preview}", height=720)
 
 if st.button("Save this digest to the outbox", icon=":material/outbox:"):
     path = digest.write_outbox(d, digest.render_html(d))
