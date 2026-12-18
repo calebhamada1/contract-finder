@@ -126,7 +126,49 @@ Facts about the data you can rely on:
 - **Done when** scoring tests cover each part, including an IT test company and a machine-shop test company getting sensible, different results on the same fixtures.
 
 ### Step 4: Phase 3, screens that feel professional
-Polish the existing pages with `ui.py`; don't start over.
+Polish the existing pages with `ui.py`; don't start over. **This step matters as much as the data work.** I want the site to look, flow and feel like a polished product (HigherGov, Linear, a good job board), not a student project. Use the patterns those sites share (below), but build our own versions: never copy another site's name, logo, colors, text or exact layout.
+
+**Patterns to use (common across good products):**
+1. **One home dashboard** ("Today's Matches" becomes the overview):
+   - number tiles at the top
+   - your top 5 matches
+   - "Closing this week"
+   - pipeline counts
+   - a small version of the heat map that links to Market Map
+   - "12 new since your last visit"
+
+   Someone should understand their day in 5 seconds.
+2. **Filter sidebar on list pages:**
+   - filters sit in a left rail (`st.sidebar` inside the page) instead of stacked rows above the results
+   - the active filters show as removable chips above the results, with "Clear all"
+   - a results header: "Showing 1–25 of 312 · Sort by"
+3. **Quick actions on every card:** Save, Not for me, Open. One click each, with a `st.toast` confirming it. No page jumps.
+4. **"New" and "Updated" badges** on postings that arrived or changed since the user's last visit (store the last-visit time).
+5. **Posting page in two columns:**
+   - main content on the left: summary, description, attachments, history, in `st.tabs`: Overview · Description · Attachments · History · Award history
+   - a right rail with the score, key facts, deadline countdown and the action buttons
+   - a "← Back to matches" link at the top
+6. **Profile setup as a guided first-run flow:** 3–4 short steps (what you do → codes → certifications → locations). **NAICS and PSC pickers search by name**: typing "machine" shows "332710 Machine Shops". Nobody knows their codes by heart, so this is the biggest usability win. Use the `data/` lookups from Step 2.
+7. **Saved searches work like alerts:** each shows a count of new results since last viewed, and can be included in the digest.
+8. **Pipeline as a board:** one column per active stage with counts, compact cards, a status picker on each card (real drag-and-drop isn't practical in Streamlit), and "Closing this week" pinned at the top.
+9. **Feedback everywhere:** spinners on anything slow, toasts on every action, friendly empty states that say what to do next ("No matches yet. Add keywords to your profile →").
+10. **Consistent formatting:** relative times ("posted 2 days ago"), `$1.2M`-style amounts, the same badge colors and spacing on every page, and no ALL-CAPS text from SAM.gov.
+
+**Design review loop (required for every page you touch):**
+- open it in the browser on port 8766
+- screenshot it at desktop width (about 1280 px) and phone width (375 px)
+- fix anything that fails this checklist:
+  - nothing cut off, overlapping or wrapping badly
+  - the most important thing on the page is the most visible
+  - every action gives feedback
+  - empty and error states look intentional
+  - it matches the other pages
+
+Note in `PROGRESS.md` what you checked.
+
+**Streamlit's limits:** if something on this list can't be done well in Streamlit (true drag-and-drop, sticky panels, instant filtering without reloads), build the best simple version and add the ideal version to a "Needs a custom front end (Next.js)" list in `MORNING_REPORT.md`. Don't spend hours fighting the framework.
+
+**Also do:**
 - **Lists:**
   - filters: NAICS, PSC, set-aside, agency, state, notice type, posted date, deadline, score
   - sort: best fit, newest, deadline soonest
@@ -141,7 +183,7 @@ Polish the existing pages with `ui.py`; don't start over.
 - **Trust:** a footer on every page ("Data from SAM.gov · last updated <time> · Not a government website"), links back to the official source, a **"How the score works"** page and an **About** page.
 - **Speed:** pages only read from the database. Add indexes on deadline, NAICS, PSC, solicitation number and fit score. Aim for under 2 seconds.
 - **Mobile:** check at a 375 px width that nothing overflows or breaks.
-- **Done when** the smoke test passes and you've looked at each page in the browser (port 8766) and fixed anything that looks off: label collisions, cut-off text, empty states.
+- **Done when** the smoke test passes, the 10 patterns above are in place (or listed as Next.js items), and every page has passed the design review loop at both widths.
 
 ### Step 5: Phase 4, AI features (Haiku, within the cap)
 - Store results in an `ai_results` table keyed by notice ID + kind + model + prompt version.
