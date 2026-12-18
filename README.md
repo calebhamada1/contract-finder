@@ -1,32 +1,160 @@
 # Contract Finder
 
-Pulls new federal contract postings from SAM.gov every day, scores each one against your
-company profile, and writes AI summaries of the best matches. See PLAN.md for the design.
+**Find the federal contracts worth your time, without reading every SAM.gov posting.**
 
-## Setup (once)
-1. `python -m pip install -r requirements.txt`
-2. Copy `.env.example` to `.env` and fill in `SAM_API_KEY` and `ANTHROPIC_API_KEY`.
+Every day the U.S. government posts thousands of contract opportunities on SAM.gov. A small
+company can't read them all, and the site's search doesn't know what *your* company does or
+which postings you can actually win. Contract Finder pulls the new postings every morning,
+scores each one against your company profile, explains the score in plain words, writes a
+quick AI bid / no-bid note for the best ones, shows who won similar work before, and emails
+you a short digest.
 
-## Everyday use
-- **Website:** `python -m streamlit run app.py --server.port 8765`, then open http://localhost:8765
-- **Daily job (automatic):** Windows Task Scheduler runs `daily_run.py` at 7:00 AM as
-  "Contract Finder daily pull". It catches up if the computer was off. Check `logs/daily.log`.
-- **Daily job by hand:** `python daily_run.py --console`
+> Screenshots: _placeholder. Add `docs/dashboard.png`, `docs/posting.png` and `docs/digest.png` here._
 
-## Other commands
+## What you can do
+
+- **Today's Matches:** a dashboard with your top 5, what's new since your last visit, what closes this week.
+- **All Postings / Search:** filters (industry, product code, set-aside, agency, state, type, dates), chips you
+  can remove, saved searches that work like alerts, CSV export.
+- **Posting page:** fit score with reasons, deadline countdown, key facts, an **AI bid / no-bid** with reasons
+  from a fixed checklist, a **requirements checklist** you can tick off, amendment history, and **award
+  history** (who won similar contracts in the last 3 years).
+- **Pipeline:** track what you're pursuing (Interested -> Pending -> Bidding -> Won/Lost) with owner, due date
+  and notes.
+- **Email Digest:** daily or weekly email of your best new matches and pipeline deadlines (saved to `outbox/`
+  until you set up an email service).
+
+## How it works
+
+```mermaid
+flowchart LR
+    subgraph Daily job ["daily_run.py (7:00 AM, Windows Task Scheduler)"]
+        P[1. Pull new postings] --> S[2. Score]
+        S --> D[3. Fetch full text<br/>for top matches]
+        D --> A[4. AI briefs<br/>Claude Haiku]
+        A --> W[5. Past awards]
+        W --> G[6. Digest]
+    end
+    SAM[(SAM.gov API)] --> P
+    SAM --> D
+    CL[(Claude API)] --> A
+    USA[(USAspending API)] --> W
+    P & S & D & A & W --> DB[(SQLite<br/>contract_finder.db)]
+    G --> OUT[outbox/ HTML<br/>or email]
+    DB --> UI[Streamlit website<br/>app.py + views/]
+    UI -- buttons --> CL
+    UI -- buttons --> USA
+```
+
+1. **Pull** (`sam_pull.py`): asks SAM.gov for postings from the last day (or catches up if the computer was
+   off). Every SAM.gov call is counted, and the job stops before the daily limit (`SAM_DAILY_CALL_LIMIT`, 8).
+   Amendments are linked to the original posting so you see what changed (`history.py`).
+2. **Score** (`scoring.py`): compares each posting with your profile and gives 0-100 with reasons.
+3. **Descriptions:** fetches the full text for the day's top matches only (`DESCRIPTIONS_PER_RUN`, 5).
+4. **AI briefs** (`ai_briefs.py`): Claude Haiku reads the saved posting and writes a short summary, key facts,
+   and a bid / no-bid with reasons; plus a requirements checklist when the full text is saved. Results are
+   cached in the database, and a spend cap (`AI_SPEND_CAP_USD`, $2.00 per run) stops it before it can go over.
+   Tonight's 50 briefs cost $0.03.
+5. **Past awards** (`awards.py`): looks up contracts from the last 3 years with the same industry code at the
+   same agency on USAspending.gov, and turns them into a competition signal.
+6. **Digest** (`digest.py`): builds the email and saves it to `outbox/`; sends it only if an email key is set.
+
+Each step has its own error handling, so if SAM.gov is down the AI and digest steps still run on what's saved.
+
+## How the score works
+
+Six parts add up to 100:
+
+| Part | Points | What earns them |
+|---|---|---|
+| Industry code (NAICS) | 30 | Same 6-digit code as one of yours; partial credit for the same family |
+| Product/service code (PSC) | 15 | Matches the product/service codes in your profile |
+| Keywords and processes | 25 | Your capability words and processes (e.g. "CNC machining") in the title and text |
+| Set-aside | 15 | Set aside for a certification you hold (open competition gets 8) |
+| Location | 10 | In a state you work in |
+| Time left | 5 | Enough days to respond |
+
+Then adjustments: a boost of up to +10 for manufacturers on parts buys, minus points for requirements you
+don't meet (security clearance, quality certifications, size), and up to +/-10 learned from your
+"Interested" / "Not for me" clicks. Caps keep bad fits low (deadline passed 0, not eligible 15, no code or
+keyword fit 20, sole-source 25). The site's **How the score works** page explains it with examples.
+
+## Run it
+
+You need Python 3.10 or newer and a free SAM.gov API key.
+
+```powershell
+python -m pip install -r requirements.txt
+copy .env.example .env        # then paste your keys into .env
+python -m streamlit run app.py --server.port 8765
+```
+
+Open http://localhost:8765. The first time, the guided setup asks about your company (about two minutes).
+
 | Command | What it does |
 |---|---|
-| `python sam_pull.py --days 3` | Pull postings from the last 3 days (about 3 SAM.gov API calls per 2,000 postings) |
+| `python daily_run.py --console` | Run the whole daily job now and print what happens |
+| `python daily_run.py --backfill` | Same, but pull the last 90 days (uses more SAM.gov calls, still within the limit) |
+| `python sam_pull.py --days 3` | Only pull postings from the last 3 days |
 | `python scoring.py` | Re-score every posting against the profile |
-| `python ai.py --top 5` | AI-summarize the 5 best unsummarized matches (a few cents each) |
+| `python ai_briefs.py --top 50` | AI briefs for the top 50 matches (about $0.03 with Haiku) |
+| `python ai.py --top 5` | Detailed AI summaries (Opus) for the top 5 (a few cents each) |
+| `python -m pytest -q` | Run the tests (no real API calls) |
 
-## Turning off the daily job
-In PowerShell: `Unregister-ScheduledTask -TaskName "Contract Finder daily pull"`
-(or open Task Scheduler and delete it).
+The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder daily pull" ->
+`run_daily.bat`) and writes to `logs/daily.log`. To turn it off:
+`Unregister-ScheduledTask -TaskName "Contract Finder daily pull"`.
+
+### Settings (`.env`)
+
+| Setting | Default | What it does |
+|---|---|---|
+| `SAM_API_KEY` | (required) | Your SAM.gov public API key |
+| `ANTHROPIC_API_KEY` | | Claude API key (or run `ant auth login` on this computer) |
+| `SAM_DAILY_CALL_LIMIT` | 8 | Most SAM.gov calls per day (pull pages + description fetches) |
+| `DESCRIPTIONS_PER_RUN` | 5 | Full texts the daily job fetches for the top matches |
+| `AI_MODEL` | `claude-haiku-5-5` | Model for AI briefs |
+| `AI_SPEND_CAP_USD` | 2.00 | Most one run of AI briefs may spend |
+| `AI_BRIEFS_PER_RUN` | 25 | Postings the daily job briefs |
+| `USASPENDING_PER_RUN` | 5 | Award-history lookups the daily job makes |
+| `USASPENDING_DAILY_CALL_LIMIT` | 40 | Most USAspending calls per day |
+| `AWARDS_CACHE_DAYS` | 14 | How long a past-awards lookup is reused |
+| `RESEND_API_KEY` / `SENDGRID_API_KEY` | | Email service for the digest (off when empty) |
+| `DIGEST_TO` / `DIGEST_FROM` | | Who gets the digest, and the sender address |
+| `APP_URL` | `http://localhost:8765` | Your site's address, for links in the digest |
+
+## Data sources
+
+- **Contract postings:** [SAM.gov Get Opportunities API](https://open.gsa.gov/api/get-opportunities-public-api/)
+  (free key, about 10 calls a day on a basic key).
+- **Past awards and code names:** [USAspending.gov API](https://api.usaspending.gov) (free, no key).
+- **AI briefs and summaries:** [Claude](https://www.anthropic.com/claude) by Anthropic. Always labeled as
+  AI-written, with a link to the posting.
 
 ## Files
-- `app.py` and `views/`: the website pages
-- `db.py`: database tables (`contract_finder.db`)
-- `sam_pull.py`: SAM.gov API; `scoring.py`: fit scores; `ai.py`: Claude summaries
-- `company.py`: profile; `pipeline.py`: pipeline tracking; `ui.py`: shared display code
-- `daily_run.py` / `run_daily.bat`: the daily job
+
+| File | What's in it |
+|---|---|
+| `app.py`, `views/` | The website: one file per page |
+| `ui.py`, `list_ui.py` | Shared look and building blocks (cards, badges, filter rail) |
+| `db.py` | Database tables; `init_db()` upgrades an older database safely |
+| `sam_pull.py`, `history.py` | SAM.gov pulls, the call guard, amendment history |
+| `scoring.py`, `feedback.py` | Fit scores and learning from your clicks |
+| `ai_briefs.py`, `ai.py` | Claude: quick briefs (Haiku) and detailed summaries (Opus) |
+| `awards.py`, `awards_ui.py` | Past awards from USAspending |
+| `digest.py` | The email digest |
+| `listing.py`, `queries.py`, `codes.py`, `clean.py` | Filters, shared SQL, code names, text clean-up |
+| `company.py`, `pipeline.py`, `state.py`, `export.py` | Profile, pipeline, small settings, CSV export |
+| `daily_run.py`, `run_daily.bat` | The daily job |
+| `tests/` | Tests with saved fixtures; they never call a real API |
+
+## Roadmap
+
+- Read attachment PDFs for the requirements checklist
+- SAM.gov Entity API to fill in the profile from your UEI
+- Agency procurement forecasts
+- "Ask this posting a question" chat
+- Draft a capability statement / sources-sought response
+- Instant alert for scores over 90; calendar (.ics) export of deadlines
+- Accounts for teams, so the digest and pipeline are per person
+- A custom front end (Next.js) for drag-and-drop pipeline and instant filtering

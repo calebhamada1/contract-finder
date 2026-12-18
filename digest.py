@@ -8,7 +8,7 @@ Sending is OFF unless you add an email service key to .env:
   RESEND_API_KEY   (resend.com)   or   SENDGRID_API_KEY (sendgrid.com)
   DIGEST_TO        where to send it, e.g. you@yourcompany.com
   DIGEST_FROM      the sender address your email service allows
-  APP_URL          the address of your Contract Finder site, for links (default http://localhost:8501)
+  APP_URL          the address of your Contract Finder site, for links (default http://localhost:8765)
 Without a key and DIGEST_TO, the digest is only saved to outbox/.
 """
 
@@ -37,7 +37,7 @@ OUTBOX = Path(__file__).parent / "outbox"
 MATCH = 50
 MAX_NEW = 10
 FREQUENCIES = {"daily": 1, "weekly": 7}
-DEFAULT_APP_URL = "http://localhost:8501"
+DEFAULT_APP_URL = "http://localhost:8765"
 
 
 @dataclass

@@ -13,8 +13,8 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 | 5. AI features (Haiku, cap) | done (108 tests) |
 | 6. Past awards (USAspending) | done (123 tests) |
 | 7. Daily digest | done (132 tests) |
-| 8. Launch prep (daily_run, README, CLAUDE.md, DEPLOY.md) | in progress |
-| MORNING_REPORT.md | todo |
+| 8. Launch prep (daily_run, README, CLAUDE.md, DEPLOY.md) | done (137 tests) |
+| MORNING_REPORT.md | in progress |
 
 ## Decisions
 
@@ -57,6 +57,12 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 - Sending: Resend or SendGrid via plain HTTPS, only when a key AND DIGEST_TO are in .env. Neither is set tonight, so nothing can send. Daily = once a day; weekly = Mondays or after 7 days. Frequency, on/off and last-built time live in app_state.
 - Unsubscribe is a placeholder: the link opens /digest?unsubscribe=1, which turns the digest off for this install. Real per-person unsubscribe needs user accounts.
 - New "Email Digest" page under Business development with on/off, daily/weekly, live preview (iframe), save to outbox, and saved copies.
+- Step 8: daily_run.py is now six steps (pull, score, descriptions for top matches, AI briefs, award prefetch, digest), each wrapped so a failure prints FAILED and the next step still runs. Same command and same run_daily.bat.
+- `--summaries` (Opus detailed summaries) now defaults to 0 and only runs on postings whose text is already saved, so the batch never triggers a SAM description fetch (section 4). Quick Haiku briefs always run (AI_BRIEFS_PER_RUN=25).
+- `--backfill` pulls 90 days with max pages = today's remaining SAM calls minus DESCRIPTIONS_PER_RUN (at least 1); the guard still stops it at the limit. A partial backfill gets the newest postings; run it on a few days for full coverage.
+- Checked steps 2, 4, 5, 6 for real on the workspace DB (03:08): 2,194 scored, 26 briefs already cached (0 AI calls), 5 award lookups, digest saved to outbox/. Steps 1 and 3 were not run for real (they need SAM.gov calls); they're covered by tests with fakes.
+- CSV export and the usage counter were done in Step 4 (export.py, state.count/usage_summary).
+- README rewritten (pitch, screenshots placeholder, Mermaid diagram, scoring, run, settings, data sources, roadmap); CLAUDE.md and DEPLOY.md added; .env.example lists every new setting.
 - Known nit: Haiku sometimes writes filler lines like "Quantity is not stated." Fix later with a prompt tweak (bump to brief-v2; that re-briefs postings once).
 
 ## Score weights (Step 3)
@@ -73,10 +79,11 @@ Caps kept from v1: deadline passed 0, not eligible 15, no NAICS/PSC/keyword fit 
 
 ## USAspending calls used
 
-18 so far
+23 so far
 - 11 in Step 2 (reference data: NAICS search by vowel x5 + 1 probe, PSC tree x1, 4 refetches to cache per-letter files)
 - 2 in Step 6 probes (toptier agency list, one award search saved as tests/fixtures/awards_541511_va.json)
 - 5 in Step 6 real prefetch for the top matches (all returned results; agency filter confirmed working)
+- 5 in Step 8 real daily-job check (award prefetch step)
 
 ## AI spend
 
