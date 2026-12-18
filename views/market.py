@@ -4,9 +4,11 @@ from datetime import date, timedelta
 import plotly.graph_objects as go
 import streamlit as st
 
+from clean import department_name
 from company import STATES, load_profile
 from db import get_conn
 from pipeline import statuses_for
+from queries import list_filters
 from scoring import days_until, parse_deadline
 from ui import agency_parts, page_header, render_card
 
@@ -38,9 +40,10 @@ with get_conn() as conn:
 
 WINDOWS = {"Latest pull": None, "Last 7 days": 7, "Last 30 days": 30, "Everything": 3650}
 SCOPES = ["All postings", "My matches (50+)", "Strong matches (70+)"]
-f1, f2, _ = st.columns([3, 3, 2])
+f1, f2, f3 = st.columns([3, 3, 2], vertical_alignment="bottom")
 window = f1.selectbox("Posted", list(WINDOWS))
 scope = f2.selectbox("Show", SCOPES if profile else SCOPES[:1])
+show_closed = f3.toggle("Show closed", help="Include postings whose deadline has passed or that SAM marked inactive.")
 
 since = (last_pull["posted_from"] if last_pull else str(date.today() - timedelta(days=1))) \
     if WINDOWS[window] is None else str(date.today() - timedelta(days=WINDOWS[window]))
@@ -49,6 +52,7 @@ min_score = {"All postings": None, "My matches (50+)": 50, "Strong matches (70+)
 sql = """SELECT o.*, m.fit_score, m.reasons FROM opportunities o
          LEFT JOIN matches m ON m.opportunity_id = o.notice_id AND m.company_id = ?
          WHERE substr(o.posted_date, 1, 10) >= ?"""
+sql += list_filters(show_closed=show_closed)
 params: list = [profile["id"] if profile else -1, since]
 if min_score is not None:
     sql += " AND m.fit_score >= ?"
@@ -146,14 +150,6 @@ with tab_map:
                           for c in sorted(codes, key=lambda c: -by_state[c])], hide_index=True, width="stretch")
 
 # ---- Agencies --------------------------------------------------------------
-def department_name(name: str) -> str:
-    """SAM writes 'Veterans Affairs, Department of' and 'Dept of Defense'. Make them read normally."""
-    for tail in (", Department of the", ", Department of"):
-        if name.endswith(tail):
-            return f"{tail[2:]} {name[: -len(tail)]}"
-    return name.replace("Dept of ", "Department of ")
-
-
 with tab_agency:
     by_agency = Counter(department_name((agency_parts(r) or ["Unknown agency"])[0]) for r in rows)
     top = by_agency.most_common(12)[::-1]

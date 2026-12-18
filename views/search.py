@@ -6,6 +6,7 @@ import streamlit as st
 from company import load_profile
 from db import get_conn
 from pipeline import statuses_for
+from queries import list_filters
 from scoring import parse_deadline
 from ui import NOTICE_TYPES, page_header, render_card
 
@@ -18,7 +19,7 @@ query = st.text_input("Search postings", placeholder='e.g. cybersecurity "zero t
 c1, c2, c3 = st.columns([2, 3, 2])
 sort = c1.selectbox("Sort by", ["Best fit", "Newest", "Deadline soonest"])
 types = c2.multiselect("Notice types", NOTICE_TYPES, placeholder="All types")
-hide_closed = c3.checkbox("Hide past deadlines", value=True)
+show_closed = c3.toggle("Show closed", help="Include postings whose deadline has passed or that SAM marked inactive.")
 
 terms = [a or b for a, b in re.findall(r'"([^"]+)"|(\S+)', query)]
 if not terms:
@@ -31,6 +32,7 @@ sql = """
     LEFT JOIN matches m ON m.opportunity_id = o.notice_id AND m.company_id = ?
     WHERE 1=1
 """
+sql += list_filters(show_closed=show_closed)
 params: list = [profile["id"] if profile else -1]
 for term in terms:  # every term must appear somewhere
     sql += " AND (" + " OR ".join(f"COALESCE({f}, '') LIKE ?" for f in FIELDS) + ")"
@@ -42,9 +44,6 @@ if types:
 with get_conn() as conn:
     rows = conn.execute(sql, params).fetchall()
 
-now = datetime.now(timezone.utc)
-if hide_closed:
-    rows = [r for r in rows if not ((d := parse_deadline(r["response_deadline"])) and d < now)]
 
 
 def title_hits(r) -> int:

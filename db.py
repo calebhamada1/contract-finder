@@ -93,6 +93,60 @@ CREATE TABLE IF NOT EXISTS pull_log (
 """
 
 
+# ---- Additions after v1 ------------------------------------------------------
+# Everything below is additive and safe to run again and again: new tables use
+# IF NOT EXISTS, and new columns are only added after checking they aren't there.
+# Never drop, rename or retype anything here; the live database upgrades through this.
+SCHEMA_V2 = """
+CREATE TABLE IF NOT EXISTS notice_history (   -- what changed between versions of a posting
+    id                 INTEGER PRIMARY KEY AUTOINCREMENT,
+    solicitation_key   TEXT,               -- links amendments (solicitation number + agency)
+    notice_id          TEXT NOT NULL,      -- the version where the change showed up
+    previous_notice_id TEXT,               -- the version it changed from (same ID if updated in place)
+    field              TEXT NOT NULL,      -- e.g. response_deadline, title, version
+    old_value          TEXT,
+    new_value          TEXT,
+    changed_at         TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_history_key    ON notice_history(solicitation_key);
+CREATE INDEX IF NOT EXISTS idx_history_notice ON notice_history(notice_id);
+
+CREATE TABLE IF NOT EXISTS users (            -- unused in v1; ready for company accounts later
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id INTEGER REFERENCES companies(id),
+    name       TEXT,
+    email      TEXT,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS api_calls (        -- every outside API call, so we can stay under limits
+    id      INTEGER PRIMARY KEY AUTOINCREMENT,
+    service TEXT NOT NULL,                    -- 'sam', 'usaspending', 'anthropic'
+    kind    TEXT,                             -- 'search', 'description', ...
+    at      TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_api_calls ON api_calls(service, at);
+"""
+
+# (table, column, type) added after v1.
+NEW_COLUMNS = [
+    ("opportunities", "solicitation_key", "TEXT"),
+    ("opportunities", "is_latest", "INTEGER DEFAULT 1"),   # 0 = an older version of an amended posting
+    ("opportunities", "deadline_utc", "TEXT"),             # response deadline as 'YYYY-MM-DD HH:MM:SS' UTC
+    ("opportunities", "psc_code", "TEXT"),                 # product/service code (classificationCode)
+    ("pull_log", "updated_records", "INTEGER"),
+    ("pull_log", "errors", "TEXT"),
+]
+
+NEW_INDEXES = """
+CREATE INDEX IF NOT EXISTS idx_opp_deadline ON opportunities(deadline_utc);
+CREATE INDEX IF NOT EXISTS idx_opp_psc      ON opportunities(psc_code);
+CREATE INDEX IF NOT EXISTS idx_opp_solkey   ON opportunities(solicitation_key);
+CREATE INDEX IF NOT EXISTS idx_opp_solnum   ON opportunities(solicitation_number);
+CREATE INDEX IF NOT EXISTS idx_match_score  ON matches(company_id, fit_score);
+"""
+
+
 def get_conn() -> sqlite3.Connection:
     conn = sqlite3.connect(DB_PATH)
     conn.row_factory = sqlite3.Row
@@ -100,9 +154,28 @@ def get_conn() -> sqlite3.Connection:
     return conn
 
 
+def columns(conn, table: str) -> set[str]:
+    return {r[1] for r in conn.execute(f"PRAGMA table_info({table})")}
+
+
+def add_column(conn, table: str, column: str, decl: str) -> bool:
+    """Add a column if it isn't there yet. Returns True if it was added just now."""
+    if column in columns(conn, table):
+        return False
+    conn.execute(f"ALTER TABLE {table} ADD COLUMN {column} {decl}")
+    return True
+
+
 def init_db() -> None:
     with get_conn() as conn:
         conn.executescript(SCHEMA)
+        conn.executescript(SCHEMA_V2)
+        added = [col for table, col, decl in NEW_COLUMNS if add_column(conn, table, col, decl)]
+        conn.executescript(NEW_INDEXES)
+        if added:
+            # Fill the new columns for postings saved before they existed (runs once).
+            from history import backfill
+            backfill(conn)
 
 
 if __name__ == "__main__":

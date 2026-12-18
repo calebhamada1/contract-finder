@@ -5,6 +5,7 @@ import streamlit as st
 from company import load_profile
 from db import get_conn
 from pipeline import ACTIVE, statuses_for
+from queries import list_filters
 from scoring import days_until, parse_deadline
 from ui import NOTICE_TYPES, page_header, render_card
 
@@ -28,10 +29,11 @@ page_header("Today's Matches", f"Ranked for <b>{profile['name']}</b>{pulled}", e
 
 # ---- Filters (one row) -----------------------------------------------------
 WINDOWS = {"Latest pull": None, "Last 7 days": 7, "Last 30 days": 30, "Everything": 3650}
-c1, c2, c3 = st.columns([2, 2, 3])
+c1, c2, c3, c4 = st.columns([2, 2, 3, 1.4])
 window = c1.selectbox("Posted", list(WINDOWS))
 min_score = c2.slider("Minimum fit score", 0, 100, 50, step=5)
 types = c3.multiselect("Notice types", NOTICE_TYPES, placeholder="All types")
+show_closed = c4.toggle("Show closed", help="Include postings whose deadline has passed or that SAM marked inactive.")
 
 if WINDOWS[window] is None:
     since = last_pull["posted_from"] if last_pull else str(date.today() - timedelta(days=1))
@@ -43,6 +45,7 @@ sql = """
     FROM matches m JOIN opportunities o ON o.notice_id = m.opportunity_id
     WHERE m.company_id = ? AND m.fit_score >= ? AND substr(o.posted_date, 1, 10) >= ?
 """
+sql += list_filters(show_closed=show_closed, biddable_only=True)
 params: list = [profile["id"], min_score, since]
 if types:
     sql += f" AND o.notice_type IN ({','.join('?' for _ in types)})"

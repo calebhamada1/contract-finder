@@ -5,7 +5,7 @@ import sqlite3
 
 import db
 from sam_pull import save_records, to_row
-from tests.conftest import FIXTURES
+from tests.conftest import FIXTURES, ROOT
 
 
 def test_to_row_reads_the_main_fields(postings):
@@ -32,8 +32,9 @@ def test_to_row_state_name_fallback():
 
 def test_save_records_counts_new_and_dedups(postings):
     with db.get_conn() as conn:
-        assert save_records(conn, postings) == len(postings)
-        assert save_records(conn, postings) == 0   # same notice IDs again: nothing new
+        assert save_records(conn, postings).new == len(postings)
+        again = save_records(conn, postings)       # same notice IDs again: nothing new
+        assert again.new == 0 and again.updated == 0
         assert conn.execute("SELECT COUNT(*) FROM opportunities").fetchone()[0] == len(postings)
 
 
@@ -49,7 +50,7 @@ def test_save_records_updates_changed_fields(postings):
 
 def test_save_records_skips_records_without_id():
     with db.get_conn() as conn:
-        assert save_records(conn, [{"title": "no id"}]) == 0
+        assert save_records(conn, [{"title": "no id"}]).new == 0
 
 
 def _v1_db(path):
@@ -77,3 +78,28 @@ def test_init_db_upgrades_v1_database_and_keeps_rows(tmp_path, monkeypatch):
         assert conn.execute("SELECT fit_score FROM matches").fetchone()[0] == 55
         assert tuple(conn.execute("SELECT status, notes FROM pipeline").fetchone()) == ("Bidding", "hi")
         assert conn.execute("SELECT COUNT(*) FROM pull_log").fetchone()[0] == 1
+        # New columns and tables exist and were filled for the old row.
+        assert {"solicitation_key", "is_latest", "deadline_utc", "psc_code"} <= db.columns(conn, "opportunities")
+        assert {"updated_records", "errors"} <= db.columns(conn, "pull_log")
+        for table in ("notice_history", "users", "api_calls"):
+            conn.execute(f"SELECT COUNT(*) FROM {table}")
+        assert conn.execute("SELECT is_latest FROM opportunities").fetchone()[0] == 1
+
+
+def test_init_db_upgrades_the_real_database_copy(tmp_path, monkeypatch):
+    """If the real database is here, upgrade a copy of it and check nothing is lost."""
+    import shutil
+    real = ROOT / "contract_finder.db"
+    if not real.exists():
+        return
+    copy = tmp_path / "copy.db"
+    shutil.copy(real, copy)
+    before = sqlite3.connect(copy).execute("SELECT COUNT(*), COUNT(raw_json) FROM opportunities").fetchone()
+    monkeypatch.setattr(db, "DB_PATH", copy)
+    db.init_db()
+    db.init_db()
+    with db.get_conn() as conn:
+        after = conn.execute("SELECT COUNT(*), COUNT(raw_json) FROM opportunities").fetchone()
+        assert tuple(after) == tuple(before)
+        assert conn.execute("SELECT COUNT(*) FROM opportunities WHERE deadline_utc IS NULL "
+                            "AND response_deadline IS NOT NULL").fetchone()[0] == 0

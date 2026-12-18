@@ -4,6 +4,8 @@ import streamlit as st
 
 from company import STATES, load_profile, set_aside_codes
 from db import get_conn
+from queries import list_filters
+from codes import notice_label
 from ui import DETAIL_PAGE, NOTICE_TYPES, agency_short, page_header, short_date
 
 page_header("All Postings", "Every posting pulled from SAM.gov. Click a row to open it.", eyebrow="Explore")
@@ -25,6 +27,7 @@ naics_prefix = c3.text_input("NAICS starts with", placeholder="e.g. 5415").strip
 c4, c5, c6 = st.columns(3)
 set_asides = c4.multiselect("Set-aside", set_aside_options, placeholder="Any")
 states = c5.multiselect("State", list(STATES), format_func=lambda s: f"{STATES[s]} ({s})", placeholder="Any")
+show_closed = st.toggle("Show closed", help="Include postings whose deadline has passed or that SAM marked inactive.")
 only_eligible = c6.checkbox(
     "Only ones I qualify for", value=False, disabled=not profile,
     help="Uses the certifications in your company profile.",
@@ -40,6 +43,7 @@ sql = """
     LEFT JOIN matches m ON m.opportunity_id = o.notice_id AND m.company_id = ?
     WHERE substr(o.posted_date, 1, 10) >= ?
 """
+sql += list_filters(show_closed=show_closed)
 params: list = [profile["id"] if profile else -1, since]
 
 
@@ -74,7 +78,7 @@ table = [
         "Fit": r["fit_score"],
         "Title": r["title"],
         "Agency": agency_short(r),
-        "Type": r["notice_type"],
+        "Type": notice_label(r["notice_type"]),
         "NAICS": r["naics_code"],
         "Set-aside": r["set_aside"] or "",
         "State": r["pop_state"] or "",

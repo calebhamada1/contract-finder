@@ -57,3 +57,18 @@ def test_pages_use_the_test_database(loaded_db, it_profile):
     text = " ".join(m.value for m in at.markdown)
     assert "Bluefin Network Services (test)" in text
     assert "Sample IT Co" not in text
+
+
+def test_posting_page_shows_amendment_history(loaded_db, it_profile):
+    import db
+    with db.get_conn() as conn:
+        older = conn.execute("""SELECT notice_id FROM opportunities WHERE is_latest = 0 LIMIT 1""").fetchone()[0]
+        newer = conn.execute("""SELECT o.notice_id FROM opportunities o JOIN opportunities x
+                                ON x.solicitation_key = o.solicitation_key AND x.notice_id = ?
+                                WHERE o.is_latest = 1""", (older,)).fetchone()[0]
+    at = run_page("views/detail.py", {"id": older})
+    assert_ok(at)
+    assert any("older version" in w.value for w in at.warning)
+    at = run_page("views/detail.py", {"id": newer})
+    assert_ok(at)
+    assert any("History" in s.value for s in at.subheader)

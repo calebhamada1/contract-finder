@@ -15,6 +15,7 @@ import json
 import re
 from datetime import datetime, timezone
 
+from codes import is_biddable
 from company import CODE_TO_CERT, load_profile, set_aside_codes
 from db import get_conn, init_db
 
@@ -165,10 +166,12 @@ def score_all() -> int:
     with get_conn() as conn:
         opps = conn.execute(
             """SELECT notice_id, title, description, naics_code, set_aside_code, set_aside,
-                      pop_state, response_deadline FROM opportunities"""
+                      pop_state, response_deadline, notice_type FROM opportunities"""
         ).fetchall()
         rows = []
         for o in opps:
+            if not is_biddable(o["notice_type"]):
+                continue  # award notices and justifications: nothing to bid on, so no fit score
             score, reasons = score_posting(dict(o), profile, eligible, now)
             rows.append((profile["id"], o["notice_id"], score, json.dumps(reasons)))
         conn.execute("DELETE FROM matches WHERE company_id = ?", (profile["id"],))

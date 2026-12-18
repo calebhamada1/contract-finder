@@ -23,6 +23,10 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
+from dataclasses import dataclass
+
+import history
+from codes import PTYPES
 from config import load_env
 from db import get_conn, init_db
 from scoring import score_all
@@ -30,10 +34,15 @@ from scoring import score_all
 SEARCH_URL = "https://api.sam.gov/opportunities/v2/search"
 PAGE_SIZE = 1000  # SAM.gov maximum
 
-# Notice types worth bidding on (skip award notices, J&As, surplus sales).
+# Notice types worth bidding on. Kept for reference; pulls now use ALL_TYPES.
 # o = Solicitation, k = Combined Synopsis/Solicitation, p = Presolicitation,
 # r = Sources Sought, s = Special Notice
 BID_TYPES = ["o", "k", "p", "r", "s"]
+# We also pull award notices (a) and justifications (u). They are labeled, never scored and
+# never shown in Matches (you can't bid on them), but they feed award history.
+ALL_TYPES = list(PTYPES)
+
+DEFAULT_DAILY_CALL_LIMIT = 8
 
 
 def load_api_key() -> str:
@@ -48,7 +57,36 @@ class SamError(Exception):
     """Something went wrong talking to SAM.gov (message is safe to show the user)."""
 
 
+def daily_call_limit() -> int:
+    load_env()
+    try:
+        return int(os.environ.get("SAM_DAILY_CALL_LIMIT", DEFAULT_DAILY_CALL_LIMIT))
+    except ValueError:
+        return DEFAULT_DAILY_CALL_LIMIT
+
+
+def calls_today(service: str = "sam") -> int:
+    """How many calls we've made to this service today (local time)."""
+    init_db()
+    with get_conn() as conn:
+        return conn.execute(
+            """SELECT COUNT(*) FROM api_calls WHERE service=?
+               AND date(at, 'localtime') = date('now', 'localtime')""", (service,)).fetchone()[0]
+
+
+def _log_call(kind: str) -> None:
+    with get_conn() as conn:
+        conn.execute("INSERT INTO api_calls (service, kind) VALUES ('sam', ?)", (kind,))
+
+
 def http_get(url: str, params: dict, timeout: int = 60) -> bytes:
+    # The call guard: SAM.gov keys can be capped at about 10 calls a day, so stop
+    # before we hit that and leave room for the 7:00 AM job.
+    limit = daily_call_limit()
+    if calls_today() >= limit:
+        raise SamError(f"Today's SAM.gov call limit ({limit}) is used up, so nothing was fetched. "
+                       "It resets at midnight. You can raise SAM_DAILY_CALL_LIMIT in .env.")
+    _log_call("description" if "noticedesc" in url else "search")
     sep = "&" if "?" in url else "?"  # description URLs already carry ?noticeid=...
     full = f"{url}{sep}{urllib.parse.urlencode(params, doseq=True)}"
     req = urllib.request.Request(full, headers={"Accept": "application/json"})
@@ -73,7 +111,7 @@ def fetch_page(api_key: str, posted_from: date, posted_to: date, offset: int) ->
         "postedTo": posted_to.strftime("%m/%d/%Y"),
         "limit": PAGE_SIZE,
         "offset": offset,
-        "ptype": BID_TYPES,
+        "ptype": ALL_TYPES,
     }
     return json.loads(http_get(SEARCH_URL, params))
 
@@ -110,6 +148,10 @@ def to_row(rec: dict) -> dict:
         "sam_link": f"https://sam.gov/opp/{rec.get('noticeId')}/view",
         "description_url": rec.get("description"),
         "raw_json": json.dumps(rec),
+        # Added after v1: links amendments, makes "closed" easy to query, PSC for filters.
+        "solicitation_key": history.solicitation_key(rec.get("solicitationNumber"), rec.get("fullParentPathName")),
+        "deadline_utc": history.deadline_utc(rec.get("responseDeadLine")),
+        "psc_code": rec.get("classificationCode"),
     }
 
 
@@ -117,11 +159,13 @@ UPSERT_SQL = """
 INSERT INTO opportunities (
     notice_id, title, solicitation_number, agency, notice_type, naics_code,
     set_aside_code, set_aside, pop_city, pop_state, pop_zip, pop_country,
-    posted_date, response_deadline, active, sam_link, description_url, raw_json
+    posted_date, response_deadline, active, sam_link, description_url, raw_json,
+    solicitation_key, deadline_utc, psc_code
 ) VALUES (
     :notice_id, :title, :solicitation_number, :agency, :notice_type, :naics_code,
     :set_aside_code, :set_aside, :pop_city, :pop_state, :pop_zip, :pop_country,
-    :posted_date, :response_deadline, :active, :sam_link, :description_url, :raw_json
+    :posted_date, :response_deadline, :active, :sam_link, :description_url, :raw_json,
+    :solicitation_key, :deadline_utc, :psc_code
 )
 ON CONFLICT(notice_id) DO UPDATE SET
     title=excluded.title, solicitation_number=excluded.solicitation_number,
@@ -132,28 +176,37 @@ ON CONFLICT(notice_id) DO UPDATE SET
     pop_country=excluded.pop_country, posted_date=excluded.posted_date,
     response_deadline=excluded.response_deadline, active=excluded.active,
     sam_link=excluded.sam_link, description_url=excluded.description_url,
-    raw_json=excluded.raw_json, updated_at=CURRENT_TIMESTAMP
+    raw_json=excluded.raw_json, solicitation_key=excluded.solicitation_key,
+    deadline_utc=excluded.deadline_utc, psc_code=excluded.psc_code,
+    updated_at=CASE WHEN opportunities.raw_json IS excluded.raw_json
+                    THEN opportunities.updated_at ELSE CURRENT_TIMESTAMP END
 """
 
 
-def save_records(conn, records: list[dict], existing: set | None = None) -> int:
-    """Upsert SAM records into the database. Returns how many notice IDs were new.
+@dataclass
+class SaveResult:
+    new: int = 0       # notice IDs we had never seen (amendments count as new)
+    updated: int = 0   # notice IDs we had, whose tracked fields changed
 
-    `existing` is the set of notice IDs already saved (pass it in when saving many pages,
-    so we don't re-read it each time); it is updated in place.
-    """
-    if existing is None:
-        existing = {r[0] for r in conn.execute("SELECT notice_id FROM opportunities")}
-    new = 0
+
+def save_records(conn, records: list[dict]) -> SaveResult:
+    """Upsert SAM records into the database, recording amendment history as we go."""
+    result = SaveResult()
+    keys = set()
     for rec in records:
         if not rec.get("noticeId"):
             continue
         row = to_row(rec)
-        if row["notice_id"] not in existing:
-            new += 1
-            existing.add(row["notice_id"])
+        kind, old = history.before_save(conn, row)
         conn.execute(UPSERT_SQL, row)
-    return new
+        if history.after_save(conn, row, kind, old):
+            result.updated += 1
+        if kind != "same":
+            result.new += 1
+        if row["solicitation_key"]:
+            keys.add(row["solicitation_key"])
+    history.refresh_latest(conn, keys)  # newest version of each posting shows in lists
+    return result
 
 
 def fetch_descriptions(conn, api_key: str, max_count: int) -> int:
@@ -165,6 +218,7 @@ def fetch_descriptions(conn, api_key: str, max_count: int) -> int:
         (max_count,),
     ).fetchall()
     for r in rows:
+        conn.commit()  # the call log writes on its own connection
         _fetch_and_save_description(conn, api_key, r["notice_id"], r["description_url"])
         time.sleep(0.5)
     return len(rows)
@@ -216,14 +270,28 @@ def pull(days: int = 1, descriptions: int = 0, max_pages: int = 5) -> dict:
     posted_from = posted_to - timedelta(days=days)
     print(f"Pulling SAM.gov postings from {posted_from} to {posted_to}...")
 
-    calls = fetched = new = 0
+    calls = fetched = new = updated = 0
     total = None
     offset = 0
+    errors: list[str] = []
     with get_conn() as conn:
-        existing = {r[0] for r in conn.execute("SELECT notice_id FROM opportunities")}
         seen_this_run = set()
         while calls < max_pages:
-            data = fetch_page(api_key, posted_from, posted_to, offset)
+            conn.commit()  # save earlier pages first; the call log writes on its own connection
+            try:
+                data = fetch_page(api_key, posted_from, posted_to, offset)
+            except SamError as e:
+                # Log the failed pull too, so the site can show what happened, then stop.
+                errors.append(str(e))
+                conn.execute(
+                    """INSERT INTO pull_log (posted_from, posted_to, total_on_sam, fetched, new_records,
+                                             api_calls, updated_records, errors)
+                       VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+                    (str(posted_from), str(posted_to), total, None, new, calls, updated,
+                     "; ".join(errors)),
+                )
+                conn.commit()
+                raise
             calls += 1
             total = data.get("totalRecords", 0)
             records = data.get("opportunitiesData") or []
@@ -232,7 +300,9 @@ def pull(days: int = 1, descriptions: int = 0, max_pages: int = 5) -> dict:
                 print(f"  Warning: page {calls} repeated {repeats} postings from earlier pages; "
                       "SAM's offset may not be a page index. Check the offset logic.")
             seen_this_run.update(r["noticeId"] for r in records if r.get("noticeId"))
-            new += save_records(conn, records, existing)
+            saved = save_records(conn, records)
+            new += saved.new
+            updated += saved.updated
             fetched += len(records)
             print(f"  page {calls}: {len(records)} postings ({fetched} of {total})")
             if len(records) < PAGE_SIZE or fetched >= total:
@@ -244,23 +314,29 @@ def pull(days: int = 1, descriptions: int = 0, max_pages: int = 5) -> dict:
             print(f"  Stopped after {max_pages} pages; {total - fetched} postings not pulled.")
 
         if descriptions:
-            n = fetch_descriptions(conn, api_key, descriptions)
-            calls += n
-            print(f"  fetched descriptions for {n} postings")
+            try:
+                n = fetch_descriptions(conn, api_key, descriptions)
+                calls += n
+                print(f"  fetched descriptions for {n} postings")
+            except SamError as e:
+                errors.append(f"descriptions: {e}")
+                print(f"  descriptions skipped: {e}")
 
         conn.execute(
-            """INSERT INTO pull_log (posted_from, posted_to, total_on_sam, fetched, new_records, api_calls)
-               VALUES (?, ?, ?, ?, ?, ?)""",
-            (str(posted_from), str(posted_to), total, fetched, new, calls),
+            """INSERT INTO pull_log (posted_from, posted_to, total_on_sam, fetched, new_records, api_calls,
+                                     updated_records, errors)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (str(posted_from), str(posted_to), total, fetched, new, calls, updated,
+             "; ".join(errors) or None),
         )
 
-    print(f"Done. {fetched} postings fetched, {new} new. API calls used: {calls}.")
+    print(f"Done. {fetched} postings fetched, {new} new, {updated} updated. API calls used: {calls}.")
 
     scored = score_all()
     if scored:
         print(f"Re-scored {scored} postings against your company profile.")
     return {"posted_from": str(posted_from), "posted_to": str(posted_to), "total": total,
-            "fetched": fetched, "new": new, "api_calls": calls}
+            "fetched": fetched, "new": new, "updated": updated, "api_calls": calls, "errors": errors}
 
 
 def main():

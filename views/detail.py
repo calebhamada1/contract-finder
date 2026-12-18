@@ -2,7 +2,9 @@ import json
 
 import streamlit as st
 
+import history as amendments  # "history" is taken by pipeline.history below
 from ai import SummaryError, saved_summary, summarize
+from codes import naics_label, notice_help, notice_label, psc_label
 from company import load_profile
 from db import get_conn
 from pipeline import STATUS_ICONS, STATUSES, get_entry, history, set_notes, set_status
@@ -38,6 +40,19 @@ for part in agency_parts(opp):  # drop offices that just repeat the level above
 page_header(opp["title"], " › ".join(agency) or "Unknown agency",
             eyebrow=f"{opp['notice_type'] or 'Posting'} · {where(opp)} · {deadline_text(opp['response_deadline'])}")
 st.link_button("Open on SAM.gov", opp["sam_link"], icon=":material/open_in_new:", type="primary")
+
+# ---- Amendments ------------------------------------------------------------
+with get_conn() as conn:
+    changes = amendments.for_posting(conn, notice_id, opp["solicitation_key"])
+    versions = amendments.versions(conn, opp["solicitation_key"])
+newest = next((v for v in versions if v["is_latest"]), None)
+if newest and newest["notice_id"] != notice_id:
+    st.warning("This is an older version of the posting. A newer version was posted.", icon=":material/history:")
+    st.page_link("views/detail.py", label="Open the newest version", icon=":material/arrow_forward:",
+                 query_params={"id": newest["notice_id"]})
+elif changes:
+    st.info(f"**Updated {amendments.ago(changes[0]['changed_at'])}:** {amendments.headline(changes)}",
+            icon=":material/update:")
 
 # ---- Pipeline ------------------------------------------------------------
 if profile:
@@ -115,12 +130,12 @@ else:
 # ---- Key facts -----------------------------------------------------------
 st.subheader("Key facts")
 facts = {
-    "Notice type": opp["notice_type"],
+    "Notice type": f"{notice_label(opp['notice_type'])} ({opp['notice_type']})" if opp["notice_type"] else None,
     "Solicitation number": opp["solicitation_number"],
     "Response deadline": deadline_text(opp["response_deadline"]),
     "Posted": short_date(opp["posted_date"]) or opp["posted_date"],
-    "NAICS": opp["naics_code"],
-    "Product/service code": raw.get("classificationCode"),
+    "NAICS": naics_label(opp["naics_code"]),
+    "Product/service code": psc_label(raw.get("classificationCode")),
     "Set-aside": opp["set_aside"] or "None listed",
     "Place of performance": where(opp),
     "Active": opp["active"],
@@ -151,6 +166,18 @@ if files:
     st.subheader(f"Attachments ({len(files)})")
     st.caption("Downloads come straight from SAM.gov. File names show once downloaded.")
     st.markdown("  \n".join(f"[Attachment {i}]({url})" for i, url in enumerate(files, 1)))
+
+# ---- History ---------------------------------------------------------------
+if changes or len(versions) > 1:
+    st.subheader("History")
+    for c in changes:
+        st.markdown(f"**{amendments.ago(c['changed_at']) or c['changed_at'][:10]}:** {c['text']}")
+    if len(versions) > 1:
+        st.caption("All versions of this posting (SAM.gov gives each amendment its own notice):")
+        for v in versions:
+            mark = " (this one)" if v["notice_id"] == notice_id else ""
+            st.page_link("views/detail.py", query_params={"id": v["notice_id"]},
+                         label=f"{(v['posted_date'] or '')[:10]} · {v['notice_type'] or 'Notice'}{mark}")
 
 # ---- Description ---------------------------------------------------------
 st.subheader("Description")

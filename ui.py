@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 
 import streamlit as st
 
+from clean import SMALL_WORDS, nice_case  # noqa: F401  (moved to clean.py; kept importable here)
+from codes import notice_label
 from pipeline import set_status
 from scoring import days_until, parse_deadline
 
@@ -116,15 +118,6 @@ def page_header(title: str, subtitle: str | None = None, eyebrow: str | None = N
 
 
 # ---- Formatting ------------------------------------------------------------
-SMALL_WORDS = {"of", "the", "and", "for", "on", "in", "to", "at", "a", "an"}
-
-
-def nice_case(text: str) -> str:
-    """'DEPT OF THE NAVY' -> 'Dept of the Navy' (title case that keeps small words small)."""
-    words = text.strip().title().split()
-    return " ".join(w.lower() if i and w.lower() in SMALL_WORDS else w for i, w in enumerate(words))
-
-
 def score_badge(score) -> str:
     """Markdown badge, for places that use Streamlit markdown."""
     if score is None:
@@ -243,7 +236,7 @@ def render_card(opp, extra_line: str | None = None, company_id: int | None = Non
     score = opp["fit_score"]
     title = html.escape(opp["title"] or "Untitled posting")
     meta = " · ".join(html.escape(x) for x in [
-        agency_short(opp), opp["notice_type"] or "", f"NAICS {opp['naics_code'] or 'n/a'}", where(opp)] if x)
+        agency_short(opp), notice_label(opp["notice_type"]), f"NAICS {opp['naics_code'] or 'n/a'}", where(opp)] if x)
 
     ai_html = ""
     if opp["key_facts"]:
