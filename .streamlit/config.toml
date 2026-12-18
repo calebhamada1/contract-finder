@@ -1,0 +1,34 @@
+# Contract Finder look and feel: clean, light, one blue accent.
+
+[client]
+toolbarMode = "minimal"        # hides Streamlit's Deploy button and developer menu
+showSidebarNavigation = true
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#257de0"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f8fb"
+textColor = "#191919"
+linkColor = "#1b64be"
+linkUnderline = false
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFontWeights = [700, 600, 600, 600, 600, 600]
+baseFontSize = 15
+baseRadius = "0.6rem"
+buttonRadius = "0.5rem"
+borderColor = "#e5e8ee"
+dataframeBorderColor = "#e5e8ee"
+dataframeHeaderBackgroundColor = "#f6f8fb"
+showWidgetBorder = true
+showSidebarBorder = true
+chartCategoricalColors = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
+chartSequentialColors = ["#cce3fd", "#b6d5f8", "#9dc8f7", "#84b9f3", "#6aabf1", "#519ced", "#338ced", "#257de0", "#2370cd", "#0e3d7e"]
+
+[theme.sidebar]
+backgroundColor = "#f6f8fb"
+secondaryBackgroundColor = "#ffffff"
