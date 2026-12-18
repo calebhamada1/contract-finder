@@ -1,9 +1,11 @@
 """Database setup for Contract Finder (SQLite)."""
 
+import os
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).parent / "contract_finder.db"
+# Tests point CONTRACT_FINDER_DB at a throwaway file so they never touch the real data.
+DB_PATH = Path(os.environ.get("CONTRACT_FINDER_DB") or Path(__file__).parent / "contract_finder.db")
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS companies (

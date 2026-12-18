@@ -1,0 +1,4685 @@
+[
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-02-03",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "6685",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=00253f63aa8e473a850c8285e1597d54",
+  "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS PHIL.N00383",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS PHILADELPHIA.NAVSUP WEAPON SYSTEMS SUPPORT",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=00253f63aa8e473a850c8285e1597d54&limit=1"
+   }
+  ],
+  "naicsCode": "334513",
+  "naicsCodes": [
+   "334513"
+  ],
+  "noticeId": "00253f63aa8e473a850c8285e1597d54",
+  "officeAddress": {
+   "zipcode": "19111-5098",
+   "city": "PHILADELPHIA",
+   "countryCode": "USA",
+   "state": "PA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "GINA.P.SASSANE.CIV@US.NAVY.MIL",
+    "fullName": "Telephone: 2156972198"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2027-01-19T14:00:00-04:00",
+  "solicitationNumber": "N0038327RNA54",
+  "title": "TRANSMITTER,PRESSUR",
+  "type": "Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/00253f63aa8e473a850c8285e1597d54/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-12-07",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "J016",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0027d05121d94f64baa11f3163730783",
+  "fullParentPathCode": "057.5700.AFMC.AFSC.FA8538",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE SUSTAINMENT CENTER.FA8538  AFSC PZAAB",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0027d05121d94f64baa11f3163730783&limit=1"
+   }
+  ],
+  "naicsCode": "811210",
+  "naicsCodes": [
+   "811210"
+  ],
+  "noticeId": "0027d05121d94f64baa11f3163730783",
+  "officeAddress": {
+   "zipcode": "31098-1670",
+   "city": "ROBINS AFB",
+   "countryCode": "USA",
+   "state": "GA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "80508",
+    "name": "Warner Robins"
+   },
+   "state": {
+    "code": "GA",
+    "name": "Georgia"
+   },
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "caiveon.thomas@us.af.mil",
+    "phone": "",
+    "fullName": "Caiveon Thomas"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "jeanette.jordan.2@us.af.mil",
+    "phone": "",
+    "fullName": "Jeanette Jordan"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/28e08b9d81d345379fa00a1339a2ee37/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/532152f863d2400692d2672ff613bccc/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/711bffedd5e24401a06363db333adb65/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/90cd7cd9ee204ab2a9d19c222705fe1c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/adb0cd8fef764d8f870160f29067711e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d28d4180f8834e5283bf3a0340acf6d9/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/de4df1e8c03544fe8d909f137f476c01/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ec05a762fc1642dcb7f2fa834418df85/download"
+  ],
+  "responseDeadLine": "2027-02-08T17:30:00-05:00",
+  "solicitationNumber": "FA853827RB005",
+  "title": "SOLICITATION C-5 Dual Power Winch (DPW)",
+  "type": "Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/0027d05121d94f64baa11f3163730783/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-19",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "3950",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0037557ba8f04270abcc8cb582c3a534",
+  "fullParentPathCode": "036.3600.36C259",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.NETWORK CONTRACT OFFICE 19 (36C259)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0037557ba8f04270abcc8cb582c3a534&limit=1"
+   }
+  ],
+  "naicsCode": "333924",
+  "naicsCodes": [
+   "333924"
+  ],
+  "noticeId": "0037557ba8f04270abcc8cb582c3a534",
+  "officeAddress": {
+   "zipcode": "80111",
+   "city": "Greenwood Village",
+   "countryCode": "USA",
+   "state": "CO"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "69845",
+    "name": "Sheridan"
+   },
+   "state": {
+    "code": "WY",
+    "name": "Wyoming"
+   },
+   "zip": "82801",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "barron.long@va.gov",
+    "phone": "3037125741",
+    "fullName": "Barron Long"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "aaron.thurber@va.gov",
+    "phone": "3037125745",
+    "fullName": "Aaron Thurber"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2ac4e3d4c3f7438c994a6359f0f2d980/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/cbbb369cf97f4e44a79ea72f570a1513/download"
+  ],
+  "responseDeadLine": "2027-01-04T12:00:00-07:00",
+  "solicitationNumber": "36C25927Q0093",
+  "title": "Sheridan VA Medical Center - Towable Trailer-Mounted Boom Lift",
+  "type": "Solicitation",
+  "typeOfSetAside": "SDVOSBC",
+  "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0037557ba8f04270abcc8cb582c3a534/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-12-16",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "Y1JZ",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=023205f361aa4acf96a6f9043fd62e1b",
+  "fullParentPathCode": "021.2100.AMC.ACC.ACC-OO.411TH CSB.W90VN6",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE ARMY.AMC.ACC.ACC-OO.411TH CSB.0906 AQ CO     CONTRACTING BAT",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=023205f361aa4acf96a6f9043fd62e1b&limit=1"
+   }
+  ],
+  "naicsCode": "236220",
+  "naicsCodes": [
+   "236220"
+  ],
+  "noticeId": "023205f361aa4acf96a6f9043fd62e1b",
+  "officeAddress": {
+   "zipcode": "96202-0000",
+   "city": "APO",
+   "countryCode": "USA",
+   "state": "AP"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "",
+   "zip": ""
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "bokyoung.kim2.ln@army.mil",
+    "phone": "0503-355-6016",
+    "fullName": "Bo Kyoung Kim"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": null,
+  "responseDeadLine": "2027-01-22T06:00:00+09:00",
+  "solicitationNumber": "W90VN627RA004",
+  "title": "1. REPAIR and REPAVE AIRFIELD PAVEMENT MAINTENANCE STORGAE PAD AND ACCESS ROAD ADJECENT TO B307 2. REPAIR RAIN GUTTERS, B1810 and OTHER (B1097)",
+  "type": "Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/023205f361aa4acf96a6f9043fd62e1b/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-20",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "W065",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0240a9ea086c4ec9879b215a6828dfc9",
+  "fullParentPathCode": "036.3600.36C257",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.257-NETWORK CONTRACT OFFICE 17 (36C257)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0240a9ea086c4ec9879b215a6828dfc9&limit=1"
+   }
+  ],
+  "naicsCode": "532490",
+  "naicsCodes": [
+   "532490"
+  ],
+  "noticeId": "0240a9ea086c4ec9879b215a6828dfc9",
+  "officeAddress": {
+   "zipcode": "78240",
+   "city": "San Antonio",
+   "countryCode": "USA",
+   "state": "TX"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "state": {
+    "code": "TX",
+    "name": "Texas"
+   },
+   "zip": "78229",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "robyn.nussbaum@va.gov",
+    "phone": "",
+    "fullName": "Contracting Officer"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/bd74c20f780248098e38e95ca077458c/download"
+  ],
+  "responseDeadLine": "2027-01-05T16:00:00-06:00",
+  "solicitationNumber": "36C25727Q0151",
+  "title": "South Texas VA Geenius HIV Lease and Reagents",
+  "type": "Solicitation",
+  "typeOfSetAside": "SBA",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0240a9ea086c4ec9879b215a6828dfc9/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-13",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "4920",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=03f90dbe639d40d4b30abe305c3ec2a4",
+  "fullParentPathCode": "070.7008.70Z038",
+  "fullParentPathName": "HOMELAND SECURITY, DEPARTMENT OF.US COAST GUARD.AVIATION LOGISTICS CENTER (ALC)(00038)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=03f90dbe639d40d4b30abe305c3ec2a4&limit=1"
+   }
+  ],
+  "naicsCode": "336411",
+  "naicsCodes": [
+   "336411"
+  ],
+  "noticeId": "03f90dbe639d40d4b30abe305c3ec2a4",
+  "officeAddress": {
+   "zipcode": "27909",
+   "city": "Elizabeth City",
+   "countryCode": "USA",
+   "state": "NC"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "samuel.j.ownley2@uscg.mil",
+    "phone": "",
+    "fullName": "Jordan Ownley"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2941adb5f4704001b4c552109984db3f/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5fe7361619254f9285213b11d09dfa38/download"
+  ],
+  "responseDeadLine": "2026-12-29T14:00:00-05:00",
+  "solicitationNumber": "70Z03827QE0000008",
+  "title": "Purchase of Tool Kit & Load Applicator",
+  "type": "Solicitation",
+  "typeOfSetAside": "NONE",
+  "typeOfSetAsideDescription": "No Set aside used",
+  "uiLink": "https://sam.gov/workspace/contract/opp/03f90dbe639d40d4b30abe305c3ec2a4/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-13",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "1560",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0433f185f10249238b3695d0c26aceeb",
+  "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS PHIL.N00383",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS PHILADELPHIA.NAVSUP WEAPON SYSTEMS SUPPORT",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0433f185f10249238b3695d0c26aceeb&limit=1"
+   }
+  ],
+  "naicsCode": "336413",
+  "naicsCodes": [
+   "336413"
+  ],
+  "noticeId": "0433f185f10249238b3695d0c26aceeb",
+  "officeAddress": {
+   "zipcode": "19111-5098",
+   "city": "PHILADELPHIA",
+   "countryCode": "USA",
+   "state": "PA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "HELEN.I.CARMELO.CIV@US.NAVY.MIL",
+    "fullName": "Telephone: 2156971138"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-29T16:30:00-04:00",
+  "solicitationNumber": "N0038326QQA14",
+  "title": "15--DOOR,AIRCRAFT",
+  "type": "Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/0433f185f10249238b3695d0c26aceeb/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-27",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "40",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=007b1dd4767642f1beb5de003b00ffe5",
+  "fullParentPathCode": "097.97AS.DLA TRP SUPT C&E.SPE8EE",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.TROOP SUPPORT CONSTRUCTION & EQUIPMENT.DLA TROOP SUPPORT",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=007b1dd4767642f1beb5de003b00ffe5&limit=1"
+   }
+  ],
+  "naicsCode": "314994",
+  "naicsCodes": [
+   "314994"
+  ],
+  "noticeId": "007b1dd4767642f1beb5de003b00ffe5",
+  "officeAddress": {
+   "zipcode": "19111-5096",
+   "city": "PHILADELPHIA",
+   "countryCode": "USA",
+   "state": "PA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "DibbsBSM@dla.mil",
+    "fullName": "Questions regarding this solicitation should be emailed to the buyer listed in block 5 of the solicitation document which can be found under the Additional Information link.\nIf the Additional Information link does not work, please go to https://www.dibbs.bsm.dla.mil/Solicitations/ and type the solicitation number in the Global Search box.\n"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-28T00:00:00-05:00",
+  "solicitationNumber": "SPE8EE27T0674",
+  "title": "40--FIBER ROPE ASSEMBLY,SI",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/007b1dd4767642f1beb5de003b00ffe5/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2028-03-01",
+  "archiveType": "autocustom",
+  "award": {
+   "awardee": {}
+  },
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "Q402",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0094a53d001f499eb400aa18d6198fc6",
+  "fullParentPathCode": "036.3600.36C257",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.257-NETWORK CONTRACT OFFICE 17 (36C257)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0094a53d001f499eb400aa18d6198fc6&limit=1"
+   }
+  ],
+  "naicsCode": "623110",
+  "naicsCodes": [
+   "623110"
+  ],
+  "noticeId": "0094a53d001f499eb400aa18d6198fc6",
+  "officeAddress": {
+   "zipcode": "78240",
+   "city": "San Antonio",
+   "countryCode": "USA",
+   "state": "TX"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "See Solicitation Attached",
+   "streetAddress2": "",
+   "city": {},
+   "state": {},
+   "zip": "",
+   "country": {}
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Rafael.Rodriguez2@va.gov",
+    "phone": "787-781-8700",
+    "title": "Contract Specialist",
+    "fullName": "Rafael Rodriguez"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2e21c26f4b91430b881553dacc71999e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3c281d2a805649a895e714cd0bccdb21/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6b792e7d99c04ecbb2f757b0abb1a282/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/768754468f3a4c18adefd9e8538a21f1/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/acda37e8670343a5b8fff2db16caa0c2/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ae34f01737394237925c3a7e2fe6b52c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e843ac1015bd4ff9824f7f1d1b9131cf/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e911a14e8b874c7aaa22291a760e2276/download"
+  ],
+  "responseDeadLine": "2027-12-31T23:59:00-06:00",
+  "solicitationNumber": "36C25727Q0062",
+  "title": "Q402--Open and Continuous Community  Nursing Home RFQ  01.01.2027/12.31.2027",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/0094a53d001f499eb400aa18d6198fc6/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-27",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "49",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=00977aeca7c74e07b99b722ff1d8f451",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV RICHMOND.SPE4A5",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AV RICHMOND.DLA AVIATION",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=00977aeca7c74e07b99b722ff1d8f451&limit=1"
+   }
+  ],
+  "naicsCode": "334419",
+  "naicsCodes": [
+   "334419"
+  ],
+  "noticeId": "00977aeca7c74e07b99b722ff1d8f451",
+  "officeAddress": {
+   "zipcode": "23237",
+   "city": "RICHMOND",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "DibbsBSM@dla.mil",
+    "fullName": "Questions regarding this solicitation should be emailed to the buyer listed in block 5 of the solicitation document which can be found under the Additional Information link.\nIf the Additional Information link does not work, please go to https://www.dibbs.bsm.dla.mil/Solicitations/ and type the solicitation number in the Global Search box.\n"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-28T00:00:00-05:00",
+  "solicitationNumber": "SPE4A527T5342",
+  "title": "49--NRP,GENERATOR A013",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/00977aeca7c74e07b99b722ff1d8f451/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-13",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "W054",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=00a504b601894ca58d710ea4ec7ab792",
+  "fullParentPathCode": "069.6925.690567",
+  "fullParentPathName": "TRANSPORTATION, DEPARTMENT OF.FEDERAL HIGHWAY ADMINISTRATION.690567 WESTERN FEDERAL LANDS DIV",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=00a504b601894ca58d710ea4ec7ab792&limit=1"
+   }
+  ],
+  "naicsCode": "532490",
+  "naicsCodes": [
+   "532490"
+  ],
+  "noticeId": "00a504b601894ca58d710ea4ec7ab792",
+  "officeAddress": {
+   "zipcode": "98661",
+   "city": "VANCOUVER",
+   "countryCode": "USA",
+   "state": "WA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "state": {
+    "code": "WA",
+    "name": "Washington"
+   },
+   "zip": "98661",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "WFL.Purchasing@dot.gov",
+    "phone": "3606197733",
+    "fullName": "WFL Simplified Acquisition"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/37cbf6686cda432fabe74e0e2656d148/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/38d60906b92c4f0aab78ef6ad526b4bb/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3a3b1a8b5f504a77a55b5f7a30bd8330/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3c61f237c4204db7ac1c293f4613dfde/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4100785b038a4736805a20d8382d3969/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/57bbd2038d33431fa73b313273ab85aa/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/77ce8fdcf9f64dc9af36e5d2a24b192d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/80d1b76c081142f98b4b581379ea3395/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/81ee0c91fcea4f1681db9911b5bd8f79/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8af90e8ff4f84e01830e3f5453aede74/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8f5451e6d1e3435987e436702fa19f5b/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/967b768031384a868614d68de1558e19/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ac2d30f38f9649b1a29c41c5d93bfd67/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d752708ad6814685a57db2e068043970/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d806f51b0f3d4b119a71689d3635aaa1/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e6050568f6874b7780eddaf483bff115/download"
+  ],
+  "responseDeadLine": "2026-12-29T10:00:00-08:00",
+  "solicitationNumber": "69056727Q000005",
+  "title": "Modular Buildings & Restroom Rental with Ancillary Services",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "NONE",
+  "typeOfSetAsideDescription": "No Set aside used",
+  "uiLink": "https://sam.gov/workspace/contract/opp/00a504b601894ca58d710ea4ec7ab792/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-27",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "66",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=00aa8203476b4ab3b76987f765d7d5b7",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV RICHMOND.SPE4A5",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AV RICHMOND.DLA AVIATION",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=00aa8203476b4ab3b76987f765d7d5b7&limit=1"
+   }
+  ],
+  "naicsCode": "334519",
+  "naicsCodes": [
+   "334519"
+  ],
+  "noticeId": "00aa8203476b4ab3b76987f765d7d5b7",
+  "officeAddress": {
+   "zipcode": "23237",
+   "city": "RICHMOND",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "DibbsBSM@dla.mil",
+    "fullName": "Questions regarding this solicitation should be emailed to the buyer listed in block 5 of the solicitation document which can be found under the Additional Information link.\nIf the Additional Information link does not work, please go to https://www.dibbs.bsm.dla.mil/Solicitations/ and type the solicitation number in the Global Search box.\n"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-28T00:00:00-05:00",
+  "solicitationNumber": "SPE4A527T5225",
+  "title": "66--THERMOMETER,INDICATING",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "SBA",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+  "uiLink": "https://sam.gov/workspace/contract/opp/00aa8203476b4ab3b76987f765d7d5b7/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-27",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "29",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0171c241a8f3491aaa6b303082eb341e",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV RICHMOND.SPE4A7",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AV RICHMOND.DLA AVIATION",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0171c241a8f3491aaa6b303082eb341e&limit=1"
+   }
+  ],
+  "naicsCode": "336412",
+  "naicsCodes": [
+   "336412"
+  ],
+  "noticeId": "0171c241a8f3491aaa6b303082eb341e",
+  "officeAddress": {
+   "zipcode": "23237",
+   "city": "RICHMOND",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "DibbsBSM@dla.mil",
+    "fullName": "Questions regarding this solicitation should be emailed to the buyer listed in block 5 of the solicitation document which can be found under the Additional Information link.\nIf the Additional Information link does not work, please go to https://www.dibbs.bsm.dla.mil/Solicitations/ and type the solicitation number in the Global Search box.\n"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-28T00:00:00-05:00",
+  "solicitationNumber": "SPE4A727T6733",
+  "title": "29--TURBO SUPERCHARGER,ENG",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "SBA",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0171c241a8f3491aaa6b303082eb341e/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-30",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "29",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=01c564f430694d9da6bd9581d14cb15e",
+  "fullParentPathCode": "097.97AS.DLA LAND.DLA LAND COLUMBUS.SPE7LX",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA LAND.DLA LAND COLUMBUS.DLA WEAPONS SUPPORT",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=01c564f430694d9da6bd9581d14cb15e&limit=1"
+   }
+  ],
+  "naicsCode": "333618",
+  "naicsCodes": [
+   "333618"
+  ],
+  "noticeId": "01c564f430694d9da6bd9581d14cb15e",
+  "officeAddress": {
+   "zipcode": "43218-3990",
+   "city": "COLUMBUS",
+   "countryCode": "USA",
+   "state": "OH"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "DibbsBSM@dla.mil",
+    "fullName": "Questions regarding this solicitation should be emailed to the buyer listed in block 5 of the solicitation document which can be found under the Additional Information link.\nIf the Additional Information link does not work, please go to https://www.dibbs.bsm.dla.mil/Solicitations/ and type the solicitation number in the Global Search box.\n"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-31T00:00:00-05:00",
+  "solicitationNumber": "SPE7LX27U1705",
+  "title": "29--FILTER BODY,FLUID",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "WOSB",
+  "typeOfSetAsideDescription": "SBA Certified Women-Owned Small Business (WOSB) Program Set-Aside (FAR 19.15)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/01c564f430694d9da6bd9581d14cb15e/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-15",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": "5821",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=001e4b68b0ec4b4c97fe3ffaa96ba82b",
+  "fullParentPathCode": "017.1700.NAVAIR.NAVAIR HQS.N00019",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVAIR.NAVAIR HQS.NAVAL AIR SYSTEMS COMMAND",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=001e4b68b0ec4b4c97fe3ffaa96ba82b&limit=1"
+   }
+  ],
+  "naicsCode": "334220",
+  "naicsCodes": [
+   "334220"
+  ],
+  "noticeId": "001e4b68b0ec4b4c97fe3ffaa96ba82b",
+  "officeAddress": {
+   "zipcode": "20670-5000",
+   "city": "PATUXENT RIVER",
+   "countryCode": "USA",
+   "state": "MD"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "0",
+    "name": "0"
+   },
+   "state": {
+    "code": "MD",
+    "name": "Maryland"
+   },
+   "zip": "20670",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "bernard.k.gross2.civ@us.navy.mil",
+    "phone": "",
+    "fullName": "Bernard K. Gross"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "jeanette.pearson-moronta.civ@us.navy.mil",
+    "phone": "",
+    "fullName": "Jeanette Moronta"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-31T00:00:00-05:00",
+  "solicitationNumber": "N00019-26-RFPREQ-APM276-0323-1",
+  "title": "DI Link 16 FY27-FY32 Kits",
+  "type": "Presolicitation",
+  "typeOfSetAside": "NONE",
+  "typeOfSetAsideDescription": "No Set aside used",
+  "uiLink": "https://sam.gov/workspace/contract/opp/001e4b68b0ec4b4c97fe3ffaa96ba82b/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-15",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "4460",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=003e9af0df304142ac986b01996b5119",
+  "fullParentPathCode": "097.97AS.DLA TRP SUPT C&E.SPE8E7",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.TROOP SUPPORT CONSTRUCTION & EQUIPMENT.DLA TROOP SUPPORT",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=003e9af0df304142ac986b01996b5119&limit=1"
+   }
+  ],
+  "naicsCode": "325998",
+  "naicsCodes": [
+   "325998"
+  ],
+  "noticeId": "003e9af0df304142ac986b01996b5119",
+  "officeAddress": {
+   "zipcode": "19111-5096",
+   "city": "PHILADELPHIA",
+   "countryCode": "USA",
+   "state": "PA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Tamika.T.Hines@dla.mil",
+    "phone": "",
+    "fullName": "Tamika Hines"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": null,
+  "solicitationNumber": "SPE8E7-26-R-0001",
+  "title": "Chlorate Candle and Ignitor",
+  "type": "Presolicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/003e9af0df304142ac986b01996b5119/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-02-18",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "1560",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0049374ba12b44b1b90081f8249f2987",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV RICHMOND.SPE4A7",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AV RICHMOND.DLA AVIATION",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0049374ba12b44b1b90081f8249f2987&limit=1"
+   }
+  ],
+  "naicsCode": "336413",
+  "naicsCodes": [
+   "336413"
+  ],
+  "noticeId": "0049374ba12b44b1b90081f8249f2987",
+  "officeAddress": {
+   "zipcode": "23237",
+   "city": "RICHMOND",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Renee.Griffin@dla.mil",
+    "phone": "4457372040",
+    "fullName": "Renee Griffin"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2027-02-03T15:00:00-05:00",
+  "solicitationNumber": "SPE4A727R0221",
+  "title": "SCRAPER",
+  "type": "Presolicitation",
+  "typeOfSetAside": "SBA",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0049374ba12b44b1b90081f8249f2987/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-19",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "2995",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0101aa9bd25b4e9eb20c636ca8defd4b",
+  "fullParentPathCode": "021.2100.AMC.ACC.ACC-CTRS.ACC RSA.W58RGZ",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE ARMY.AMC.ACC.ACC-CTRS.ACC RSA.W6QK ACC-RSA",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0101aa9bd25b4e9eb20c636ca8defd4b&limit=1"
+   }
+  ],
+  "naicsCode": "336412",
+  "naicsCodes": [
+   "336412"
+  ],
+  "noticeId": "0101aa9bd25b4e9eb20c636ca8defd4b",
+  "officeAddress": {
+   "zipcode": "35898-0000",
+   "city": "REDSTONE ARSENAL",
+   "countryCode": "USA",
+   "state": "AL"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "brenda.nelson.civ@army.mil",
+    "phone": "5206748588",
+    "fullName": "Brenda Nelson"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "edward.a.peterson4.civ@army.mil",
+    "phone": "5206748710",
+    "fullName": "Edward Peterson"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2027-01-04T17:00:00-06:00",
+  "solicitationNumber": "W58RGZ-27-B-A008",
+  "title": "Overhaul of the Starter, Engine Hydraulic (UH-60)",
+  "type": "Presolicitation",
+  "typeOfSetAside": "SBA",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0101aa9bd25b4e9eb20c636ca8defd4b/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2026-12-24",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "J049",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=02dd0e5fa6b342a684af3b54f6d47a12",
+  "fullParentPathCode": "017.1700.SPAWAR.SPAWAR PACIFIC.N66001",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.SPAWAR.SPAWAR PACIFIC.NIWC PACIFIC",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=02dd0e5fa6b342a684af3b54f6d47a12&limit=1"
+   }
+  ],
+  "naicsCode": "334290",
+  "naicsCodes": [
+   "334290"
+  ],
+  "noticeId": "02dd0e5fa6b342a684af3b54f6d47a12",
+  "officeAddress": {
+   "zipcode": "92152-5001",
+   "city": "SAN DIEGO",
+   "countryCode": "USA",
+   "state": "CA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "NIWC Pacific, NAVWAR Systems Command Headquarters (NAVWAR), NIWC Pacific Old Town Campus, Navy shore facilities worldwide (CONUS and OCONUS), and the contractor facilities.",
+   "zip": "92110"
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "marianitojose.m.rosal.civ@us.navy.mil",
+    "phone": "6195531398",
+    "fullName": "Marianitojose Rosal"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "emily.f.green.civ@us.navy.mil",
+    "phone": "6195534516",
+    "fullName": "Emily Green"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": null,
+  "solicitationNumber": "N66001-27-R-0004",
+  "title": "Restoration Depot Maintenance and Operation Services",
+  "type": "Presolicitation",
+  "typeOfSetAside": "SBA",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+  "uiLink": "https://sam.gov/workspace/contract/opp/02dd0e5fa6b342a684af3b54f6d47a12/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-02-16",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "6685",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=02deb068b80b43639d5af549414b7ae4",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV PHILADELPHIA.SPRPA1",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AVIATION PHILADELPHIA.DLA AVIATION AT PHILADELPHIA, PA",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=02deb068b80b43639d5af549414b7ae4&limit=1"
+   }
+  ],
+  "naicsCode": null,
+  "naicsCodes": [],
+  "noticeId": "02deb068b80b43639d5af549414b7ae4",
+  "officeAddress": {
+   "zipcode": "19111-5098",
+   "city": "PHILADELPHIA",
+   "countryCode": "USA",
+   "state": "PA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "KELI.BARISH@DLA.MIL",
+    "fullName": "KELI BARISH, APAA.17, PHONE (215)737-3861, EMAIL KELI.BARISH@DLA.MIL"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": null,
+  "responseDeadLine": "2027-02-01T00:00:00-04:00",
+  "solicitationNumber": "SPRPA127QUA97",
+  "title": "66--INDICATOR,TEMPERATU",
+  "type": "Presolicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/02deb068b80b43639d5af549414b7ae4/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-02-18",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "1560",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=05deb452c66f48b49097c8777ec50554",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV RICHMOND.SPE4A7",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AV RICHMOND.DLA AVIATION",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=05deb452c66f48b49097c8777ec50554&limit=1"
+   }
+  ],
+  "naicsCode": null,
+  "naicsCodes": [],
+  "noticeId": "05deb452c66f48b49097c8777ec50554",
+  "officeAddress": {
+   "zipcode": "23237",
+   "city": "RICHMOND",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Renee.Griffin@dla.mil",
+    "phone": "4457372040",
+    "fullName": "Renee Griffin"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2027-02-03T15:00:00-05:00",
+  "solicitationNumber": "SPE4A727R0222",
+  "title": "SKIN, AIRCRAFT",
+  "type": "Presolicitation",
+  "typeOfSetAside": "SBA",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+  "uiLink": "https://sam.gov/workspace/contract/opp/05deb452c66f48b49097c8777ec50554/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2026-12-26",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": "DA10",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0028ab73aedd4538bfad05064def1470",
+  "fullParentPathCode": "075.7527.75H710",
+  "fullParentPathName": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF.INDIAN HEALTH SERVICE.NAVAJO AREA INDIAN HEALTH SVC",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0028ab73aedd4538bfad05064def1470&limit=1"
+   }
+  ],
+  "naicsCode": "541519",
+  "naicsCodes": [
+   "541519"
+  ],
+  "noticeId": "0028ab73aedd4538bfad05064def1470",
+  "officeAddress": {
+   "zipcode": "86515",
+   "city": "WINDOW ROCK",
+   "countryCode": "USA",
+   "state": "AZ"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "36990",
+    "name": "Kayenta"
+   },
+   "state": {
+    "code": "AZ",
+    "name": "Arizona"
+   },
+   "zip": "86033",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "flora.washington@ihs.gov",
+    "phone": "9283808345",
+    "fullName": "Flora Washington"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/abf4d16ca34a43b7beafefa13dfb9b25/download"
+  ],
+  "responseDeadLine": "2026-12-25T17:00:00-07:00",
+  "solicitationNumber": "IHS1532786",
+  "title": "SOURCES SOUGHT: Lansweeper Subscription for Kayenta Health Center",
+  "type": "Sources Sought",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/0028ab73aedd4538bfad05064def1470/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-04",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": "6110",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=00e22da5c5474dc283513ed482c6652a",
+  "fullParentPathCode": "017.1700.NAVFAC.NAVFAC PACIFIC CMD.N62742",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVFAC.NAVFAC PACIFIC CMD.NAVFACSYSCOM PACIFIC",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=00e22da5c5474dc283513ed482c6652a&limit=1"
+   }
+  ],
+  "naicsCode": "335313",
+  "naicsCodes": [
+   "335313"
+  ],
+  "noticeId": "00e22da5c5474dc283513ed482c6652a",
+  "officeAddress": {
+   "zipcode": "96860-3134",
+   "city": "JBPHH",
+   "countryCode": "USA",
+   "state": "HI"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "shaun.m.chow.civ@us.navy.mil",
+    "phone": "",
+    "fullName": "Shaun Chow"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "michelle.m.gopwani-lee.civ@us.navy.mil",
+    "phone": "",
+    "fullName": "Michelle Gopwani-Lee"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": null,
+  "responseDeadLine": "2027-01-04T12:30:00-10:00",
+  "solicitationNumber": "N6274227RSCADA-MR",
+  "title": "Market Research / Sources Sought: SCADA System Components",
+  "type": "Sources Sought",
+  "typeOfSetAside": "NONE",
+  "typeOfSetAsideDescription": "No Set aside used",
+  "uiLink": "https://sam.gov/workspace/contract/opp/00e22da5c5474dc283513ed482c6652a/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-12-17",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": "6515",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=00fb52c038ba48a486f2de8cf6ca62fa",
+  "fullParentPathCode": "097.97F5.HQ0034",
+  "fullParentPathName": "DEPT OF DEFENSE.WASHINGTON HEADQUARTERS SERVICES (WHS).WASHINGTON HEADQUARTERS SERVICES",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=00fb52c038ba48a486f2de8cf6ca62fa&limit=1"
+   }
+  ],
+  "naicsCode": "339113",
+  "naicsCodes": [
+   "339113"
+  ],
+  "noticeId": "00fb52c038ba48a486f2de8cf6ca62fa",
+  "officeAddress": {
+   "zipcode": "203011000",
+   "city": "WASHINGTON",
+   "countryCode": "USA",
+   "state": "DC"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "",
+   "zip": "20301"
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "yolnie.t.merriweather.civ@mail.mil",
+    "phone": "7035452750",
+    "fullName": "Yolnie Merriweather"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-18T10:00:00-05:00",
+  "solicitationNumber": "KW101320261409",
+  "title": "Tactical Medical Supplies Multiple Blanket Purchase Agreement (BPA)",
+  "type": "Sources Sought",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/00fb52c038ba48a486f2de8cf6ca62fa/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2028-01-09",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": null,
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=020cc946c62f46c7b552db880bbdee6d",
+  "fullParentPathCode": "097.97AK.HC1084",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE INFORMATION SYSTEMS AGENCY (DISA).IT CONTRACTING DIVISION - PL84",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=020cc946c62f46c7b552db880bbdee6d&limit=1"
+   }
+  ],
+  "naicsCode": null,
+  "naicsCodes": [],
+  "noticeId": "020cc946c62f46c7b552db880bbdee6d",
+  "officeAddress": {
+   "zipcode": "62225-5406",
+   "city": "SCOTT AFB",
+   "countryCode": "USA",
+   "state": "IL"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "melissa.a.weh.civ@mail.mil",
+    "phone": "6678911281",
+    "fullName": "Melissa A. Weh"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "timothy.g.madura.civ@mail.mil",
+    "phone": "",
+    "fullName": "Timothy Madura"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/942f880102314b4db1413880170c73d5/download"
+  ],
+  "responseDeadLine": "2027-12-25T12:00:00-05:00",
+  "solicitationNumber": "842776019",
+  "title": "Commercial Device as a Service (DaaS)/PC as a Service (PCaaS)",
+  "type": "Sources Sought",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/020cc946c62f46c7b552db880bbdee6d/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-12-16",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": "1660",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0238c78a3c4b458bbdc29bfcf9575c4b",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV OKLAHOMA CITY.SPRTA1",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AVIATION OKLAHOMA CITY.DLA AVIATION AT OKLAHOMA CITY, OK",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0238c78a3c4b458bbdc29bfcf9575c4b&limit=1"
+   }
+  ],
+  "naicsCode": "336413",
+  "naicsCodes": [
+   "336413"
+  ],
+  "noticeId": "0238c78a3c4b458bbdc29bfcf9575c4b",
+  "officeAddress": {
+   "zipcode": "73145-3070",
+   "city": "TINKER AFB",
+   "countryCode": "USA",
+   "state": "OK"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "430scms.afmc.rfiresponses@us.af.mil",
+    "phone": "",
+    "fullName": "430 SCMS"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/10e7ec2fbb324e80ab169f7703598fd6/download"
+  ],
+  "responseDeadLine": "2026-12-23T23:59:00-06:00",
+  "solicitationNumber": "FD20302402017-01",
+  "title": "Turbine, Aircraft Co_End_Item_F-15_NSN_1660013942481_PN_571545-8-1",
+  "type": "Sources Sought",
+  "typeOfSetAside": "NONE",
+  "typeOfSetAsideDescription": "No Set aside used",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0238c78a3c4b458bbdc29bfcf9575c4b/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-19",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": "Z2NE",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=05779a8613844eecaadd093772d4299a",
+  "fullParentPathCode": "069.6930.693JJ6",
+  "fullParentPathName": "TRANSPORTATION, DEPARTMENT OF.FEDERAL RAILROAD ADMINISTRATION.693JJ6 FEDERAL RAILROAD ADMIN",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=05779a8613844eecaadd093772d4299a&limit=1"
+   }
+  ],
+  "naicsCode": "237110",
+  "naicsCodes": [
+   "237110"
+  ],
+  "noticeId": "05779a8613844eecaadd093772d4299a",
+  "officeAddress": {
+   "zipcode": "20590",
+   "city": "WASHINGTON",
+   "countryCode": "USA",
+   "state": "DC"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "state": {
+    "code": "CO",
+    "name": "Colorado"
+   },
+   "zip": "81001",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "paul.szymanski@dot.gov",
+    "phone": "771-215-0305",
+    "fullName": "Szymanski, Paul"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "koren.wheeler@dot.gov",
+    "phone": "",
+    "fullName": "Wheeler, Koren"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4808467b6ff948408fcdbb8ce4c5e342/download"
+  ],
+  "responseDeadLine": "2027-01-04T16:00:00-05:00",
+  "solicitationNumber": "693JJ627I000TTC",
+  "title": "Federal Railroad Administration - TTC Water System Repair",
+  "type": "Sources Sought",
+  "typeOfSetAside": "NONE",
+  "typeOfSetAsideDescription": "No Set aside used",
+  "uiLink": "https://sam.gov/workspace/contract/opp/05779a8613844eecaadd093772d4299a/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-13",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": "8430",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=06b3bc7a9128445ba495f5ead341239a",
+  "fullParentPathCode": "097.97AS.DLA TRP SUPT C&T.SPE1C1",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.TROOP SUPPORT CLOTHING & TEXTILE.DLA TROOP SUPPORT",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=06b3bc7a9128445ba495f5ead341239a&limit=1"
+   }
+  ],
+  "naicsCode": "316210",
+  "naicsCodes": [
+   "316210"
+  ],
+  "noticeId": "06b3bc7a9128445ba495f5ead341239a",
+  "officeAddress": {
+   "zipcode": "19111-5096",
+   "city": "PHILADELPHIA",
+   "countryCode": "USA",
+   "state": "PA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "kristy.deritis@dla.mil",
+    "phone": "2157372479",
+    "fullName": "Kristy DeRitis"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/383d107f9e17408a889fbdc790405090/download"
+  ],
+  "responseDeadLine": "2026-12-29T05:00:00-05:00",
+  "solicitationNumber": "SPE1C1-26-R-BOOTTW",
+  "title": "Boot, Army Temperate Weather, Coyote",
+  "type": "Sources Sought",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/06b3bc7a9128445ba495f5ead341239a/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-07",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": "U005",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=004457fb973f4b6e98f49165b3716952",
+  "fullParentPathCode": "017.1700.NAVSUP.NAVSUP GLS.NAVSUP FLC SAN DIEGO.N00244",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP GLOBAL LOGISTICS SUPPORT.NAVSUP FLC SAN DIEGO.NAVSUP FLT LOG CTR  SAN DIEGO",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=004457fb973f4b6e98f49165b3716952&limit=1"
+   }
+  ],
+  "naicsCode": "813920",
+  "naicsCodes": [
+   "813920"
+  ],
+  "noticeId": "004457fb973f4b6e98f49165b3716952",
+  "officeAddress": {
+   "zipcode": "92136",
+   "city": "SAN DIEGO",
+   "countryCode": "USA",
+   "state": "CA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "48872",
+    "name": "Monterey"
+   },
+   "state": {
+    "code": "CA",
+    "name": "California"
+   },
+   "zip": "93943",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "queen.e.idele.civ@us.navy.mil",
+    "phone": "",
+    "fullName": "Queen Idele"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-23T15:00:00-08:00",
+  "solicitationNumber": "1301440370",
+  "title": "Notice of Intent to Award Sole Source to Association for Computing Machinery Inc",
+  "type": "Special Notice",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/004457fb973f4b6e98f49165b3716952/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-22",
+  "archiveType": "autocustom",
+  "award": {
+   "awardee": {}
+  },
+  "baseType": "Special Notice",
+  "classificationCode": "6515",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0161029c2d864392908bd45704815ab6",
+  "fullParentPathCode": "036.3600.36C252",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.252-NETWORK CONTRACT OFFICE 12 (36C252)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0161029c2d864392908bd45704815ab6&limit=1"
+   }
+  ],
+  "naicsCode": "339112",
+  "naicsCodes": [
+   "339112"
+  ],
+  "noticeId": "0161029c2d864392908bd45704815ab6",
+  "officeAddress": {
+   "zipcode": "53214",
+   "city": "MILWAUKEE",
+   "countryCode": "USA",
+   "state": "WI"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {},
+   "state": {},
+   "country": {}
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Tiffany.Pevey@va.gov",
+    "phone": "Email Only",
+    "title": "Contract Specialist",
+    "fullName": "Tiffany  Pevey"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/29d754c9610747b29cdb09f48eb5e296/download"
+  ],
+  "responseDeadLine": "2026-12-23T15:00:00-06:00",
+  "solicitationNumber": "36C25227Q0134",
+  "title": "6515--Pill Camera",
+  "type": "Special Notice",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/0161029c2d864392908bd45704815ab6/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-02-06",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": "AC13",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=01cd6e1d9d464387850b6850bbfc8820",
+  "fullParentPathCode": "097.97DH",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE HEALTH AGENCY (DHA)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=01cd6e1d9d464387850b6850bbfc8820&limit=1"
+   }
+  ],
+  "naicsCode": "541715",
+  "naicsCodes": [
+   "541715"
+  ],
+  "noticeId": "01cd6e1d9d464387850b6850bbfc8820",
+  "officeAddress": null,
+  "organizationType": "AGENCY",
+  "placeOfPerformance": {
+   "state": {
+    "code": "WA",
+    "name": "Washington"
+   },
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "john.l.fitzsimmons8.civ@health.mil",
+    "phone": "3016198435",
+    "fullName": "John Fitzsimmons"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "lance.l.nowell.civ@health.mil",
+    "phone": "",
+    "fullName": "Lance Nowell"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/29e9654794c343bdbaa07f704ab3a15f/download"
+  ],
+  "responseDeadLine": "2027-01-22T13:00:00-05:00",
+  "solicitationNumber": "HT942627-F-1373",
+  "title": "Fast - Reconnecting to Internal Sensations and Experiences (RISE)",
+  "type": "Special Notice",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/01cd6e1d9d464387850b6850bbfc8820/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2026-12-26",
+  "archiveType": "autocustom",
+  "award": {
+   "awardee": {}
+  },
+  "baseType": "Special Notice",
+  "classificationCode": "6515",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=03397b2946cf4ae1ac94aaf122517cf3",
+  "fullParentPathCode": "036.3600.36C250",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.250-NETWORK CONTRACT OFFICE 10 (36C250)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=03397b2946cf4ae1ac94aaf122517cf3&limit=1"
+   }
+  ],
+  "naicsCode": "339112",
+  "naicsCodes": [
+   "339112"
+  ],
+  "noticeId": "03397b2946cf4ae1ac94aaf122517cf3",
+  "officeAddress": {
+   "zipcode": "45428",
+   "city": "DAYTON",
+   "countryCode": "USA",
+   "state": "OH"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {},
+   "state": {},
+   "country": {}
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "nina.smith3@va.gov",
+    "phone": "314-652-4100 x53470",
+    "title": "Contract Specialist",
+    "fullName": "Nina Smith"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c25eb89161874b29a8818cad5649f08d/download"
+  ],
+  "responseDeadLine": "2026-12-21T15:00:00-06:00",
+  "solicitationNumber": "36C25027Q0171",
+  "title": "6515--Equipment, Impella Automated Controller, Cardiology, Ann  Arbor",
+  "type": "Special Notice",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/03397b2946cf4ae1ac94aaf122517cf3/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2028-01-06",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": "X1AB",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=037748eac78b49b2b50f0d0b6b65462d",
+  "fullParentPathCode": "069.6947.6923G5",
+  "fullParentPathName": "TRANSPORTATION, DEPARTMENT OF.GREAT LAKES ST LAWRENCE SEAWAY DEVELOPMENT CORPORATION.6923G5 GREAT LAKES ST LAWRENCE SWY DEV CORP",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=037748eac78b49b2b50f0d0b6b65462d&limit=1"
+   }
+  ],
+  "naicsCode": "561920",
+  "naicsCodes": [
+   "561920"
+  ],
+  "noticeId": "037748eac78b49b2b50f0d0b6b65462d",
+  "officeAddress": {
+   "zipcode": "13662",
+   "city": "MASSENA",
+   "countryCode": "USA",
+   "state": "NY"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "46350",
+    "name": "46350"
+   },
+   "state": {
+    "code": "FL",
+    "name": "Florida"
+   },
+   "zip": "33139",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "chora.snyder@dot.gov",
+    "phone": "3157643206",
+    "fullName": "Chora Snyder"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2027-12-22T09:00:00-05:00",
+  "solicitationNumber": "6923G527N0014",
+  "title": "Notice of Intent to Award Sole Source Seatrade Cruise Global 2027",
+  "type": "Special Notice",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/037748eac78b49b2b50f0d0b6b65462d/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-13",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": null,
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=054dfc1f2316437e876753a00bd4d6e8",
+  "fullParentPathCode": "075.7529.75N980",
+  "fullParentPathName": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF.NATIONAL INSTITUTES OF HEALTH.NATIONAL INSTITUTES OF HEALTH OLAO",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=054dfc1f2316437e876753a00bd4d6e8&limit=1"
+   }
+  ],
+  "naicsCode": null,
+  "naicsCodes": [],
+  "noticeId": "054dfc1f2316437e876753a00bd4d6e8",
+  "officeAddress": {
+   "zipcode": "20892",
+   "city": "BETHESDA",
+   "countryCode": "USA",
+   "state": "MD"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "aytaj.vily@nih.gov",
+    "phone": "",
+    "fullName": "Aytaj Vily"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "caitlyn.o'connor@nih.gov",
+    "phone": "",
+    "fullName": "Caitlyn O'Connor"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/16f8ee0824a04c48a86a0e5b3a5255ce/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/1b1b6c98e1604fefa1e1b7de018747ea/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/430fb23b1ecd40b196563af72877b02a/download"
+  ],
+  "responseDeadLine": "2026-12-29T15:00:00-05:00",
+  "solicitationNumber": "75N98026R00143",
+  "title": "Animal Resource Contract (ARC)",
+  "type": "Special Notice",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/054dfc1f2316437e876753a00bd4d6e8/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2026-12-31",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": "2815",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0557d6ebf43a4abcbad4b0dd9e98f833",
+  "fullParentPathCode": "017.1700.NAVSEA.NAVSEA RMC.N55236",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSEA.REGIONAL MAINTENANCE CENTER.SOUTHWEST REGIONAL MAINT CENTER",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0557d6ebf43a4abcbad4b0dd9e98f833&limit=1"
+   }
+  ],
+  "naicsCode": "333618",
+  "naicsCodes": [
+   "333618"
+  ],
+  "noticeId": "0557d6ebf43a4abcbad4b0dd9e98f833",
+  "officeAddress": {
+   "zipcode": "92136-5205",
+   "city": "SAN DIEGO",
+   "countryCode": "USA",
+   "state": "CA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "3755 Brinser Street, Suite 1San Diego, CA 92136-5299",
+   "zip": "92136"
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "kristin.j.liljestrom.civ@us.navy.mil",
+    "phone": "619-708-3630",
+    "fullName": "KRISTIN LILJESTROM"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "miramaje.c.brown.civ@us.navy.mil",
+    "phone": "(619) 708-0826",
+    "fullName": "MIRA MAJE BROWN"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": null,
+  "responseDeadLine": null,
+  "solicitationNumber": "N5523626R0013",
+  "title": "USS MAKIN ISLAND (LHD-8), Ships Service Diesel Generators (SSDGs) Long Lead Time Material (LLTM) Direct Item Replacements",
+  "type": "Special Notice",
+  "typeOfSetAside": "8AN",
+  "typeOfSetAsideDescription": "8(a) Sole Source (FAR 19.8)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0557d6ebf43a4abcbad4b0dd9e98f833/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-27",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "16",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=052f26b1a3f6411d8f1c9dca4fc576cc",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV RICHMOND.SPE4A7",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AV RICHMOND.DLA AVIATION",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=052f26b1a3f6411d8f1c9dca4fc576cc&limit=1"
+   }
+  ],
+  "naicsCode": "336413",
+  "naicsCodes": [
+   "336413"
+  ],
+  "noticeId": "052f26b1a3f6411d8f1c9dca4fc576cc",
+  "officeAddress": {
+   "zipcode": "23237",
+   "city": "RICHMOND",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "DibbsBSM@dla.mil",
+    "fullName": "Questions regarding this solicitation should be emailed to the buyer listed in block 5 of the solicitation document which can be found under the Additional Information link.\nIf the Additional Information link does not work, please go to https://www.dibbs.bsm.dla.mil/Solicitations/ and type the solicitation number in the Global Search box.\n"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-28T00:00:00-05:00",
+  "solicitationNumber": "SPE4A727T6847",
+  "title": "16--BUFFER,YOKE ASSY",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "SDVOSBC",
+  "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/052f26b1a3f6411d8f1c9dca4fc576cc/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-12",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": "J039",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=249ef843e3ea4afc9e02c4a1ac9f1376",
+  "fullParentPathCode": "017.1700.NAVSUP.NAVSUP GLS.NAVSUP FLC SAN DIEGO.N00244",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP GLOBAL LOGISTICS SUPPORT.NAVSUP FLC SAN DIEGO.NAVSUP FLT LOG CTR  SAN DIEGO",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=249ef843e3ea4afc9e02c4a1ac9f1376&limit=1"
+   }
+  ],
+  "naicsCode": "811210",
+  "naicsCodes": [
+   "811210"
+  ],
+  "noticeId": "249ef843e3ea4afc9e02c4a1ac9f1376",
+  "officeAddress": {
+   "zipcode": "92136",
+   "city": "SAN DIEGO",
+   "countryCode": "USA",
+   "state": "CA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "66000",
+    "name": "San Diego"
+   },
+   "state": {
+    "code": "CA",
+    "name": "California"
+   },
+   "zip": "92136",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "charles.e.bruce2.civ@us.navy.mil",
+    "phone": "6195565152",
+    "fullName": "Charles Bruce"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "caleb.u.pattarasakol.civ@us.navy.mil",
+    "phone": "6195569532",
+    "fullName": "Caleb Pattarasakol"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/18ed0f7fb2d142c08c99a0668144fa4d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/bd5b6eb6941b449786eeb6ff85cc739a/download"
+  ],
+  "responseDeadLine": "2026-12-28T08:00:00-08:00",
+  "solicitationNumber": "N0024427Q0013",
+  "title": "J039 - Notice of Intent to Award A Sole Source Contract MHE Support for USS AMERICA",
+  "type": "Special Notice",
+  "typeOfSetAside": "SDVOSBS",
+  "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Sole Source (FAR 19.14)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/249ef843e3ea4afc9e02c4a1ac9f1376/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-23",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "J041",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=f751827c64544dbaa21a25ff7f9c0e9a",
+  "fullParentPathCode": "036.3600.36C262",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.262-NETWORK CONTRACT OFFICE 22 (36C262)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=f751827c64544dbaa21a25ff7f9c0e9a&limit=1"
+   }
+  ],
+  "naicsCode": "238220",
+  "naicsCodes": [
+   "238220"
+  ],
+  "noticeId": "f751827c64544dbaa21a25ff7f9c0e9a",
+  "officeAddress": {
+   "zipcode": "85297",
+   "city": "Gilbert",
+   "countryCode": "USA",
+   "state": "AZ"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "43000",
+    "name": "Long Beach"
+   },
+   "state": {
+    "code": "CA",
+    "name": "California"
+   },
+   "zip": "90822",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "daniel.kneizeh@va.gov",
+    "phone": "",
+    "fullName": "Daniel Kneizeh"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/51b0f366270a45268a4ae264a3cdad64/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/80daa86c53f54058b8e46ecf9ca0053c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/92526129cc7f4ac880d86a03ee113b38/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/9d50d43986bf4e0688b3ed06e406b47b/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a545c58fed1e439c9034ffefe7e629f1/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b87ad6c36e6d4de38a4fedf7d2e01856/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/dfba28242c524c3aae5f89298d9e7bba/download"
+  ],
+  "responseDeadLine": "2027-01-08T17:00:00-08:00",
+  "solicitationNumber": "36C26227Q0100",
+  "title": "Preventative Maintenance, Inspection, & Repair Services For Gov-Owned Fume Hoods/Equipment",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "SDVOSBS",
+  "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Sole Source (FAR 19.14)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/f751827c64544dbaa21a25ff7f9c0e9a/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-27",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "58",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=03af069b1b0745eca9e48624b25f7c91",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV RICHMOND.SPE4A7",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AV RICHMOND.DLA AVIATION",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=03af069b1b0745eca9e48624b25f7c91&limit=1"
+   }
+  ],
+  "naicsCode": "334511",
+  "naicsCodes": [
+   "334511"
+  ],
+  "noticeId": "03af069b1b0745eca9e48624b25f7c91",
+  "officeAddress": {
+   "zipcode": "23237",
+   "city": "RICHMOND",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "DibbsBSM@dla.mil",
+    "fullName": "Questions regarding this solicitation should be emailed to the buyer listed in block 5 of the solicitation document which can be found under the Additional Information link.\nIf the Additional Information link does not work, please go to https://www.dibbs.bsm.dla.mil/Solicitations/ and type the solicitation number in the Global Search box.\n"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-28T00:00:00-05:00",
+  "solicitationNumber": "SPE4A727T6773",
+  "title": "58--TRANSDUCER ASSEMBLY,SO",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "HZC",
+  "typeOfSetAsideDescription": "Historically Underutilized Business (HUBZone) Set-Aside (FAR 19.13)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/03af069b1b0745eca9e48624b25f7c91/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-27",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "31",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=18449437581d4e4595b3fb2e0177daa2",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV RICHMOND.SPE4A6",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AV RICHMOND.DLA AVIATION",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=18449437581d4e4595b3fb2e0177daa2&limit=1"
+   }
+  ],
+  "naicsCode": "332991",
+  "naicsCodes": [
+   "332991"
+  ],
+  "noticeId": "18449437581d4e4595b3fb2e0177daa2",
+  "officeAddress": {
+   "zipcode": "23237",
+   "city": "RICHMOND",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "DibbsBSM@dla.mil",
+    "fullName": "Questions regarding this solicitation should be emailed to the buyer listed in block 5 of the solicitation document which can be found under the Additional Information link.\nIf the Additional Information link does not work, please go to https://www.dibbs.bsm.dla.mil/Solicitations/ and type the solicitation number in the Global Search box.\n"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-28T00:00:00-05:00",
+  "solicitationNumber": "SPE4A627T363K",
+  "title": "31--ROLLER SET,BEARING",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "HZC",
+  "typeOfSetAsideDescription": "Historically Underutilized Business (HUBZone) Set-Aside (FAR 19.13)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/18449437581d4e4595b3fb2e0177daa2/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-12-25",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "Z1AA",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0a981077d1714b0f952861ad62e50e09",
+  "fullParentPathCode": "057.5700.AFMC.AFSC.FA8137",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE SUSTAINMENT CENTER.FA8137  AFSC PZIOC",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0a981077d1714b0f952861ad62e50e09&limit=1"
+   }
+  ],
+  "naicsCode": "236220",
+  "naicsCodes": [
+   "236220"
+  ],
+  "noticeId": "0a981077d1714b0f952861ad62e50e09",
+  "officeAddress": {
+   "zipcode": "73145-9125",
+   "city": "TINKER AFB",
+   "countryCode": "USA",
+   "state": "OK"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "0",
+    "name": "0"
+   },
+   "state": {
+    "code": "OK",
+    "name": "Oklahoma"
+   },
+   "zip": "73145",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "isaac.demmers@us.af.mil",
+    "phone": "",
+    "fullName": "Isaac Demmers"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "Tamra.torres@us.af.mil",
+    "phone": "4053393513",
+    "fullName": "Tamra Torres"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/029c50d02a14408e99714fcd6635b8e5/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/033c7dad347f4951996260327ae491fc/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/039657a3b5c24372abf8b85045820db5/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/04ca1130f22541dd9a71dee7185070e9/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/05a3e5e0341446209b49da4cc841538a/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/0857e826d3be4aeb8b8f4849117be71c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/08cf32c45502454b86e5607ad97aa790/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/0b0593c6bdce426fb5d08b25c6c880f1/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/0f67e92d8c244493914147c825420f34/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/1144446300f2428a89577db10d5c4607/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/1189e33e91de47abaf078560007f893e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/1580a62575264f0db498c4b7cbef93df/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/17bb7a2a9fef4155b375bf32d6992f26/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/199bee4070c54c458a9b807ed47551a2/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/19efcdec4e334d0bbaa41b1e7a28c411/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/1a34f8bc4a0d41ac823d4eeb1d17bf04/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/22c8370d02ab4211a34744bf296c654a/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2358ca494bd44694b599de721df22168/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2455873401604d849646ea4c7017bdaa/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/24b21467cc9e4b3abb26748a7ede2559/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2757bf89948a4490ba81824a770eac86/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/292c85fff7d44a1b864e8cb7185d9aad/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2c2cf8c713824a27b6a0abea53050c9e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2f4a3c6998f14de08f3e0adbe98141ba/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/306cda04326445fa884a677a33e4e419/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/31fe5fc0f9f1426f9a74d7cbbbe6491c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/341940f6cca44f109dbf88fd66b5e241/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/35ff6ab3f72040f1b676d690053d23b2/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3641504cc0eb42beb1aba258c1c03e01/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/36f11f490b434d5f85aca57c34fe272d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/370677ddbcd24e57996fb3e22b8e3873/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/37d9d5063f7843ee84f4e179d4fac358/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3a70a0c683ed4b57812b548012a998bb/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3c1e7c956d6d45f689d00996f8d2e6ce/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3caacd8a32bf41d48f39c5e5bed2cb6b/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3e9d547d5cbc41cb9458aa067144cde3/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3edb46f45a2e4535af4ce9e480c59619/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/41f79442a4c14fdb8a8cb25c5535a03d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/465c1678e93643788091536538cccf03/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/46e4091f2bd94aa3ae37f3f57c8d5c20/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/480c82314fbf4b68adafaa53cf9230d9/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/48aea1e724aa4ec6821a08e325500d25/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4a1ab82bd5c54639b904046488f976fc/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4b3438d316374e5abd1112f0b7684167/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4c5d9b72b32d4326a375b65b5dd49e9b/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4d44389b97ee4da1a06deae7abc9966f/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4de63d7a4ee84154ab97da4a0a0a5a5e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/509514819b4b449cb61ad598417c550b/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/52bf0887e92f4435b49246e2236bc52f/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/55fd9942149943e2adfd3440bb442c7e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/59df9e837ca747ab8abacfb581783dc5/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5a8809d846ea4b75bbd3817973449248/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5d72478f7e984336aff5e933b5b87324/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5e0cc2861c024adfaf88e7963e522643/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5e1e0804efea491cadc30c9d3b3c842f/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5fb216aa4b79440f80595d66e7eb68cd/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/600c458ace4a43c0910bdf00695faf27/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6239782e558e4aaa86c8eca18be02cf8/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6263c61a147541f4a288f720f3be73e4/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/642bd5cae6714aab90a1a55829989b5b/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6616cae82f75458a83d4661d1e26ffe8/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6a6b3fed2c204bf9b667ada54e9789e9/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6a9cf0e73328484abbd33ab957d81cd0/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6c0eccda98b8433bbaa5f170db49bbc3/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6c36741bc6f9493bb557dada7c9c1a69/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6d125a1c0fd846299cc74fb4166e160d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6d94c16332c3462e839316dfda702132/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6dfc0ba8c2aa4268b682fc03beabf43a/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/735b9df9a9fe4e4e9120747a9528ed02/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/75b60e0c8e2749c29754e63d7bcba13d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/75b9af424c5e41ab8f816906d879edbd/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/769bda11b3df4bf2946c839e4c57a6e5/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/76c34100bd164d03a61a9f2e099c039b/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/76ce8d1c22584379bff0e187b57d0381/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/78cb6b56c0db4e7ca667fe9be5a68c38/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/7b68f087b5e24f26962a70d4e0c13baa/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/7c4d008d6636497cb05ab4fa8e1de2d1/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/7e8f1b6dff7c471c933916e54974a325/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/7fe08ab7057c4f4d8af3de94d6263d9e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/83a2978412f3440fbf3135a3229641d9/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8444ba460c5a4461b0304bf225092e82/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/84a33fd44f8b4100b67309656b5a5904/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/85fca9e40428419ca736f5ebd34b2d51/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/88c66cc347b14a8b8f2f5b170cc6d8a9/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8966460a717346acb4d55ff85f9494b3/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8a0eb4203cfd46b28affab6f4eee7fec/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8b7c132d495540d28d6a266231dde5b5/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8cb408458141414da7a8da596ce615e1/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8d5f0e10d76f42a788d018427c624df0/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8e83eca8b8d9481da8bf870df67910bf/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8f20a0ae14e34bdc8d0aeb79c82eccd0/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/90575dca62854a82b54cc0061dde1e18/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/940f769fa3a84ebb896cba6e24d0a62e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/957d97a56b2a44eeac8b2c63969f96f8/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/970e89021696492ca13095dbf65fb07e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/975dff223fda4021a6f5e0d971803e51/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/979e20876b224244b9d43390bf61f985/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/98c9deec17de419f88ebf3fba7338837/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/9a61505ee86b41d1a02a841c6beffdb4/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/9d1ba923838445dba590e5ff005d4766/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/9eaca007cc70461999dca427da12c633/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/9ff58a18fb5440609eefd0bd93257944/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a0635379e38a4faab321ef0ab8cc2ebf/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a2821d427395463499fe144aadbebe5c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a2ed3da2b9714fc1947ea2ae494f4c42/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a43d9a815b174fc18473461c1df5e727/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a70febba1f5b4dcfa6a483c17316f379/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a9cfc090caf34af384876923a49cdb9e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b0038674491541fd83472a04eb508829/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b0bd9b93d2c94d6d957b4964f5d9ec89/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b0f5fe3bb6e548a49de8043bed375396/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b299bb33f4454d99a76a8e4c69e38810/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b585097836eb46d4b1cf8913cf0d3fd6/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b6c4b4d4223a4fb1990dc9fa97766dc3/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b8dc9397f538472195c685735d455741/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/bab02d281d404cb58821a7d0330eed99/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/bd67fa39d4404611a208102b9f5ea4d4/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/be34a1b41a404ea68895f134d4c877c1/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/bfa63ccc1aae442c829edfef8e3b8c5b/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/bffb32669e4e41128f401e4da74def3b/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c140cb01453045d2881fd47b0e2cbc39/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c1bcc15858644068aea9862009d88dbb/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c674325ae69341b89768ae4ee1a00033/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c8ef5d0071234b718f05e54db389b082/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/cb10cc1800c7435c8f41687085a276e0/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/cb4719c2875343be820a6cc31610045e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/cb7df212fe3945f59ee823612aef8ca6/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/cde7c56baf4c406b898c478ccb33ba97/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d28043146498439cbff2fecb2f3489f5/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d36921eba9b546caa00ea3f6a972ceda/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d57df3d07e0d45ceaeef1d112b3f79b0/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/da2dbcfb9e444b29b9fdf6c28dad2c0c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/db56d3a1fdb543a5a2d89f0b42b3fc3a/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/db8313bc88e449a5a8ec09884e39c1c3/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/dbfd77b9128f4ff29bf4460ad15bc4e3/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/dd2b913ca15241f9b85c4f5f0e4d2e2f/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/dd31a2afff824819a856eebb8c611a06/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/de834b530dcd49f8a6fe337f1c2d2dcd/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e3699cb66b574fdb9e210cbe4010e73d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e72b0b3f79394de8816de3ac2844bd9d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e91959b27e7c4b66bc5be167978f3f19/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ec96b9e7d84d4fb3aacb62707c7beece/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ee8296ed771a45f08806f5a5bfe68b13/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f3b597e2df394a4b89de25daa73ca1f4/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f649f194bb6e4e3d83c98e7044d61e91/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f86af8ebcea149a789cb06507946b062/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f90b7c2b7f82483e83f96d04278a81be/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f9ae124f3b82424ea4accab5a51fc5f3/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/faa07b60767044ecbcaaaf45d90f7259/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/fb6ed3e18a3948f78b804d9bc296d054/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/fb86b9acbb91415daa2134f22fe8a5ad/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/fc99f2e18e1e4908b39f83b360cc8b32/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/fe9d6e978ee4404fb2acb88a126cbbe3/download"
+  ],
+  "responseDeadLine": "2027-01-15T14:00:00-06:00",
+  "solicitationNumber": "FA813727R0002",
+  "title": "WWYK250063 - INSTALL REACT VII FACILITY, B9001, POST V19",
+  "type": "Solicitation",
+  "typeOfSetAside": "WOSB",
+  "typeOfSetAsideDescription": "SBA Certified Women-Owned Small Business (WOSB) Program Set-Aside (FAR 19.15)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0a981077d1714b0f952861ad62e50e09/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-17",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": "Q522",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=01f7d4509cbf4531bee533026074441e",
+  "fullParentPathCode": "075.7527.75H706",
+  "fullParentPathName": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF.INDIAN HEALTH SERVICE.GREAT PLAINS AREA INDIAN HEALTH SVC",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=01f7d4509cbf4531bee533026074441e&limit=1"
+   }
+  ],
+  "naicsCode": "561320",
+  "naicsCodes": [
+   "561320"
+  ],
+  "noticeId": "01f7d4509cbf4531bee533026074441e",
+  "officeAddress": {
+   "zipcode": "57401",
+   "city": "ABERDEEN",
+   "countryCode": "USA",
+   "state": "SD"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "17620",
+    "name": "Eagle Butte"
+   },
+   "state": {
+    "code": "SD",
+    "name": "South Dakota"
+   },
+   "zip": "57625",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "7014772527",
+    "type": "primary",
+    "email": "jody.keplin@ihs.gov",
+    "phone": "7014778416",
+    "fullName": "Jody Keplin"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/01e85ccd61874811acded7184ed9b98d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/59627c8484104061b47e34a84b947f68/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8b1d1a3fbf884b329d6fdfdf5485c1b2/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/9a009ce6abf5498fa0c6a1167c9e28c7/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b0a62341b6d445b891af3856006ef789/download"
+  ],
+  "responseDeadLine": "2027-01-16T12:00:00-06:00",
+  "solicitationNumber": "75H70627Q00022",
+  "title": "100% ISBEE Firm Fixed-Price, Non-personal, commercial service for a CT/X-Ray Technologists Services at the Cheyenne River Health Center in Eagle Butte, South Dakota.",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "ISBEE",
+  "typeOfSetAsideDescription": "Indian Small Business Economic Enterprise",
+  "uiLink": "https://sam.gov/workspace/contract/opp/01f7d4509cbf4531bee533026074441e/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2026-12-31",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": "S112",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0933a0a14e704e23976ca3a18e4cd87d",
+  "fullParentPathCode": "075.7527",
+  "fullParentPathName": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF.INDIAN HEALTH SERVICE",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0933a0a14e704e23976ca3a18e4cd87d&limit=1"
+   }
+  ],
+  "naicsCode": "221122",
+  "naicsCodes": [
+   "221122"
+  ],
+  "noticeId": "0933a0a14e704e23976ca3a18e4cd87d",
+  "officeAddress": {
+   "zipcode": "20852",
+   "city": "Rockville",
+   "countryCode": "US",
+   "state": "MD"
+  },
+  "organizationType": "AGENCY",
+  "placeOfPerformance": {
+   "city": {
+    "code": "10375",
+    "name": "Browning"
+   },
+   "state": {
+    "code": "MT",
+    "name": "Montana"
+   },
+   "zip": "59417",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "shannon.connelly@ihs.gov",
+    "phone": "4063386452",
+    "fullName": "Shannon Connelly"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-30T13:00:00-07:00",
+  "solicitationNumber": "SN75H70927BAO-015",
+  "title": "BFSU Utility - Electricity Services",
+  "type": "Special Notice",
+  "typeOfSetAside": "ISBEE",
+  "typeOfSetAsideDescription": "Indian Small Business Economic Enterprise",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0933a0a14e704e23976ca3a18e4cd87d/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-31",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "Y1JZ",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=10ff7eec9808403bbf3f99abe5e1b04f",
+  "fullParentPathCode": "017.1700.NAVFAC.NAVFAC ATLANTIC CMD.NAVFAC MID-ATLANTIC.N40085",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVFAC.NAVFAC ATLANTIC CMD.NAVFAC MID-ATLANTIC.NAVFACSYSCOM MID-ATLANTIC",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=10ff7eec9808403bbf3f99abe5e1b04f&limit=1"
+   }
+  ],
+  "naicsCode": "236220",
+  "naicsCodes": [
+   "236220"
+  ],
+  "noticeId": "10ff7eec9808403bbf3f99abe5e1b04f",
+  "officeAddress": {
+   "zipcode": "23511-0395",
+   "city": "NORFOLK",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "PHILADELPHIA NAVY YARD, PA",
+   "city": {
+    "code": "60000",
+    "name": "Philadelphia"
+   },
+   "state": {
+    "code": "PA",
+    "name": "Pennsylvania"
+   },
+   "zip": "19112",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "amber.k.stovall.civ@us.navy.mil",
+    "phone": "7573410146",
+    "fullName": "AMBER STOVALL"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/285eb3946662479e872f9be6578198ca/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5ec0f0437f584078be3b88e191bdc6c6/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6601a2ceda8e4db39dc29625a6958c53/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6a8f573e925c45f1b58bac6dc6de0e74/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/797afbb9aee84ef1b5984cdf0442c4be/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/7a3653baea0e4f18b66386fca08e30fd/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/875a18e6b1fb42caa9de2c6140d52143/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/9a3661eadef24d03a40fbde455985d53/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/a2534e6d39d8419a979c5e4b5df353d3/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/fdf297319e1142e296a7eae41b08ff05/download"
+  ],
+  "responseDeadLine": "2027-01-04T14:00:00-05:00",
+  "solicitationNumber": "N4008527R0017",
+  "title": "RM16-1405 BUILDING 592 RENOVATIONS",
+  "type": "Solicitation",
+  "typeOfSetAside": "8A",
+  "typeOfSetAsideDescription": "8(a) Set-Aside (FAR 19.8)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/10ff7eec9808403bbf3f99abe5e1b04f/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-12-16",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "J059",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=1e3039f90c524579810cd81a57ebf60e",
+  "fullParentPathCode": "017.1700.NAVFAC.NAVFAC PACIFIC CMD.NAVFAC NW.N44255",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVFAC.NAVFAC PACIFIC CMD.NAVFAC NORTHWEST NW.NAVFACSYSCOM NORTHWEST",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=1e3039f90c524579810cd81a57ebf60e&limit=1"
+   }
+  ],
+  "naicsCode": "236220",
+  "naicsCodes": [
+   "236220"
+  ],
+  "noticeId": "1e3039f90c524579810cd81a57ebf60e",
+  "officeAddress": {
+   "zipcode": "98315-1101",
+   "city": "SILVERDALE",
+   "countryCode": "USA",
+   "state": "WA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "2000 W Marine View Dr, Everett, WA 98201",
+   "zip": "98201"
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "micah.m.nazarino.civ@us.navy.mil",
+    "phone": "5642529013",
+    "fullName": "Micah Nazarino"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "rebecca.s.tangen.civ@us.navy.mil",
+    "phone": "360-771-1607",
+    "fullName": "Rebecca Tangen"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-23T13:00:00-08:00",
+  "solicitationNumber": "N4425527RE002",
+  "title": "Install 10 New Digital Feeder Breakers, Vault C, Everett",
+  "type": "Solicitation",
+  "typeOfSetAside": "8A",
+  "typeOfSetAsideDescription": "8(a) Set-Aside (FAR 19.8)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/1e3039f90c524579810cd81a57ebf60e/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-04-01",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "F108",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0e97e5b4360540928e85f770fbc5d97f",
+  "fullParentPathCode": "021.2100.USACE.SPD.SPK.W91238",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE ARMY.US ARMY CORPS OF ENGINEERS.ENGINEER DIVISION SOUTH PACIFIC.ENDIST SACRAMENTO.W075 ENDIST SACRAMENTO",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0e97e5b4360540928e85f770fbc5d97f&limit=1"
+   }
+  ],
+  "naicsCode": "562910",
+  "naicsCodes": [
+   "562910"
+  ],
+  "noticeId": "0e97e5b4360540928e85f770fbc5d97f",
+  "officeAddress": {
+   "zipcode": "95814-2922",
+   "city": "SACRAMENTO",
+   "countryCode": "USA",
+   "state": "CA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "",
+   "state": {
+    "code": "UT",
+    "name": "Utah"
+   },
+   "zip": "84074",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "erin.m.chilson@usace.army.mil",
+    "phone": "",
+    "fullName": "Erin Chilson"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "amelia.k.bryant@usace.army.mil",
+    "phone": "",
+    "fullName": "Amelia K. Bryant"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/00b064066dc34c56be7900573957863f/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/13e0f7967c0949b7ba09f447e0974ca2/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/1ea6d6c98c4545668fdffc437584d053/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2f1567e7f09a4dafb3cc59d8587d1b01/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2f9973f800ab45dfb4db83e52e39b080/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4464648ebcce44029ce51cd3f2a91d51/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4867807eceeb435db1287e06dada7348/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/53676aeee30644e4bc846f0413e735aa/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/54aa9fb6bca34cb1b2e12513c103f8ae/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/56f21e6027cd49268ae226bc5a39c76c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/5e276040dafa464f8ea7061c0b08ca17/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/66e9443df70d478fb77aa6abe6c1da35/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6c492fcef7a14f41872c69d6a2233c4c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/76d4d8c33e304db4b22ff64c081626f0/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/76ff579597fc430c976b36655b9ccf76/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/93ee950ed2404776b63b036023b2488f/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/973274d5614d41c1acc57b2f3bda820a/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/9c2dcee4a03549ab8382654f5ed4a783/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b94184a238f94e51b834e1f3f01b840c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c70b029d54c34cd2af454aa7563cda90/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d5b8c79844bd48778d9ee6b42579af4c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ddb48104ddc84cafbb84fd7d44875c68/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f1a37d2ebac74b75a92015309ed62592/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f217a62c67464e49b02d3a83da4a9a02/download"
+  ],
+  "responseDeadLine": "2027-01-19T10:00:00-08:00",
+  "solicitationNumber": "W9123827RA002",
+  "title": "Environmental Remediation Services Multiple Award Task Order Contract (MATOC) with Concurrent Seed Project (Carrington Island MRS)",
+  "type": "Solicitation",
+  "typeOfSetAside": "SBP",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Partial",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0e97e5b4360540928e85f770fbc5d97f/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-02-06",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "R499",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=a26d1e7d031e4e7da7fdd02419afc2bb",
+  "fullParentPathCode": "075.7523.75D301",
+  "fullParentPathName": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF.CENTERS FOR DISEASE CONTROL AND PREVENTION.CDC OFFICE OF ACQUISITION SERVICES",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=a26d1e7d031e4e7da7fdd02419afc2bb&limit=1"
+   }
+  ],
+  "naicsCode": "541690",
+  "naicsCodes": [
+   "541690"
+  ],
+  "noticeId": "a26d1e7d031e4e7da7fdd02419afc2bb",
+  "officeAddress": {
+   "zipcode": "30333",
+   "city": "ATLANTA",
+   "countryCode": "USA",
+   "state": "GA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "4000",
+    "name": "Atlanta"
+   },
+   "state": {
+    "code": "GA",
+    "name": "Georgia"
+   },
+   "zip": "30341",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "uwo8@cdc.gov",
+    "phone": "4044981312",
+    "fullName": "Howard D. Bish"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "ehu0@cdc.gov",
+    "phone": "7704888239",
+    "fullName": "Henrietta Fumbah"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/227b46fe21a44c8ca228c6616e1620ef/download"
+  ],
+  "responseDeadLine": "2027-01-22T17:00:00-05:00",
+  "solicitationNumber": "75D301-27-R-73532",
+  "title": "Safety, Prevention, Epidemiology, and Education Development for Health Care and Antimicrobial Resistance - SPEED 2027-2032",
+  "type": "Presolicitation",
+  "typeOfSetAside": "SBP",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Partial",
+  "uiLink": "https://sam.gov/workspace/contract/opp/a26d1e7d031e4e7da7fdd02419afc2bb/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-05",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": null,
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=a524134bfe804d8cb93dfefdecd93c07",
+  "fullParentPathCode": "097.97AS.DLA AVIATION.DLA AV RICHMOND.SPE4A5",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA AVIATION.DLA AV RICHMOND.DLA AVIATION",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=a524134bfe804d8cb93dfefdecd93c07&limit=1"
+   }
+  ],
+  "naicsCode": null,
+  "naicsCodes": [],
+  "noticeId": "a524134bfe804d8cb93dfefdecd93c07",
+  "officeAddress": {
+   "zipcode": "23237",
+   "city": "RICHMOND",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Karl.Bryan@dla.mil",
+    "phone": "8048750426",
+    "fullName": "Karl Bryan"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-21T15:00:00-05:00",
+  "solicitationNumber": "SPE4A5-27",
+  "title": "Collins FY27",
+  "type": "Sources Sought",
+  "typeOfSetAside": "8AN",
+  "typeOfSetAsideDescription": "8(a) Sole Source (FAR 19.8)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/a524134bfe804d8cb93dfefdecd93c07/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-14",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "S208",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=914c5e9cfd5542c09efa26114ea9776a",
+  "fullParentPathCode": "036.3600.36C244",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.244-NETWORK CONTRACT OFFICE 4 (36C244)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=914c5e9cfd5542c09efa26114ea9776a&limit=1"
+   }
+  ],
+  "naicsCode": "561730",
+  "naicsCodes": [
+   "561730"
+  ],
+  "noticeId": "914c5e9cfd5542c09efa26114ea9776a",
+  "officeAddress": {
+   "zipcode": "15215",
+   "city": "PITTSBURGH",
+   "countryCode": "USA",
+   "state": "PA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "state": {
+    "code": "DE",
+    "name": "Delaware"
+   },
+   "zip": "19805",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Amy.Demarest@va.gov",
+    "phone": "4126544627",
+    "fullName": "Amy Demarest"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "nicholas.guzenski@va.gov",
+    "phone": "",
+    "fullName": "Nicholas Guzenski"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b456606067434410ac7e24ca5f055088/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b686788e0ce744ada2c45f97150c62c4/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/bda4d6909dca4a238a436e17c66ce2f3/download"
+  ],
+  "responseDeadLine": "2026-12-30T12:00:00-05:00",
+  "solicitationNumber": "36C4427Q0133",
+  "title": "Landscaping - Wilmington VAMC",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "VSA",
+  "typeOfSetAsideDescription": "Veteran-Owned Small Business Set-Aside (specific to Department of Veterans Affairs)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/914c5e9cfd5542c09efa26114ea9776a/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-21",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": "7320",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=830b877774374fe580db3fdc4659749e",
+  "fullParentPathCode": "075.7527.75H706",
+  "fullParentPathName": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF.INDIAN HEALTH SERVICE.GREAT PLAINS AREA INDIAN HEALTH SVC",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=830b877774374fe580db3fdc4659749e&limit=1"
+   }
+  ],
+  "naicsCode": "335220",
+  "naicsCodes": [
+   "335220"
+  ],
+  "noticeId": "830b877774374fe580db3fdc4659749e",
+  "officeAddress": {
+   "zipcode": "57401",
+   "city": "ABERDEEN",
+   "countryCode": "USA",
+   "state": "SD"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "17620",
+    "name": "Eagle Butte"
+   },
+   "state": {
+    "code": "SD",
+    "name": "South Dakota"
+   },
+   "zip": "57625",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "jeremiah.tsoodle@ihs.gov",
+    "phone": "",
+    "fullName": "Jeremiah Tsoodle"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/90c3b7e72caf43c58d7de79ea7639fdc/download"
+  ],
+  "responseDeadLine": "2027-01-06T16:00:00-06:00",
+  "solicitationNumber": "IHS-SS-27-1533091",
+  "title": "Sources Sought: Appliances for quarters for the Cheyenne River Service Unit in Eagle Butte, SD",
+  "type": "Sources Sought",
+  "typeOfSetAside": "IEE",
+  "typeOfSetAsideDescription": "Indian Economic Enterprise",
+  "uiLink": "https://sam.gov/workspace/contract/opp/830b877774374fe580db3fdc4659749e/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-02-26",
+  "archiveType": "autocustom",
+  "award": {
+   "awardee": {}
+  },
+  "baseType": "Presolicitation",
+  "classificationCode": "3930",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=2013f5aa09924563bb8c168eaff825e6",
+  "fullParentPathCode": "036.3600.36C248",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.248-NETWORK CONTRACT OFFICE 8 (36C248)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=2013f5aa09924563bb8c168eaff825e6&limit=1"
+   }
+  ],
+  "naicsCode": "333924",
+  "naicsCodes": [
+   "333924"
+  ],
+  "noticeId": "2013f5aa09924563bb8c168eaff825e6",
+  "officeAddress": {
+   "zipcode": "33637",
+   "city": "TAMPA",
+   "countryCode": "USA",
+   "state": "FL"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "Department of Veterans Affairs North Florida South Georgia VHS",
+   "streetAddress2": " 1601 SW Archer Road",
+   "city": {
+    "name": "Gainesville"
+   },
+   "state": {
+    "name": "FL"
+   },
+   "zip": "32608-1197",
+   "country": {}
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Jeremy.Parrish@va.gov",
+    "phone": "352-283-9220",
+    "title": "Contracting Officer",
+    "fullName": "Jeremy Parrish"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/30be09cec1044fb0bdf6285b0cfb59c8/download"
+  ],
+  "responseDeadLine": "2026-12-28T16:30:00-05:00",
+  "solicitationNumber": "36C24827Q0218",
+  "title": "3930--FY27 GNV Forklift    573-27-1-3130-0004",
+  "type": "Presolicitation",
+  "typeOfSetAside": "SDVOSBC",
+  "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/2013f5aa09924563bb8c168eaff825e6/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-30",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "W099",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=309ad894cd354440aea82f8605368385",
+  "fullParentPathCode": "036.3600.36C250",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.250-NETWORK CONTRACT OFFICE 10 (36C250)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=309ad894cd354440aea82f8605368385&limit=1"
+   }
+  ],
+  "naicsCode": "532490",
+  "naicsCodes": [
+   "532490"
+  ],
+  "noticeId": "309ad894cd354440aea82f8605368385",
+  "officeAddress": {
+   "zipcode": "45428",
+   "city": "DAYTON",
+   "countryCode": "USA",
+   "state": "OH"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "ronald.heidemann@va.gov",
+    "phone": "5135593708",
+    "fullName": "Ron Heidemann"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3efc0b70950349df87f5ecf188f57c21/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/3f549dec0aab416fa47fc1b2fc1ae537/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/52fa6a0cad34407c88e33d63820f2122/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/7049808b8b56463ba375ab2146fb820e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8f23d10d7d424a9c9cbc19debc9ac4e2/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c232e52cd596438f9a2596ec0b7a6f9d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e90ad9e4b3324b7998b7083ad47ae9fe/download"
+  ],
+  "responseDeadLine": "2027-01-15T10:00:00-05:00",
+  "solicitationNumber": "36C25027Q0115",
+  "title": "Bulk Oxygen Rental & Support  Services - 539",
+  "type": "Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/309ad894cd354440aea82f8605368385/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-24",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "F020",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=54bce4bf5cd8471887856caade118415",
+  "fullParentPathCode": "036.3600.36C246",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACTING OFFICE 6 (36C246)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=54bce4bf5cd8471887856caade118415&limit=1"
+   }
+  ],
+  "naicsCode": "562998",
+  "naicsCodes": [
+   "562998"
+  ],
+  "noticeId": "54bce4bf5cd8471887856caade118415",
+  "officeAddress": {
+   "zipcode": "23667",
+   "city": "HAMPTON",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "58860",
+    "name": "Salisbury"
+   },
+   "state": {
+    "code": "NC",
+    "name": "North Carolina"
+   },
+   "zip": "28144",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Aleshia.Hernandez@va.gov",
+    "phone": "910-822-7095",
+    "title": "Contracting Officer",
+    "fullName": "Aleshia Hernandez"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/118931278f61496b992057e477d10823/download"
+  ],
+  "responseDeadLine": "2026-12-24T08:00:00-05:00",
+  "solicitationNumber": "36C24627Q0214",
+  "title": "F020--Pond Maintenance",
+  "type": "Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/54bce4bf5cd8471887856caade118415/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-04-01",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "Z2DZ",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=6a77210c88d743a7ae11ec6a1d7053d6",
+  "fullParentPathCode": "036.3600.36C241",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.241-NETWORK CONTRACT OFFICE 01 (36C241)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=6a77210c88d743a7ae11ec6a1d7053d6&limit=1"
+   }
+  ],
+  "naicsCode": "236220",
+  "naicsCodes": [
+   "236220"
+  ],
+  "noticeId": "6a77210c88d743a7ae11ec6a1d7053d6",
+  "officeAddress": {
+   "zipcode": "04330",
+   "city": "TOGUS",
+   "countryCode": "USA",
+   "state": "ME"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "5320",
+    "name": "5320"
+   },
+   "state": {
+    "code": "MA",
+    "name": "Massachusetts"
+   },
+   "zip": "01730",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "chelsea.rodrigue@va.gov",
+    "phone": "(413) 584-4040",
+    "title": "Contract Specialist",
+    "fullName": "Chelsea L Rodrigue"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/0121fb46c40d467ab578c776c4eb342d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/105c57ece76b41d2bfed533350b56501/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/21ce424ca2d8440eb428f0de6add97e0/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6f2541d6771149fbb08e438d426329bd/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8b0c9e7ede7c4ddeb3b39107deb70510/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d2402b6f623e41048e9c0f8d5f628d09/download"
+  ],
+  "responseDeadLine": "2027-01-21T16:00:00-05:00",
+  "solicitationNumber": "36C24127Q0005",
+  "title": "Z2DZ--518-20-103 Exterior Envelope Upgrades, BLDG 2 - FY27 NRM",
+  "type": "Solicitation",
+  "typeOfSetAside": "SDVOSBC",
+  "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/6a77210c88d743a7ae11ec6a1d7053d6/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-03-18",
+  "archiveType": "autocustom",
+  "award": {
+   "awardee": {}
+  },
+  "baseType": "Presolicitation",
+  "classificationCode": "Z2DZ",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=6eae7b2be24b4002bfd5218c07b2a759",
+  "fullParentPathCode": "036.3600.36C241",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.241-NETWORK CONTRACT OFFICE 01 (36C241)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=6eae7b2be24b4002bfd5218c07b2a759&limit=1"
+   }
+  ],
+  "naicsCode": "236220",
+  "naicsCodes": [
+   "236220"
+  ],
+  "noticeId": "6eae7b2be24b4002bfd5218c07b2a759",
+  "officeAddress": {
+   "zipcode": "04330",
+   "city": "TOGUS",
+   "countryCode": "USA",
+   "state": "ME"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "",
+   "streetAddress2": "",
+   "city": {},
+   "state": {},
+   "zip": "",
+   "country": {}
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "chelsea.rodrigue@va.gov",
+    "phone": "(413) 584-4040",
+    "title": "Contract Specialist",
+    "fullName": "Chelsea L Rodrigue"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/90ffb552a01c406eafa61779468f3211/download"
+  ],
+  "responseDeadLine": "2026-12-18T15:00:00-05:00",
+  "solicitationNumber": "36C24127Q0005",
+  "title": "Z2DZ--518-20-103 Exterior Envelope Upgrades, BLDG 2 - FY27 NRM",
+  "type": "Presolicitation",
+  "typeOfSetAside": "SDVOSBC",
+  "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/6eae7b2be24b4002bfd5218c07b2a759/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-02-15",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "2310",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=7d192fa5a9e044e296eb7407633b4974",
+  "fullParentPathCode": "036.3600.36C248",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.248-NETWORK CONTRACT OFFICE 8 (36C248)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=7d192fa5a9e044e296eb7407633b4974&limit=1"
+   }
+  ],
+  "naicsCode": "336999",
+  "naicsCodes": [
+   "336999"
+  ],
+  "noticeId": "7d192fa5a9e044e296eb7407633b4974",
+  "officeAddress": {
+   "zipcode": "33637",
+   "city": "TAMPA",
+   "countryCode": "USA",
+   "state": "FL"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {},
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "benjamin.amato@va.gov",
+    "phone": "407-646-4005",
+    "title": "Contract Specialist",
+    "fullName": "Benjamin Amato"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "shawn.autrey@va.gov",
+    "phone": "4076464013",
+    "fullName": "Shawn Autrey"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c2c85a270ff742378625435d83fdc959/download"
+  ],
+  "responseDeadLine": "2027-01-13T13:00:00-05:00",
+  "solicitationNumber": "36C24827Q0206",
+  "title": "2310--FY27 Golf Carts",
+  "type": "Solicitation",
+  "typeOfSetAside": "SDVOSBC",
+  "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/7d192fa5a9e044e296eb7407633b4974/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-30",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Presolicitation",
+  "classificationCode": "W099",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=839b9f89f13b415e9558b4615bf46b68",
+  "fullParentPathCode": "036.3600.36C250",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.250-NETWORK CONTRACT OFFICE 10 (36C250)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=839b9f89f13b415e9558b4615bf46b68&limit=1"
+   }
+  ],
+  "naicsCode": null,
+  "naicsCodes": [],
+  "noticeId": "839b9f89f13b415e9558b4615bf46b68",
+  "officeAddress": {
+   "zipcode": "45428",
+   "city": "DAYTON",
+   "countryCode": "USA",
+   "state": "OH"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "ronald.heidemann@va.gov",
+    "phone": "5135593708",
+    "fullName": "Ron Heidemann"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/21b21b448d0746bd95e96cfb79462a96/download"
+  ],
+  "responseDeadLine": "2027-01-15T10:00:00-05:00",
+  "solicitationNumber": "36C25027Q0115",
+  "title": "Bulk Oxygen Rental & Support  Services - 539",
+  "type": "Presolicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/839b9f89f13b415e9558b4615bf46b68/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-03-14",
+  "archiveType": "autocustom",
+  "award": {
+   "awardee": {}
+  },
+  "baseType": "Presolicitation",
+  "classificationCode": "2310",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=8d8de194a2d047e8b18b454277a8fb75",
+  "fullParentPathCode": "036.3600.36C248",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.248-NETWORK CONTRACT OFFICE 8 (36C248)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=8d8de194a2d047e8b18b454277a8fb75&limit=1"
+   }
+  ],
+  "naicsCode": "336999",
+  "naicsCodes": [
+   "336999"
+  ],
+  "noticeId": "8d8de194a2d047e8b18b454277a8fb75",
+  "officeAddress": {
+   "zipcode": "33637",
+   "city": "TAMPA",
+   "countryCode": "USA",
+   "state": "FL"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "",
+   "streetAddress2": "",
+   "city": {},
+   "state": {},
+   "zip": "",
+   "country": {}
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "benjamin.amato@va.gov",
+    "phone": "407-646-4005",
+    "title": "Contract Specialist",
+    "fullName": "Benjamin Amato"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/0b72a80a7e104deb99385a3521f4ef45/download"
+  ],
+  "responseDeadLine": "2027-01-13T13:00:00-05:00",
+  "solicitationNumber": "36C24827Q0206",
+  "title": "2310--FY27 Golf Carts",
+  "type": "Presolicitation",
+  "typeOfSetAside": "SDVOSBC",
+  "typeOfSetAsideDescription": "Service-Disabled Veteran-Owned Small Business (SDVOSB) Set-Aside (FAR 19.14)",
+  "uiLink": "https://sam.gov/workspace/contract/opp/8d8de194a2d047e8b18b454277a8fb75/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-03-21",
+  "archiveType": "autocustom",
+  "award": {
+   "awardee": {}
+  },
+  "baseType": "Presolicitation",
+  "classificationCode": "F020",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=b0398970092543649c72f6184103b178",
+  "fullParentPathCode": "036.3600.36C246",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.246-NETWORK CONTRACTING OFFICE 6 (36C246)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=b0398970092543649c72f6184103b178&limit=1"
+   }
+  ],
+  "naicsCode": "562998",
+  "naicsCodes": [
+   "562998"
+  ],
+  "noticeId": "b0398970092543649c72f6184103b178",
+  "officeAddress": {
+   "zipcode": "23667",
+   "city": "HAMPTON",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "streetAddress": "Salisbury VA Medical Center",
+   "streetAddress2": " 1601 Brenner Avenue.",
+   "city": {
+    "name": "Salisbury"
+   },
+   "state": {
+    "name": "NC"
+   },
+   "zip": "28144",
+   "country": {}
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Aleshia.Hernandez@va.gov",
+    "phone": "910-822-7095",
+    "title": "Contracting Officer",
+    "fullName": "Aleshia Hernandez"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/bfe8f0bae5dd4f699948a87c1b62c188/download"
+  ],
+  "responseDeadLine": "2026-12-21T08:00:00-05:00",
+  "solicitationNumber": "36C24627Q0214",
+  "title": "F020--Pond Maintenance",
+  "type": "Presolicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/b0398970092543649c72f6184103b178/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-02-26",
+  "archiveType": "autocustom",
+  "award": {
+   "awardee": {}
+  },
+  "baseType": "Presolicitation",
+  "classificationCode": "3930",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=ddd18ccc81df45199a4b0b0f05b68886",
+  "fullParentPathCode": "036.3600.36C248",
+  "fullParentPathName": "VETERANS AFFAIRS, DEPARTMENT OF.VETERANS AFFAIRS, DEPARTMENT OF.248-NETWORK CONTRACT OFFICE 8 (36C248)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=ddd18ccc81df45199a4b0b0f05b68886&limit=1"
+   }
+  ],
+  "naicsCode": "333924",
+  "naicsCodes": [
+   "333924"
+  ],
+  "noticeId": "ddd18ccc81df45199a4b0b0f05b68886",
+  "officeAddress": {
+   "zipcode": "33637",
+   "city": "TAMPA",
+   "countryCode": "USA",
+   "state": "FL"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {},
+   "state": {},
+   "country": {}
+  },
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "Jeremy.Parrish@va.gov",
+    "title": "Contract Specialist",
+    "fullName": "Jeremy C Parrish"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2e2b557dc9b64d8b8d56d25c177617ba/download"
+  ],
+  "responseDeadLine": "2026-12-28T16:30:00-05:00",
+  "solicitationNumber": "36C24827Q0218",
+  "title": "3930--FY27 GNV Forklift    573-27-1-3130-0004",
+  "type": "Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/ddd18ccc81df45199a4b0b0f05b68886/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-09-30",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": null,
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=05ea463f914a4904a5025498b9742c22",
+  "fullParentPathCode": "089.8900.893033",
+  "fullParentPathName": "ENERGY, DEPARTMENT OF.ENERGY, DEPARTMENT OF.EM-ENVIRONMENTAL MGMT CON BUS CTR",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=05ea463f914a4904a5025498b9742c22&limit=1"
+   }
+  ],
+  "naicsCode": "562910",
+  "naicsCodes": [
+   "562910"
+  ],
+  "noticeId": "05ea463f914a4904a5025498b9742c22",
+  "officeAddress": {
+   "zipcode": "45202",
+   "city": "CINCINNATI",
+   "countryCode": "USA",
+   "state": "OH"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "EMProcurementNews@emcbc.doe.gov",
+    "phone": "",
+    "fullName": "Aaron Deckard"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/028f835be0434abaa4d7748d5823d7de/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/11e7ba74bc5545d78092c193fd9ef0a5/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/175424f1064e41b9b4cbdca3bde1bfd7/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/22c956aa907f4c7ca83f67cfdda8a4d7/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2c6ca8e91b2a478d9f9e8ef9b2859bb8/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/4347088585174fae93ceb3c3f5ea494f/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/50ec99dcfe20421eba78eeeaed65bf8a/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/61520a07cea34010b869adb9ce17aed0/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/65ff0e74b5144f3bae66f47f95c01fa0/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6dd9fa366fa640f8905e125a132ec1d5/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/6ea6595135c7438d9f13e5e8be6cd93b/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/7f5f6dcee1ae4e93a22949bd5f650916/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/80950b8a87da4a4b88b7c54b79973abd/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/81abeae28ae141008bca1eee81e51b20/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/accf8b996d3c4097a9110a4dc23f324a/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ad6429fded41479980c539e228192551/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c028cfdc8903494192619e01fea3bf44/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c1b2a5ce7b5c405e994457ce8f940c69/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/c38462280d6f444fb425e79e9c67a11c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/cb985391d24d477db7aac4c5c02c9d6e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/cc2198776f88434ba034d0bb37f4c27f/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/da26778bf85e49ab94928623b73d15fd/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/e226e0bfe14448f882fb60b81823c784/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/eb296c3b8e5d4815a214f2f7855a18e8/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f68ca7f651a748f58295752e527451ef/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/fbeff89feba74ef185f3480fff3ef889/download"
+  ],
+  "responseDeadLine": null,
+  "solicitationNumber": "EM_PROCUREMENT_UPDATE",
+  "title": "DEPARTMENT OF ENERGY OFFICE OF ENVIRONMENTAL MANAGEMENT SPECIAL NOTICE - PROCUREMENT SCHEDULE UPDATE",
+  "type": "Special Notice",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/05ea463f914a4904a5025498b9742c22/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2029-08-17",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": null,
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=09c1ca810c0c429d8a07326c1dcb09d3",
+  "fullParentPathCode": "089.8900.899042",
+  "fullParentPathName": "ENERGY, DEPARTMENT OF.ENERGY, DEPARTMENT OF.ORNL UT-BATTELLE LLC-DOE CONTRACTOR",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=09c1ca810c0c429d8a07326c1dcb09d3&limit=1"
+   }
+  ],
+  "naicsCode": "54171",
+  "naicsCodes": [
+   "54171"
+  ],
+  "noticeId": "09c1ca810c0c429d8a07326c1dcb09d3",
+  "officeAddress": {
+   "zipcode": "37831",
+   "city": "Oak Ridge",
+   "countryCode": "USA",
+   "state": "TN"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "40000",
+    "name": "Knoxville"
+   },
+   "state": {
+    "code": "TN",
+    "name": "Tennessee"
+   },
+   "zip": "37932",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "chinthavalim@ornl.gov",
+    "phone": "8653411411",
+    "fullName": "Dr. Madhu Chinthavali"
+   },
+   {
+    "type": "secondary",
+    "email": "nolenk@ornl.gov",
+    "phone": "",
+    "fullName": "Karen Nolen"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/0295aece3a8b4c7c87861fb2b26caac0/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/51ee1bc938eb4fac8ea3407526ea44e2/download"
+  ],
+  "responseDeadLine": "2029-08-02T12:00:00-04:00",
+  "solicitationNumber": "ORNL-GRIDC-TC-2024",
+  "title": "Grid Research Innovation and Development Center Technology Collaborations for US Power Electronics Industries",
+  "type": "Special Notice",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/09c1ca810c0c429d8a07326c1dcb09d3/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-01",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "V231",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=065e0ffd9c6d45a98d92388f777d525c",
+  "fullParentPathCode": "017.1700.NAVSUP.NAVSUP GLS.NAVSUP FLC NORFOLK.N00189",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP GLOBAL LOGISTICS SUPPORT.NAVSUP FLC NORFOLK.NAVSUP FLT LOG CTR NORFOLK",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=065e0ffd9c6d45a98d92388f777d525c&limit=1"
+   }
+  ],
+  "naicsCode": "721110",
+  "naicsCodes": [
+   "721110"
+  ],
+  "noticeId": "065e0ffd9c6d45a98d92388f777d525c",
+  "officeAddress": {
+   "zipcode": "23511-3392",
+   "city": "NORFOLK",
+   "countryCode": "USA",
+   "state": "VA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "50000",
+    "name": "Washington"
+   },
+   "state": {
+    "code": "DC",
+    "name": "District of Columbia"
+   },
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "paul.j.pepi.civ@us.navy.mil",
+    "phone": "",
+    "fullName": "Paul Pepi"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d347f248f5f54161ad0c09cd70093664/download"
+  ],
+  "responseDeadLine": "2026-12-17T17:00:00-05:00",
+  "solicitationNumber": "N0018927QD016",
+  "title": "IDIQ DNS FLEX Events FY27",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "NONE",
+  "typeOfSetAsideDescription": "No Set aside used",
+  "uiLink": "https://sam.gov/workspace/contract/opp/065e0ffd9c6d45a98d92388f777d525c/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-11",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "7B21",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=081d19019a3c4dbc835544a53ee76996",
+  "fullParentPathCode": "051.5100.F05603",
+  "fullParentPathName": "FEDERAL DEPOSIT INSURANCE CORPORATION.FEDERAL DEPOSIT INSURANCE CORPORATION._",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=081d19019a3c4dbc835544a53ee76996&limit=1"
+   }
+  ],
+  "naicsCode": "423430",
+  "naicsCodes": [
+   "423430"
+  ],
+  "noticeId": "081d19019a3c4dbc835544a53ee76996",
+  "officeAddress": null,
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "3000",
+    "name": "Arlington"
+   },
+   "state": {
+    "code": "VA",
+    "name": "Virginia"
+   },
+   "zip": "22226",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "ellismith@FDIC.gov",
+    "phone": "5712124449",
+    "fullName": "Ellisha Smith"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f74cc516f33346a3939a86276ca2b79f/download"
+  ],
+  "responseDeadLine": "2007-01-11T12:00:00-05:00",
+  "solicitationNumber": "CORHQ-26-Q-0458",
+  "title": "Tableau Subscription Maintenance for FDIC",
+  "type": "Solicitation",
+  "typeOfSetAside": "NONE",
+  "typeOfSetAsideDescription": "No Set aside used",
+  "uiLink": "https://sam.gov/workspace/contract/opp/081d19019a3c4dbc835544a53ee76996/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2026-12-31",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "2915",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=08e7020ab1534d3eb00a2fad898ac646",
+  "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS PHIL.N00383",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS PHILADELPHIA.NAVSUP WEAPON SYSTEMS SUPPORT",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=08e7020ab1534d3eb00a2fad898ac646&limit=1"
+   }
+  ],
+  "naicsCode": "336412",
+  "naicsCodes": [
+   "336412"
+  ],
+  "noticeId": "08e7020ab1534d3eb00a2fad898ac646",
+  "officeAddress": {
+   "zipcode": "19111-5098",
+   "city": "PHILADELPHIA",
+   "countryCode": "USA",
+   "state": "PA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "JASON.J.SKLENCAR.CIV@US.NAVY.MIL",
+    "fullName": "Telephone: 2156974179"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-16T16:30:00-04:00",
+  "solicitationNumber": "N0038327QPA61",
+  "title": "29--FUEL CONTROL UNIT,A, IN REPAIR/MODIFICATION OF",
+  "type": "Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/08e7020ab1534d3eb00a2fad898ac646/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-03-31",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Sources Sought",
+  "classificationCode": "R425",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0db912ffbc25401290f23e6f6985632e",
+  "fullParentPathCode": "080.8000.80GSFC",
+  "fullParentPathName": "NATIONAL AERONAUTICS AND SPACE ADMINISTRATION.NATIONAL AERONAUTICS AND SPACE ADMINISTRATION.NASA GODDARD SPACE FLIGHT CENTER",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0db912ffbc25401290f23e6f6985632e&limit=1"
+   }
+  ],
+  "naicsCode": "541715",
+  "naicsCodes": [
+   "541715"
+  ],
+  "noticeId": "0db912ffbc25401290f23e6f6985632e",
+  "officeAddress": {
+   "zipcode": "20771",
+   "city": "GREENBELT",
+   "countryCode": "USA",
+   "state": "MD"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "34775",
+    "name": "Greenbelt"
+   },
+   "state": {
+    "code": "MD",
+    "name": "Maryland"
+   },
+   "zip": "20771",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "eboni.n.washington@nasa.gov",
+    "phone": "3012867183",
+    "fullName": "Eboni N. Washington"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "Jason.D.Lou@nasa.gov",
+    "phone": "3012860792",
+    "fullName": "Jason D. Lou"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/142d2eaa3f5044faaa04b36326dbaa7a/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2f711f4f0e16418b87ef0e754ee7e01f/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8e667d2d0a9d45e6aa264f8042a912f6/download"
+  ],
+  "responseDeadLine": "2026-12-09T14:00:00-05:00",
+  "solicitationNumber": "CES_IndustryDay_RFI",
+  "title": "NASA GSFC Consolidated Engineering Services (CES) Acquisition Strategy Industry Day and Request for Information (RFI)",
+  "type": "Sources Sought",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/0db912ffbc25401290f23e6f6985632e/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2026-12-22",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "3130",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0ea74513c7164ddfa9c22656e7979fb3",
+  "fullParentPathCode": "097.97AS.DLA MARITIME.DLA MARITIME SHIPYDS.SPMYM2",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA MARITIME.DLA MARITIME SHIPYARDS.DLA MARITIME - PUGET SOUND",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0ea74513c7164ddfa9c22656e7979fb3&limit=1"
+   }
+  ],
+  "naicsCode": "332991",
+  "naicsCodes": [
+   "332991"
+  ],
+  "noticeId": "0ea74513c7164ddfa9c22656e7979fb3",
+  "officeAddress": {
+   "zipcode": "98314-5000",
+   "city": "BREMERTON",
+   "countryCode": "USA",
+   "state": "WA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "7695",
+    "name": "Bremerton"
+   },
+   "state": {
+    "code": "WA",
+    "name": "Washington"
+   },
+   "zip": "98314",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "KIM.VO@DLA.MIL",
+    "phone": "",
+    "fullName": "KIM VO"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/2dc9c4b22f6a46bf8d33c97aec6d1527/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b7809c6f3e874459b6c19819beb3b947/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/b95e2e1ffefb4cf68815f5ca1b5b6fa1/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/cbfeb754c2c1494a82c355bee80b89e8/download"
+  ],
+  "responseDeadLine": "2026-12-17T09:00:00-08:00",
+  "solicitationNumber": "SPMYM227Q0250",
+  "title": "BEARING STAVE",
+  "type": "Solicitation",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/0ea74513c7164ddfa9c22656e7979fb3/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-12",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": "DA10",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=072f867f5126495fab16503bea1cb307",
+  "fullParentPathCode": "034.3400.343000",
+  "fullParentPathName": "INTERNATIONAL TRADE COMMISSION, UNITED STATES (DUNS # 02-1877998).INTERNATIONAL TRADE COMMISSION.INTERNATIONAL TRADE COMMISSION, UNITED STATES",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=072f867f5126495fab16503bea1cb307&limit=1"
+   }
+  ],
+  "naicsCode": "519290",
+  "naicsCodes": [
+   "519290"
+  ],
+  "noticeId": "072f867f5126495fab16503bea1cb307",
+  "officeAddress": {
+   "zipcode": "20436",
+   "city": "WASHINGTON",
+   "countryCode": "USA",
+   "state": "DC"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "50000",
+    "name": "Washington"
+   },
+   "state": {
+    "code": "DC",
+    "name": "District of Columbia"
+   },
+   "zip": "20436",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "ian.quillman@usitc.gov",
+    "phone": "2026311234",
+    "fullName": "Ian Quillman"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-28T11:00:00-05:00",
+  "solicitationNumber": "ITC-4000-OOHR-27-05",
+  "title": "Notice of Intent to Sole Source - LINKEDIN CORPORATION",
+  "type": "Special Notice",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/072f867f5126495fab16503bea1cb307/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2026-12-25",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": "J074",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0878e522cedb49baaaf70ba20b3087f2",
+  "fullParentPathCode": "075.7527",
+  "fullParentPathName": "HEALTH AND HUMAN SERVICES, DEPARTMENT OF.INDIAN HEALTH SERVICE",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0878e522cedb49baaaf70ba20b3087f2&limit=1"
+   }
+  ],
+  "naicsCode": "811210",
+  "naicsCodes": [
+   "811210"
+  ],
+  "noticeId": "0878e522cedb49baaaf70ba20b3087f2",
+  "officeAddress": {
+   "zipcode": "20852",
+   "city": "Rockville",
+   "countryCode": "US",
+   "state": "MD"
+  },
+  "organizationType": "AGENCY",
+  "placeOfPerformance": {
+   "city": {
+    "code": "36990",
+    "name": "Kayenta"
+   },
+   "state": {
+    "code": "AZ",
+    "name": "Arizona"
+   },
+   "zip": "86033",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "brandon.martinez@ihs.gov",
+    "phone": "",
+    "fullName": "Brandon Martinez"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-24T11:00:00-07:00",
+  "solicitationNumber": "IHS-2027-00363",
+  "title": "NOI to Sole Source - Pitney Bowes Mail Machine Preventative Maintenance and Rental KSU",
+  "type": "Special Notice",
+  "typeOfSetAside": "NONE",
+  "typeOfSetAsideDescription": "No Set aside used",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0878e522cedb49baaaf70ba20b3087f2/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-02",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "5320",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=02cffff0b52b468f9281d9ffcceac09e",
+  "fullParentPathCode": "070.7008.70Z038",
+  "fullParentPathName": "HOMELAND SECURITY, DEPARTMENT OF.US COAST GUARD.AVIATION LOGISTICS CENTER (ALC)(00038)",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=02cffff0b52b468f9281d9ffcceac09e&limit=1"
+   }
+  ],
+  "naicsCode": "336413",
+  "naicsCodes": [
+   "336413"
+  ],
+  "noticeId": "02cffff0b52b468f9281d9ffcceac09e",
+  "officeAddress": {
+   "zipcode": "27909",
+   "city": "Elizabeth City",
+   "countryCode": "USA",
+   "state": "NC"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "Amy.E.Whitehurst2@uscg.mil",
+    "phone": "",
+    "fullName": "Amy Whitehurst"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8ed183aab04a452abe6872ec6e6e76c2/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/8f6ad9c103cf4e2b8dc1452d9758c9ac/download"
+  ],
+  "responseDeadLine": "2026-12-18T10:00:00-05:00",
+  "solicitationNumber": "70Z03827QJ0000074",
+  "title": "Procurement of Rivet, Blind",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "NONE",
+  "typeOfSetAsideDescription": "No Set aside used",
+  "uiLink": "https://sam.gov/workspace/contract/opp/02cffff0b52b468f9281d9ffcceac09e/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-27",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Combined Synopsis/Solicitation",
+  "classificationCode": "53",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0464a0200f9a45ed9332f779add8139d",
+  "fullParentPathCode": "097.97AS.DLA LAND.DLA LAND COLUMBUS.SPE7L1",
+  "fullParentPathName": "DEPT OF DEFENSE.DEFENSE LOGISTICS AGENCY.DLA LAND.DLA LAND COLUMBUS.DLA WEAPONS SUPPORT",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0464a0200f9a45ed9332f779add8139d&limit=1"
+   }
+  ],
+  "naicsCode": "332722",
+  "naicsCodes": [
+   "332722"
+  ],
+  "noticeId": "0464a0200f9a45ed9332f779add8139d",
+  "officeAddress": {
+   "zipcode": "43218-3990",
+   "city": "COLUMBUS",
+   "countryCode": "USA",
+   "state": "OH"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "DibbsBSM@dla.mil",
+    "fullName": "Questions regarding this solicitation should be emailed to the buyer listed in block 5 of the solicitation document which can be found under the Additional Information link.\nIf the Additional Information link does not work, please go to https://www.dibbs.bsm.dla.mil/Solicitations/ and type the solicitation number in the Global Search box.\n"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-28T00:00:00-05:00",
+  "solicitationNumber": "SPE7L127T7898",
+  "title": "53--BRACKET,ANGLE",
+  "type": "Combined Synopsis/Solicitation",
+  "typeOfSetAside": "SBA",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+  "uiLink": "https://sam.gov/workspace/contract/opp/0464a0200f9a45ed9332f779add8139d/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2026-12-18",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Special Notice",
+  "classificationCode": "DA01",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=55caf92ae0934f97b07e0a861ca35427",
+  "fullParentPathCode": "017.1700.ONR.ONR NRL.N00173",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.ONR.ONR NRL.NAVAL RESEARCH LABORATORY",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=55caf92ae0934f97b07e0a861ca35427&limit=1"
+   }
+  ],
+  "naicsCode": "541511",
+  "naicsCodes": [
+   "541511"
+  ],
+  "noticeId": "55caf92ae0934f97b07e0a861ca35427",
+  "officeAddress": {
+   "zipcode": "20375-5328",
+   "city": "WASHINGTON",
+   "countryCode": "USA",
+   "state": "DC"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "45750",
+    "name": "La Plata"
+   },
+   "state": {
+    "code": "MD",
+    "name": "Maryland"
+   },
+   "zip": "20646",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "yina.brooks.civ@us.navy.mil",
+    "phone": "",
+    "fullName": "Yina Brooks"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": null,
+  "responseDeadLine": "2026-12-18T11:00:00-05:00",
+  "solicitationNumber": "N0017327Q5808",
+  "title": "Software Support Service",
+  "type": "Special Notice",
+  "typeOfSetAside": "SBA",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+  "uiLink": "https://sam.gov/workspace/contract/opp/55caf92ae0934f97b07e0a861ca35427/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-01-14",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "7A21",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=e5b97b8fedf64bd382c2ae11706f9a74",
+  "fullParentPathCode": "511.9594.9594CS",
+  "fullParentPathName": "COURT SERVICES AND OFFENDER SUPERVISION AGENCY.COURT SERVICES AND OFFENDER SUPERVISION AGENCY.COURT SERVICES  OFFENDER SUPV AGCY",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=e5b97b8fedf64bd382c2ae11706f9a74&limit=1"
+   }
+  ],
+  "naicsCode": "541519",
+  "naicsCodes": [
+   "541519"
+  ],
+  "noticeId": "e5b97b8fedf64bd382c2ae11706f9a74",
+  "officeAddress": {
+   "zipcode": "20004",
+   "city": "WASHINGTON",
+   "countryCode": "USA",
+   "state": "DC"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "50000",
+    "name": "Washington"
+   },
+   "state": {
+    "code": "DC",
+    "name": "District of Columbia"
+   },
+   "zip": "20002",
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "catherine.collins@csosa.gov",
+    "phone": "2022205354",
+    "fullName": "Cathy Collins"
+   }
+  ],
+  "postedDate": "2026-12-16",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/06281edaeb864e0fbe1243668fbfc69d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/31ca914cb4924e919da0ab55b876c849/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f7072edb229246c9bae71d3ea7006f5d/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/f785a0a8055f49148fa3aaf213b071ed/download"
+  ],
+  "responseDeadLine": "2026-12-30T23:00:00-05:00",
+  "solicitationNumber": "9594CS27Q0012",
+  "title": "Total Channel Updates",
+  "type": "Solicitation",
+  "typeOfSetAside": "SBA",
+  "typeOfSetAsideDescription": "Small Business Set Aside - Total",
+  "uiLink": "https://sam.gov/workspace/contract/opp/e5b97b8fedf64bd382c2ae11706f9a74/view"
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-02-03",
+  "archiveType": "auto15",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "6685",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=00253f63aa8e473a850c8285e1597d54",
+  "fullParentPathCode": "017.1700.NAVSUP.NAVSUP WSS.NAVSUP WSS PHIL.N00383",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE NAVY.NAVSUP.NAVSUP WEAPON SYSTEMS SUPPORT.NAVSUP WSS PHILADELPHIA.NAVSUP WEAPON SYSTEMS SUPPORT",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=00253f63aa8e473a850c8285e1597d54&limit=1"
+   }
+  ],
+  "naicsCode": "334513",
+  "naicsCodes": [
+   "334513"
+  ],
+  "noticeId": "syntheticaward00253f63aa8e473a850c",
+  "officeAddress": {
+   "zipcode": "19111-5098",
+   "city": "PHILADELPHIA",
+   "countryCode": "USA",
+   "state": "PA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": null,
+  "pointOfContact": [
+   {
+    "type": "primary",
+    "email": "GINA.P.SASSANE.CIV@US.NAVY.MIL",
+    "fullName": "Telephone: 2156972198"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": null,
+  "responseDeadLine": "2027-01-19T14:00:00-04:00",
+  "solicitationNumber": "N0038327RNA54",
+  "title": "TRANSMITTER,PRESSUR",
+  "type": "Award Notice",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/00253f63aa8e473a850c8285e1597d54/view",
+  "_synthetic": true
+ },
+ {
+  "active": "Yes",
+  "additionalInfoLink": null,
+  "archiveDate": "2027-12-07",
+  "archiveType": "autocustom",
+  "award": null,
+  "baseType": "Solicitation",
+  "classificationCode": "J016",
+  "description": "https://api.sam.gov/prod/opportunities/v1/noticedesc?noticeid=0027d05121d94f64baa11f3163730783",
+  "fullParentPathCode": "057.5700.AFMC.AFSC.FA8538",
+  "fullParentPathName": "DEPT OF DEFENSE.DEPT OF THE AIR FORCE.AIR FORCE MATERIEL COMMAND.AIR FORCE SUSTAINMENT CENTER.FA8538  AFSC PZAAB",
+  "links": [
+   {
+    "rel": "self",
+    "href": "https://api.sam.gov/prod/opportunities/v2/search?noticeid=0027d05121d94f64baa11f3163730783&limit=1"
+   }
+  ],
+  "naicsCode": "811210",
+  "naicsCodes": [
+   "811210"
+  ],
+  "noticeId": "syntheticjustification0027d05121d94f64baa1",
+  "officeAddress": {
+   "zipcode": "31098-1670",
+   "city": "ROBINS AFB",
+   "countryCode": "USA",
+   "state": "GA"
+  },
+  "organizationType": "OFFICE",
+  "placeOfPerformance": {
+   "city": {
+    "code": "80508",
+    "name": "Warner Robins"
+   },
+   "state": {
+    "code": "GA",
+    "name": "Georgia"
+   },
+   "country": {
+    "code": "USA",
+    "name": "UNITED STATES"
+   }
+  },
+  "pointOfContact": [
+   {
+    "fax": "",
+    "type": "primary",
+    "email": "caiveon.thomas@us.af.mil",
+    "phone": "",
+    "fullName": "Caiveon Thomas"
+   },
+   {
+    "fax": "",
+    "type": "secondary",
+    "email": "jeanette.jordan.2@us.af.mil",
+    "phone": "",
+    "fullName": "Jeanette Jordan"
+   }
+  ],
+  "postedDate": "2026-12-17",
+  "resourceLinks": [
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/28e08b9d81d345379fa00a1339a2ee37/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/532152f863d2400692d2672ff613bccc/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/711bffedd5e24401a06363db333adb65/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/90cd7cd9ee204ab2a9d19c222705fe1c/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/adb0cd8fef764d8f870160f29067711e/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/d28d4180f8834e5283bf3a0340acf6d9/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/de4df1e8c03544fe8d909f137f476c01/download",
+   "https://sam.gov/api/prod/opps/v3/opportunities/resources/files/ec05a762fc1642dcb7f2fa834418df85/download"
+  ],
+  "responseDeadLine": "2027-02-08T17:30:00-05:00",
+  "solicitationNumber": "FA853827RB005",
+  "title": "SOLICITATION C-5 Dual Power Winch (DPW)",
+  "type": "Justification",
+  "typeOfSetAside": null,
+  "typeOfSetAsideDescription": null,
+  "uiLink": "https://sam.gov/workspace/contract/opp/0027d05121d94f64baa11f3163730783/view",
+  "_synthetic": true
+ }
+]

@@ -136,6 +136,26 @@ ON CONFLICT(notice_id) DO UPDATE SET
 """
 
 
+def save_records(conn, records: list[dict], existing: set | None = None) -> int:
+    """Upsert SAM records into the database. Returns how many notice IDs were new.
+
+    `existing` is the set of notice IDs already saved (pass it in when saving many pages,
+    so we don't re-read it each time); it is updated in place.
+    """
+    if existing is None:
+        existing = {r[0] for r in conn.execute("SELECT notice_id FROM opportunities")}
+    new = 0
+    for rec in records:
+        if not rec.get("noticeId"):
+            continue
+        row = to_row(rec)
+        if row["notice_id"] not in existing:
+            new += 1
+            existing.add(row["notice_id"])
+        conn.execute(UPSERT_SQL, row)
+    return new
+
+
 def fetch_descriptions(conn, api_key: str, max_count: int) -> int:
     """Fetch full description text for postings that don't have it yet."""
     rows = conn.execute(
@@ -211,15 +231,8 @@ def pull(days: int = 1, descriptions: int = 0, max_pages: int = 5) -> dict:
             if calls > 1 and repeats > len(records) // 2:
                 print(f"  Warning: page {calls} repeated {repeats} postings from earlier pages; "
                       "SAM's offset may not be a page index. Check the offset logic.")
-            for rec in records:
-                if not rec.get("noticeId"):
-                    continue
-                seen_this_run.add(rec["noticeId"])
-                row = to_row(rec)
-                if row["notice_id"] not in existing:
-                    new += 1
-                    existing.add(row["notice_id"])
-                conn.execute(UPSERT_SQL, row)
+            seen_this_run.update(r["noticeId"] for r in records if r.get("noticeId"))
+            new += save_records(conn, records, existing)
             fetched += len(records)
             print(f"  page {calls}: {len(records)} postings ({fetched} of {total})")
             if len(records) < PAGE_SIZE or fetched >= total:
