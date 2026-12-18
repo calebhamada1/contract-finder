@@ -9,7 +9,26 @@ scores each one against your company profile, explains the score in plain words,
 quick AI bid / no-bid note for the best ones, shows who won similar work before, and emails
 you a short digest.
 
-> Screenshots: _placeholder. Add `docs/dashboard.png`, `docs/posting.png` and `docs/digest.png` here._
+![Today's Matches: postings scored 0-100 with the reasons behind each score](docs/1-todays-matches.png)
+
+| AI bid / no-bid analysis | Market map |
+|---|---|
+| ![A posting page with Claude's bid / no-bid analysis](docs/2-ai-bid-analysis.png) | ![Map of 2,288 federal postings by state](docs/3-market-map.png) |
+
+![Contracts ending soon, from USAspending data](docs/4-contracts-ending-soon.png)
+
+## About this project
+
+I built Contract Finder to learn how to build real software with an AI coding agent
+([Claude Code](https://claude.com/claude-code)). I planned the features and broke them into steps, and the
+agent wrote the code. Then I reviewed it, tested it in the browser and fixed what broke. It runs on live
+government data (thousands of real SAM.gov postings) for a made-up test company, "Sample IT Co."
+
+- **Stack:** Python, Streamlit, SQLite, Plotly, the Claude API, and the SAM.gov and USAspending REST APIs
+- **Size:** about 7,900 lines of Python and 195 automated tests. The tests use fake versions of every outside
+  service, so they never call a real API.
+- **Guardrails:** a daily limit on SAM.gov calls, a spending cap on AI, and cached AI results so nothing is
+  paid for twice. Every AI answer is labeled as AI-written.
 
 ## What you can do
 
@@ -43,15 +62,16 @@ flowchart LR
     subgraph Daily job ["daily_run.py (7:00 AM, Windows Task Scheduler)"]
         P[1. Pull new postings] --> S[2. Score]
         S --> D[3. Fetch full text<br/>for top matches]
-        D --> A[4. AI briefs<br/>Claude Haiku]
-        A --> W[5. Past awards]
-        W --> G[6. Digest]
+        D --> T[4. Read attachments<br/>PDF / Word]
+        T --> A[5. AI briefs<br/>Claude Haiku]
+        A --> W[6. Past awards]
+        W --> G[7. Digest]
     end
     SAM[(SAM.gov API)] --> P
     SAM --> D
     CL[(Claude API)] --> A
     USA[(USAspending API)] --> W
-    P & S & D & A & W --> DB[(SQLite<br/>contract_finder.db)]
+    P & S & D & T & A & W --> DB[(SQLite<br/>contract_finder.db)]
     G --> OUT[outbox/ HTML<br/>or email]
     DB --> UI[Streamlit website<br/>app.py + views/]
     UI -- buttons --> CL
@@ -70,7 +90,7 @@ flowchart LR
    summary, key facts, and a bid / no-bid with reasons; plus a requirements checklist. On a real posting,
    reading the attachments took the checklist from 6 items to 14 (forms, emails, signatures). Results are
    cached in the database, and a spend cap (`AI_SPEND_CAP_USD`, $2.00 per run) stops it before it can go over.
-   Tonight's 50 briefs cost $0.03.
+   50 briefs cost about $0.03.
 6. **Past awards** (`awards.py`): looks up contracts from the last 3 years with the same industry code at the
    same agency on USAspending.gov, and turns them into a competition signal.
 7. **Digest** (`digest.py`): builds the email and saves it to `outbox/`; sends it only if an email key is set.
@@ -174,7 +194,7 @@ The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder d
 ## Roadmap
 
 - SAM.gov Entity API to fill in the profile from your UEI
-- Agency procurement forecasts
+- Automatic agency forecast feeds (today you upload the spreadsheet)
 - Draft a capability statement / sources-sought response
 - Accounts for teams, so the digest and pipeline are per person
 - A custom front end (Next.js) for drag-and-drop pipeline and instant filtering
