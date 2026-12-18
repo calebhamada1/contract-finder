@@ -428,6 +428,9 @@ def card_actions(opp, company_id: int | None, status: str | None, key: str) -> N
 
 
 # ---- Posting card ------------------------------------------------------------
+BID_CLASS = {"Bid": "v-good", "Maybe": "v-maybe", "No bid": "v-skip"}
+
+
 def render_card(opp, extra_line: str | None = None, company_id: int | None = None,
                 status: str | None = None, prev_visit: str | None = None, words: list[str] | None = None,
                 compact: bool = False, key_prefix: str = "") -> None:
@@ -452,6 +455,13 @@ def render_card(opp, extra_line: str | None = None, company_id: int | None = Non
                        f'{html.escape(ai["verdict"])}</span>{html.escape(first_sentence(ai["summary"]))}</div>')
         except (json.JSONDecodeError, KeyError, TypeError):
             pass
+    if not compact and not ai_html:
+        from ai_briefs import latest  # here, not at the top: ai_briefs imports ui
+        brief = latest(nid, "brief", company_id)
+        if brief:
+            rec = brief["bid"]["recommendation"]
+            ai_html = (f'<div class="cf-ai"><span class="cf-verdict {BID_CLASS.get(rec, "v-skip")}">AI: '
+                       f'{html.escape(rec)}</span>{html.escape(brief["summary_lines"][0])}</div>')
 
     extra_html = f'<div class="cf-chips"><span class="cf-chip info">{html.escape(extra_line)}</span></div>' \
         if extra_line else ""

@@ -6,6 +6,7 @@ signed-in `ant auth login` profile on this computer.
 """
 
 import json
+from contextlib import contextmanager
 
 import anthropic
 
@@ -75,6 +76,37 @@ class SummaryError(Exception):
     """A summary couldn't be made (message is safe to show the user)."""
 
 
+@contextmanager
+def api_errors():
+    """Turn Claude API errors into a SummaryError with a message that's safe to show."""
+    try:
+        yield
+    except anthropic.AuthenticationError as e:
+        raise SummaryError("Claude API sign-in failed. Add ANTHROPIC_API_KEY to the .env file "
+                           "or run `ant auth login`.") from e
+    except anthropic.PermissionDeniedError as e:
+        raise SummaryError(f"The Claude API key isn't allowed to do this: {e.message}") from e
+    except anthropic.RateLimitError as e:
+        raise SummaryError("Claude API rate limit reached. Try again in a minute.") from e
+    except anthropic.BadRequestError as e:
+        if "credit balance" in str(e.message).lower():
+            raise SummaryError("Your Claude API account is out of credits. Add some under "
+                               "Billing in the Claude Console.") from e
+        raise SummaryError(f"Claude API rejected the request: {e.message}") from e
+    except anthropic.APIStatusError as e:
+        raise SummaryError(f"Claude API error ({e.status_code}). Try again later.") from e
+    except anthropic.APIConnectionError as e:
+        raise SummaryError("Couldn't reach the Claude API. Check your internet connection.") from e
+    except anthropic.AnthropicError as e:
+        raise SummaryError(f"Claude API problem: {e}") from e
+    except TypeError as e:
+        if "authentication" not in str(e).lower():
+            raise
+        # The SDK raises this when it finds no API key and no `ant auth login` profile.
+        raise SummaryError("No Claude API credentials found. Add ANTHROPIC_API_KEY to the .env "
+                           "file or run `ant auth login`.") from e
+
+
 def _client() -> anthropic.Anthropic:
     load_env()  # picks up ANTHROPIC_API_KEY from .env if it's there
     return anthropic.Anthropic()
@@ -136,7 +168,7 @@ def summarize(notice_id: str) -> dict:
         "Summarize this posting for the company above."
     )
 
-    try:
+    with api_errors():
         response = _client().beta.messages.create(
             model=MODEL,
             max_tokens=16000,
@@ -148,30 +180,6 @@ def summarize(notice_id: str) -> dict:
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
         )
-    except anthropic.AuthenticationError as e:
-        raise SummaryError("Claude API sign-in failed. Add ANTHROPIC_API_KEY to the .env file "
-                           "or run `ant auth login`.") from e
-    except anthropic.PermissionDeniedError as e:
-        raise SummaryError(f"The Claude API key isn't allowed to do this: {e.message}") from e
-    except anthropic.RateLimitError as e:
-        raise SummaryError("Claude API rate limit reached. Try again in a minute.") from e
-    except anthropic.BadRequestError as e:
-        if "credit balance" in str(e.message).lower():
-            raise SummaryError("Your Claude API account is out of credits. Add some under "
-                               "Billing in the Claude Console.") from e
-        raise SummaryError(f"Claude API rejected the request: {e.message}") from e
-    except anthropic.APIStatusError as e:
-        raise SummaryError(f"Claude API error ({e.status_code}). Try again later.") from e
-    except anthropic.APIConnectionError as e:
-        raise SummaryError("Couldn't reach the Claude API. Check your internet connection.") from e
-    except anthropic.AnthropicError as e:
-        raise SummaryError(f"Claude API problem: {e}") from e
-    except TypeError as e:
-        if "authentication" not in str(e).lower():
-            raise
-        # The SDK raises this when it finds no API key and no `ant auth login` profile.
-        raise SummaryError("No Claude API credentials found. Add ANTHROPIC_API_KEY to the .env "
-                           "file or run `ant auth login`.") from e
 
     if response.stop_reason == "refusal":
         raise SummaryError("Claude declined to summarize this posting.")

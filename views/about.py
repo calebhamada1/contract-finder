@@ -30,3 +30,13 @@ usage = state.usage_summary(30)
 if usage:
     with st.expander("Your usage in the last 30 days (stored only on this computer)"):
         st.dataframe([{"What": r["event"], "Count": r["n"]} for r in usage], hide_index=True, width="stretch")
+
+import ai_briefs  # noqa: E402
+
+spend = ai_briefs.spend_summary()
+if spend["total_results"]:
+    with st.expander("AI spend (from saved Claude answers)"):
+        st.markdown(f"Today: **${spend['today_usd']:.4f}** for {spend['today_results']} answer(s)  \n"
+                    f"All time: **${spend['total_usd']:.4f}** for {spend['total_results']} answer(s)  \n"
+                    f"Each run stops at **${ai_briefs.spend_cap():.2f}** (AI_SPEND_CAP_USD). "
+                    f"Model for quick briefs: `{ai_briefs.model()}`.")

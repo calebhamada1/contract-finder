@@ -157,6 +157,31 @@ CREATE TABLE IF NOT EXISTS usage_counts (     -- local usage counter: page views
     count INTEGER NOT NULL DEFAULT 0,
     PRIMARY KEY (day, event)
 );
+
+CREATE TABLE IF NOT EXISTS ai_results (       -- every Claude answer, saved so it's paid for once
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    notice_id      TEXT    NOT NULL,
+    kind           TEXT    NOT NULL,          -- 'brief' (summary + facts + bid/no-bid) or 'checklist'
+    model          TEXT    NOT NULL,          -- which Claude model wrote it
+    prompt_version TEXT    NOT NULL,          -- bumps when the prompt changes, so old answers aren't reused
+    company_id     INTEGER NOT NULL DEFAULT 0,-- whose profile it was judged against (0 = not company-specific)
+    result         TEXT    NOT NULL,          -- JSON
+    input_tokens   INTEGER,
+    output_tokens  INTEGER,
+    cost_usd       REAL,
+    created_at     TEXT DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE (notice_id, kind, model, prompt_version, company_id)
+);
+CREATE INDEX IF NOT EXISTS idx_ai_notice ON ai_results(notice_id, kind);
+
+CREATE TABLE IF NOT EXISTS checklist_ticks (  -- requirement checklist items you've ticked off
+    company_id INTEGER NOT NULL,
+    notice_id  TEXT    NOT NULL,
+    item_key   TEXT    NOT NULL,              -- short hash of the item text
+    done       INTEGER NOT NULL DEFAULT 1,
+    at         TEXT DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (company_id, notice_id, item_key)
+);
 """
 
 # (table, column, type) added after v1.

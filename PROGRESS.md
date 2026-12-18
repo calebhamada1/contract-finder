@@ -10,8 +10,8 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 | 2. Solid data (notice types, amendment history, closed, codes, clean.py, users) | done |
 | 3. Profile + explainable fit score | done |
 | 4. Professional screens + design review | done |
-| 5. AI features (Haiku, cap) | in progress |
-| 6. Past awards (USAspending) | todo |
+| 5. AI features (Haiku, cap) | done (108 tests) |
+| 6. Past awards (USAspending) | in progress |
 | 7. Daily digest | todo |
 | 8. Launch prep (daily_run, README, CLAUDE.md, DEPLOY.md) | todo |
 | MORNING_REPORT.md | todo |
@@ -42,6 +42,15 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 - Last visit is stored in app_state when a browser session starts; New/Updated badges compare first_seen_at/updated_at with it. updated_at now only changes when the raw SAM record actually changed.
 - Pipeline got due_date and owner columns; status changes show a toast.
 - Empty solicitation numbers ("") are common on Special Notices; they are never used to link amendments.
+- Step 5: new module `ai_briefs.py` (Haiku batch) next to the existing `ai.py` (Opus "Summarize with Claude" button, unchanged except its error handling moved into a shared `api_errors()` helper). Opus summaries stay in opportunities.ai_summary/key_facts and show as "Detailed summary".
+- `ai_results` is keyed by notice + kind + model + prompt version, plus company_id (the brief judges fit against a profile, so a different company needs its own; checklists use 0).
+- Two kinds: "brief" (3-5 summary lines, 6 key facts, bid/no-bid + confidence + one reason per checklist factor) and "checklist" (only when a description is saved). One call each; a posting with no description costs one call.
+- Spend cap checks the worst case (prompt length / 3 + 1,500 input tokens, plus max_tokens output) before every call, so a run can't go over. Declined/cut-off calls still count toward spend (they are billed).
+- An API error (bad key, no credits, network) stops the whole run instead of failing 50 times.
+- Fallback param is only sent for models that support it (Opus/Sonnet 5.5, Fable); never on Haiku. Model is the `AI_MODEL` setting.
+- Descriptions over 40,000 characters are cut for briefs (cost control); none of tonight's were that long.
+- "Get a bid / no-bid" button on the posting page runs one brief from saved data only (no SAM call). Cards show "AI: Bid/Maybe/No bid" when there's no Opus verdict.
+- Known nit: Haiku sometimes writes filler lines like "Quantity is not stated." Fix later with a prompt tweak (bump to brief-v2; that re-briefs postings once).
 
 ## Score weights (Step 3)
 
@@ -61,7 +70,8 @@ Caps kept from v1: deadline passed 0, not eligible 15, no NAICS/PSC/keyword fit 
 
 ## AI spend
 
-$0.00
+- Step 5 real run (02:47): `python ai_briefs.py --top 50 --cap 2.00` with claude-haiku-5-5 -> 50 briefs + 2 checklists, 52 calls, **$0.0252** total (about 2,000 input / 550 output tokens per brief). 0 refusals, 0 cut off.
+- Results: brief recommendations spread across Bid / Maybe / No bid; checked several by hand (sole-source notices -> No bid, brand-name resale -> No bid with the reseller requirement called out).
 
 ## Design review notes
 

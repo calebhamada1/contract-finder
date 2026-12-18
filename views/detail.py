@@ -12,6 +12,7 @@ from datetime import date, datetime, timezone
 import streamlit as st
 
 import history as amendments  # "history" is taken by pipeline.history below
+import ai_briefs
 from ai import SummaryError, saved_summary, summarize
 from clean import department_name, dollar_amounts, money
 from codes import naics_label, notice_help, notice_label, psc_label, set_aside_name
@@ -157,6 +158,15 @@ with rail:
             if "question" in f["label"].lower():
                 ai_facts["Question deadline"] = f["value"]
     facts |= ai_facts
+    brief = ai_briefs.latest(notice_id, "brief", cid)
+    if brief:  # fill gaps with what the AI brief found (marked so you know where it came from)
+        bf = brief.get("facts", {})
+        for label, key in [("Quantity", "quantity"), ("Delivery", "delivery_date"), ("Value", "estimated_value"),
+                           ("Question deadline", "question_deadline")]:
+            if not facts.get(label) and bf.get(key):
+                facts[label] = f"{bf[key]} (AI)"
+        if not facts.get("Contracting officer") and bf.get("contact"):
+            facts["Contracting officer"] = f"{bf['contact']} (AI)"
     rows = "".join(f'<div class="cf-fact"><div class="k">{html.escape(k)}</div><div class="v">{html.escape(str(v))}</div></div>'
                    for k, v in facts.items() if v)
     st.markdown(f'<div class="cf-facts" style="grid-template-columns:1fr">{rows}</div>', unsafe_allow_html=True)
@@ -165,6 +175,32 @@ with rail:
 
 # ============================ Main column =====================================
 VERDICT_COLORS = {"Worth a close look": "green", "Maybe": "orange", "Probably skip": "gray"}
+BID_COLORS = {"Bid": "green", "Maybe": "orange", "No bid": "gray"}
+RATING_ICONS = {"Good": ":green[:material/check_circle:]", "Neutral": ":gray[:material/remove:]",
+                "Concern": ":orange[:material/warning:]"}
+checklist = ai_briefs.latest(notice_id, "checklist")
+
+
+def run_brief() -> None:
+    try:
+        with st.spinner("Claude is reading the saved posting..."):
+            stats = ai_briefs.run(notice_ids=[notice_id])
+        if stats.errors:
+            st.error(stats.errors[0])
+        elif stats.stopped_by_cap:
+            st.warning("Today's AI spend cap is reached (AI_SPEND_CAP_USD). Try again tomorrow or raise the cap.")
+        elif stats.refused or stats.cut_off:
+            st.warning("Claude couldn't write a brief for this posting. Nothing was saved.")
+        else:
+            st.toast("Brief ready.", icon=":material/auto_awesome:")
+            st.rerun()
+    except SummaryError as e:
+        st.error(str(e))
+
+
+def ai_source(model: str | None) -> str:
+    return (f"AI-written from [the posting on SAM.gov]({opp['sam_link']})"
+            + (f" by {model}" if model else "") + ". Check the details before you bid.")
 
 
 def run_summary() -> None:
@@ -180,13 +216,33 @@ def run_summary() -> None:
 
 files = raw.get("resourceLinks") or []
 with main:
-    t_over, t_desc, t_files, t_hist, t_awards = st.tabs(
-        ["Overview", "Description", f"Attachments ({len(files)})", f"History ({len(changes)})", "Award history"])
+    n_items = len(checklist["items"]) if checklist else 0
+    t_over, t_check, t_desc, t_files, t_hist, t_awards = st.tabs(
+        ["Overview", f"Checklist ({n_items})" if checklist else "Checklist", "Description",
+         f"Attachments ({len(files)})", f"History ({len(changes)})", "Award history"])
 
     with t_over:
-        # AI summary at the top, labeled as AI-written.
+        # Quick AI brief: bid / no-bid, labeled as AI-written.
+        with st.container(border=True, key="ai_brief"):
+            st.markdown('<span class="cf-ai-label">:material/auto_awesome: Bid / no-bid · AI-written</span>',
+                        unsafe_allow_html=True)
+            if brief:
+                bid = brief["bid"]
+                st.markdown(f":{BID_COLORS.get(bid['recommendation'], 'gray')}-badge[**{bid['recommendation']}**] "
+                            f"&nbsp; {bid['confidence']} confidence")
+                st.markdown("  \n".join(brief["summary_lines"]))
+                st.markdown("  \n".join(f"{RATING_ICONS.get(r['rating'], '')} **{ai_briefs.FACTOR_NAMES[r['factor']]}:** "
+                                         f"{r['note']}" for r in bid["reasons"]))
+                st.caption(ai_source(brief.get("_model")))
+            else:
+                st.caption("A quick read of the saved posting: a short summary, key facts, and a bid / no-bid call "
+                           "with reasons (fit, requirements, competition, cost, risk, time). Costs well under a cent.")
+                if st.button("Get a bid / no-bid", icon=":material/auto_awesome:", key="brief_btn"):
+                    run_brief()
+
+        # Detailed AI summary, labeled as AI-written.
         with st.container(border=True):
-            st.markdown('<span class="cf-ai-label">:material/auto_awesome: AI summary · written by Claude</span>',
+            st.markdown('<span class="cf-ai-label">:material/auto_awesome: Detailed summary · written by Claude</span>',
                         unsafe_allow_html=True)
             if ai:
                 color = VERDICT_COLORS.get(ai.get("verdict"), "gray")
@@ -245,6 +301,35 @@ with main:
                 if c.get("phone"):
                     bits.append(c["phone"])
                 st.markdown(f"{'⭐ ' if c.get('type') == 'primary' else ''}" + "  ·  ".join(bits))
+
+    with t_check:
+        if checklist and checklist["items"]:
+            done = ai_briefs.ticks(cid, notice_id) if cid else set()
+            st.caption(f"{len(done & {i['key'] for i in checklist['items']})} of {len(checklist['items'])} done. "
+                       "Tick items off as you prepare your bid; your ticks are saved.")
+            for cat in ai_briefs.CHECK_CATEGORIES:
+                items = [i for i in checklist["items"] if i["category"] == cat]
+                if not items:
+                    continue
+                st.markdown(f"**{ai_briefs.CATEGORY_NAMES[cat]}**")
+                for it in items:
+                    label = it["item"] + (f" — {it['due']}" if it["due"] else "")
+                    key = f"tick_{it['key']}"
+                    st.checkbox(label, value=it["key"] in done, key=key, disabled=not cid,
+                                on_change=lambda k=it["key"], w=key: ai_briefs.set_tick(cid, notice_id, k,
+                                                                                         st.session_state[w]))
+            st.caption(ai_source(checklist.get("_model")) + " Attachments aren't read yet.")
+        elif checklist:
+            st.markdown('<div class="cf-empty">Claude found no specific requirements in the description.</div>',
+                        unsafe_allow_html=True)
+        elif description and description != NO_DESCRIPTION:
+            st.markdown('<div class="cf-empty">No requirements checklist yet. Claude can list every certification, '
+                        'form, page limit and deadline from the description.</div>', unsafe_allow_html=True)
+            if st.button("Make the checklist", icon=":material/checklist:", key="check_btn"):
+                run_brief()
+        else:
+            st.markdown('<div class="cf-empty">The checklist is made from the full description. Fetch it on the '
+                        'Description tab first.</div>', unsafe_allow_html=True)
 
     with t_desc:
         if description:

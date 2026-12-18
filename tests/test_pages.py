@@ -139,3 +139,35 @@ def test_exports(loaded_db, it_profile, postings):
     assert pipeline_csv(1).splitlines()[0].startswith("status,owner")
     assert len(pipeline_csv(1).splitlines()) == 2
     assert matches_csv(1, 0).splitlines()[0].startswith("fit_score")
+
+
+def test_posting_page_shows_ai_brief_and_checklist(loaded_db, shop_profile, descriptions):
+    """With a saved brief and checklist, the page shows the bid call, AI label, source link and ticks."""
+    import json
+    import ai_briefs
+    import db
+    from scoring import score_all
+    score_all()
+    nid = next(iter(descriptions))
+    brief = ai_briefs.parse_brief({
+        "summary_lines": ["Buys 40 brackets.", "Ships to Norfolk."],
+        "facts": {"quantity": "40 each", "delivery_date": "", "place": "", "estimated_value": "",
+                  "contact": "", "question_deadline": "Jan 5"},
+        "bid": {"recommendation": "No bid", "confidence": "High", "reasons": []}})
+    checklist = ai_briefs.parse_checklist({"items": [{"category": "deadline", "item": "Questions due", "due": "Jan 5"}]})
+    with db.get_conn() as conn:
+        for kind, res, company in (("brief", brief, 1), ("checklist", checklist, 0)):
+            conn.execute("INSERT INTO ai_results (notice_id, kind, model, prompt_version, company_id, result, cost_usd) "
+                         "VALUES (?, ?, 'claude-haiku-5-5', 'v-test', ?, ?, 0.0003)",
+                         (nid, kind, company, json.dumps(res)))
+    ai_briefs.set_tick(1, nid, checklist["items"][0]["key"], True)
+    at = run_page("views/detail.py", {"id": nid})
+    assert_ok(at)
+    text = " ".join(m.value for m in at.markdown)
+    assert "No bid" in text and "AI-written" in text
+    assert any("Checklist (1)" == t.label for t in at.tabs)
+    box = next(c for c in at.checkbox if "Questions due" in c.label)
+    assert box.value is True
+    box.uncheck().run()
+    assert ai_briefs.ticks(1, nid) == set()
+    assert_ok(run_page("views/about.py"))
