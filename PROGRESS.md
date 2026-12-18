@@ -12,8 +12,8 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 | 4. Professional screens + design review | done |
 | 5. AI features (Haiku, cap) | done (108 tests) |
 | 6. Past awards (USAspending) | done (123 tests) |
-| 7. Daily digest | in progress |
-| 8. Launch prep (daily_run, README, CLAUDE.md, DEPLOY.md) | todo |
+| 7. Daily digest | done (132 tests) |
+| 8. Launch prep (daily_run, README, CLAUDE.md, DEPLOY.md) | in progress |
 | MORNING_REPORT.md | todo |
 
 ## Decisions
@@ -53,6 +53,10 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 - Step 6: `awards.py` looks up contracts (types A-D) from the last 3 years with the posting's NAICS (PSC if no NAICS) at the same top-level agency, largest first, 100 per lookup (1 call). Agency names map to USAspending's through data/toptier_agencies.csv (saved from 1 call). Unknown agency -> no agency filter.
 - Competition signal from those awards: none found / one company dominates (one winner, or >50% of the money) / a few repeat winners (<8 winners, no more pages) / spread across many winners. Shown as a badge in the Award history tab and as a "Past awards" fact on the rail (only when already looked up; the page never calls the API on its own).
 - Lookups only run when you click "Look up past awards" (or the daily job prefetch in Step 8). Cached 14 days (AWARDS_CACHE_DAYS); daily limit 40 (USASPENDING_DAILY_CALL_LIMIT), counted in api_calls.
+- Step 7: `digest.py` builds the digest (up to 10 new matches scoring 50+, open/eligible/not hidden, first seen since the last digest but at most 1 day back for daily or 7 for weekly; pipeline items Interested/Pending/Bidding closing in 7 days; saved searches with "in digest" on). HTML uses tables + inline styles for email apps. Saved to outbox/digest-YYYY-MM-DD.html (gitignored).
+- Sending: Resend or SendGrid via plain HTTPS, only when a key AND DIGEST_TO are in .env. Neither is set tonight, so nothing can send. Daily = once a day; weekly = Mondays or after 7 days. Frequency, on/off and last-built time live in app_state.
+- Unsubscribe is a placeholder: the link opens /digest?unsubscribe=1, which turns the digest off for this install. Real per-person unsubscribe needs user accounts.
+- New "Email Digest" page under Business development with on/off, daily/weekly, live preview (iframe), save to outbox, and saved copies.
 - Known nit: Haiku sometimes writes filler lines like "Quantity is not stated." Fix later with a prompt tweak (bump to brief-v2; that re-briefs postings once).
 
 ## Score weights (Step 3)
