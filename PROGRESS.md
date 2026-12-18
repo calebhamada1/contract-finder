@@ -11,8 +11,8 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 | 3. Profile + explainable fit score | done |
 | 4. Professional screens + design review | done |
 | 5. AI features (Haiku, cap) | done (108 tests) |
-| 6. Past awards (USAspending) | in progress |
-| 7. Daily digest | todo |
+| 6. Past awards (USAspending) | done (123 tests) |
+| 7. Daily digest | in progress |
 | 8. Launch prep (daily_run, README, CLAUDE.md, DEPLOY.md) | todo |
 | MORNING_REPORT.md | todo |
 
@@ -50,6 +50,9 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 - Fallback param is only sent for models that support it (Opus/Sonnet 5.5, Fable); never on Haiku. Model is the `AI_MODEL` setting.
 - Descriptions over 40,000 characters are cut for briefs (cost control); none of tonight's were that long.
 - "Get a bid / no-bid" button on the posting page runs one brief from saved data only (no SAM call). Cards show "AI: Bid/Maybe/No bid" when there's no Opus verdict.
+- Step 6: `awards.py` looks up contracts (types A-D) from the last 3 years with the posting's NAICS (PSC if no NAICS) at the same top-level agency, largest first, 100 per lookup (1 call). Agency names map to USAspending's through data/toptier_agencies.csv (saved from 1 call). Unknown agency -> no agency filter.
+- Competition signal from those awards: none found / one company dominates (one winner, or >50% of the money) / a few repeat winners (<8 winners, no more pages) / spread across many winners. Shown as a badge in the Award history tab and as a "Past awards" fact on the rail (only when already looked up; the page never calls the API on its own).
+- Lookups only run when you click "Look up past awards" (or the daily job prefetch in Step 8). Cached 14 days (AWARDS_CACHE_DAYS); daily limit 40 (USASPENDING_DAILY_CALL_LIMIT), counted in api_calls.
 - Known nit: Haiku sometimes writes filler lines like "Quantity is not stated." Fix later with a prompt tweak (bump to brief-v2; that re-briefs postings once).
 
 ## Score weights (Step 3)
@@ -66,7 +69,10 @@ Caps kept from v1: deadline passed 0, not eligible 15, no NAICS/PSC/keyword fit 
 
 ## USAspending calls used
 
-11 (Step 2 reference data: NAICS search by vowel x5 + 1 probe, PSC tree x1, 4 refetches to cache per-letter files)
+18 so far
+- 11 in Step 2 (reference data: NAICS search by vowel x5 + 1 probe, PSC tree x1, 4 refetches to cache per-letter files)
+- 2 in Step 6 probes (toptier agency list, one award search saved as tests/fixtures/awards_541511_va.json)
+- 5 in Step 6 real prefetch for the top matches (all returned results; agency filter confirmed working)
 
 ## AI spend
 

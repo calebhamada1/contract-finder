@@ -174,6 +174,15 @@ CREATE TABLE IF NOT EXISTS ai_results (       -- every Claude answer, saved so i
 );
 CREATE INDEX IF NOT EXISTS idx_ai_notice ON ai_results(notice_id, kind);
 
+CREATE TABLE IF NOT EXISTS award_cache (      -- past awards from USAspending, one row per lookup
+    cache_key  TEXT PRIMARY KEY,              -- naics|psc|agency
+    naics      TEXT,
+    psc        TEXT,
+    agency     TEXT,
+    summary    TEXT NOT NULL,                 -- JSON: winners, top awards, competition signal
+    fetched_at TEXT NOT NULL                  -- UTC 'YYYY-MM-DD HH:MM:SS'
+);
+
 CREATE TABLE IF NOT EXISTS checklist_ticks (  -- requirement checklist items you've ticked off
     company_id INTEGER NOT NULL,
     notice_id  TEXT    NOT NULL,

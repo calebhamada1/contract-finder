@@ -167,6 +167,10 @@ with rail:
                 facts[label] = f"{bf[key]} (AI)"
         if not facts.get("Contracting officer") and bf.get("contact"):
             facts["Contracting officer"] = f"{bf['contact']} (AI)"
+    import awards  # competition signal, only if award history was already looked up (never calls the API here)
+    past = awards.cached(opp)
+    if past:
+        facts["Past awards"] = f"{awards.SIGNALS[past['signal']][0]} ({past['winner_count']}{'+' if past['more'] else ''} winners)"
     rows = "".join(f'<div class="cf-fact"><div class="k">{html.escape(k)}</div><div class="v">{html.escape(str(v))}</div></div>'
                    for k, v in facts.items() if v)
     st.markdown(f'<div class="cf-facts" style="grid-template-columns:1fr">{rows}</div>', unsafe_allow_html=True)
