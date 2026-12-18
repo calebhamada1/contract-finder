@@ -16,6 +16,7 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 | 8. Launch prep (daily_run, README, CLAUDE.md, DEPLOY.md) | done (137 tests) |
 | MORNING_REPORT.md | written 03:05, updated 03:15 |
 | Later: .ics export, 90+ alert, APEX link, feedback button | done (140 tests) |
+| Later: score accuracy test on hand labels | done (142 tests; 23/23 agree) |
 
 ## Decisions
 

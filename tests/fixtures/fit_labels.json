@@ -1,0 +1,38 @@
+{
+  "_note": "Hand labels for the score accuracy test. Labeled overnight by Claude from each posting's title and codes, for the two made-up test companies. 'good' = worth a look (should score 40+), 'bad' = not a fit (should score under 30). Replace or extend with your own judgment; the test reports every disagreement.",
+  "shop": {
+    "good": {
+      "0464a0200f": "53--BRACKET,ANGLE: brackets are one of the shop's products",
+      "0049374ba1": "SCRAPER: aircraft part, NAICS 336413 is one of the shop's codes",
+      "02cffff0b5": "Rivet, Blind: aircraft hardware, PSC 53",
+      "0238c78a3c": "Turbine, aircraft component with NSN: defense parts buy",
+      "0433f185f1": "15--DOOR,AIRCRAFT: aircraft structural part"
+    },
+    "bad": {
+      "0094a53d00": "Community nursing home care",
+      "914c5e9cfd": "Landscaping",
+      "54bce4bf5c": "Pond maintenance",
+      "e5b97b8fed": "Software updates (brand name)",
+      "0028ab73ae": "Software subscription",
+      "065e0ffd9c": "Event hosting",
+      "0240a9ea08": "Medical device lease and reagents",
+      "01f7d4509c": "CT scanner service"
+    }
+  },
+  "it": {
+    "good": {
+      "e5b97b8fed": "Software updates, NAICS 541519, small business set-aside",
+      "0028ab73ae": "Software subscription, NAICS 541519"
+    },
+    "bad": {
+      "0464a0200f": "Machined brackets",
+      "0049374ba1": "Aircraft scraper part",
+      "02cffff0b5": "Blind rivets",
+      "914c5e9cfd": "Landscaping",
+      "54bce4bf5c": "Pond maintenance",
+      "7d192fa5a9": "Golf carts",
+      "0094a53d00": "Nursing home care",
+      "0a981077d1": "Facility installation (construction)"
+    }
+  }
+}

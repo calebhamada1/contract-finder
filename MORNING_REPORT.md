@@ -1,7 +1,7 @@
 # Morning report: overnight build, 2026-12-18
 
 Everything is on the `overnight-build` branch, one commit per step, nothing pushed or merged.
-All 8 steps are done, plus four small "Later" items. **140 tests pass.** Real usage tonight: **0 SAM.gov calls**, **23 USAspending
+All 8 steps are done, plus five small "Later" items. **142 tests pass.** Real usage tonight: **0 SAM.gov calls**, **23 USAspending
 calls**, **$0.03 of Claude API** (Haiku). Details of every decision are in `PROGRESS.md`.
 
 ---
@@ -26,9 +26,13 @@ calls**, **$0.03 of Claude API** (Haiku). Details of every decision are in `PROG
   called out first in the digest subject line.
 - **APEX Accelerator link** on every posting page (free government-funded bid help).
 - **Send feedback** button in the footer of every page; notes are saved on this computer and listed on About.
+- **Score accuracy test** (`tests/test_score_accuracy.py`): 23 postings hand-labeled good or bad fit for two
+  made-up companies (a machine shop and an IT firm). The score agrees on all 23 today. Honest caveat: I wrote
+  the labels myself from titles and codes, so it guards against the score getting *worse*, not proof it's
+  right. Add your own labels to `tests/fixtures/fit_labels.json` to make it mean more.
 
 **Not built:** reading attachment PDFs, UEI auto-fill, agency forecasts, posting Q&A chat, capability
-statement drafts, and a score accuracy test on a hand-labeled set.
+statement drafts.
 
 ## 2. How to run it and what to click
 
