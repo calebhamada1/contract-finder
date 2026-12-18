@@ -126,6 +126,14 @@ CREATE TABLE IF NOT EXISTS api_calls (        -- every outside API call, so we c
     at      TEXT DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX IF NOT EXISTS idx_api_calls ON api_calls(service, at);
+
+CREATE TABLE IF NOT EXISTS feedback (         -- "Interested" / "Not for me" clicks, to nudge scores
+    company_id     INTEGER NOT NULL,
+    opportunity_id TEXT    NOT NULL,
+    kind           TEXT    NOT NULL CHECK (kind IN ('interested', 'not_for_me')),
+    at             TEXT DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (company_id, opportunity_id)
+);
 """
 
 # (table, column, type) added after v1.
@@ -136,6 +144,19 @@ NEW_COLUMNS = [
     ("opportunities", "psc_code", "TEXT"),                 # product/service code (classificationCode)
     ("pull_log", "updated_records", "INTEGER"),
     ("pull_log", "errors", "TEXT"),
+    # Step 3: richer company profile (lists are comma-separated, like the v1 columns)
+    ("companies", "primary_naics", "TEXT"),
+    ("companies", "psc_codes", "TEXT"),
+    ("companies", "processes", "TEXT"),         # machines/processes: CNC, welding, composites...
+    ("companies", "quality_certs", "TEXT"),     # ISO 9001, AS9100, ITAR registration, CMMC level
+    ("companies", "has_clearance", "INTEGER"),  # 1 = has a facility/personnel security clearance
+    ("companies", "exclude_words", "TEXT"),     # "never show me" words
+    ("companies", "exclude_agencies", "TEXT"),  # "never show me" agencies
+    # Step 3: explainable score details
+    ("matches", "breakdown", "TEXT"),           # JSON: points per part, ups, downs
+    ("matches", "eligible", "INTEGER DEFAULT 1"),
+    ("matches", "ineligible_reason", "TEXT"),
+    ("matches", "hidden_reason", "TEXT"),       # set when a "never show me" rule matched
 ]
 
 NEW_INDEXES = """

@@ -34,6 +34,7 @@ window = c1.selectbox("Posted", list(WINDOWS))
 min_score = c2.slider("Minimum fit score", 0, 100, 50, step=5)
 types = c3.multiselect("Notice types", NOTICE_TYPES, placeholder="All types")
 show_closed = c4.toggle("Show closed", help="Include postings whose deadline has passed or that SAM marked inactive.")
+show_ineligible = c4.toggle("Show not eligible", help="Include postings set aside for a program you don't hold.")
 
 if WINDOWS[window] is None:
     since = last_pull["posted_from"] if last_pull else str(date.today() - timedelta(days=1))
@@ -46,6 +47,10 @@ sql = """
     WHERE m.company_id = ? AND m.fit_score >= ? AND substr(o.posted_date, 1, 10) >= ?
 """
 sql += list_filters(show_closed=show_closed, biddable_only=True)
+sql += " AND m.hidden_reason IS NULL"  # "never show me" rules from the profile
+sql += " AND o.notice_id NOT IN (SELECT opportunity_id FROM feedback WHERE kind = 'not_for_me')"
+if not show_ineligible:
+    sql += " AND COALESCE(m.eligible, 1) = 1"
 params: list = [profile["id"], min_score, since]
 if types:
     sql += f" AND o.notice_type IN ({','.join('?' for _ in types)})"

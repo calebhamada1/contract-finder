@@ -56,6 +56,19 @@ def parse_naics(text: str) -> tuple[list[str], list[str]]:
     return good, bad
 
 
+# Quality and security certifications (not set-asides). CMMC levels are listed one by one.
+QUALITY_CERTS = ["ISO 9001", "AS9100", "ITAR registration", "CMMC Level 1", "CMMC Level 2", "CMMC Level 3"]
+
+# Common machines and processes for makers. Users can type others too.
+PROCESSES = ["CNC machining", "CNC milling", "CNC turning", "welding", "fabrication", "sheet metal",
+             "composites", "casting", "forging", "machining", "assembly", "3D printing", "painting",
+             "coating", "heat treating", "wire harness", "cable assembly", "injection molding",
+             "electronics assembly", "printed circuit board"]
+
+LIST_FIELDS = ("naics_codes", "keywords", "set_asides", "states", "psc_codes", "processes",
+               "quality_certs", "exclude_words", "exclude_agencies")
+
+
 def _to_list(value: str | None) -> list[str]:
     return [v for v in (value or "").split(",") if v]
 
@@ -67,9 +80,35 @@ def load_profile() -> dict | None:
     if not row:
         return None
     p = dict(row)
-    for key in ("naics_codes", "keywords", "set_asides", "states"):
-        p[key] = _to_list(p[key])
+    for key in LIST_FIELDS:
+        p[key] = _to_list(p.get(key))
+    p["has_clearance"] = bool(p.get("has_clearance"))
+    # The primary NAICS is the first code unless one was picked.
+    if not p.get("primary_naics") and p["naics_codes"]:
+        p["primary_naics"] = p["naics_codes"][0]
     return p
+
+
+def is_maker(profile: dict) -> bool:
+    """Companies that make things: they list a product code (PSC starting with a digit) or a process.
+
+    Only makers get the defense-manufacturer boost; an IT company never gets a parts-buy boost.
+    """
+    return bool(profile.get("processes")) or any(c[:1].isdigit() for c in profile.get("psc_codes", []))
+
+
+def save_profile_extras(primary_naics=None, psc_codes=(), processes=(), quality_certs=(),
+                        has_clearance=False, exclude_words=(), exclude_agencies=()) -> None:
+    """Save the Step 3 profile fields (call after save_profile)."""
+    init_db()
+    clean = lambda items: ",".join(i.replace(",", " ").strip() for i in items if i.strip())  # noqa: E731
+    with get_conn() as conn:
+        conn.execute(
+            """UPDATE companies SET primary_naics=?, psc_codes=?, processes=?, quality_certs=?,
+                      has_clearance=?, exclude_words=?, exclude_agencies=? WHERE id=?""",
+            (primary_naics or None, clean(psc_codes), clean(processes), clean(quality_certs),
+             1 if has_clearance else 0, clean(exclude_words), clean(exclude_agencies), PROFILE_ID),
+        )
 
 
 def save_profile(name, description, naics_codes, keywords, certifications, states,

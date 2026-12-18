@@ -54,7 +54,7 @@ def test_deadline_passed_is_zero():
 def test_ineligible_set_aside_caps_at_15():
     score, reasons = score_posting(opp(set_aside_code="8A", set_aside="8(a)"), PROFILE, ELIGIBLE, NOW)
     assert score <= NOT_ELIGIBLE_CAP
-    assert any("don't qualify" in r for r in reasons)
+    assert "8(a) only, and you're not 8(a)" in reasons
 
 
 def test_no_naics_or_keyword_fit_caps_at_20():

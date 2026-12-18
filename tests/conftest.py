@@ -58,3 +58,14 @@ def it_profile():
     save_profile("Bluefin Network Services (test)", "IT help desk and cybersecurity",
                  ["5415", "541519", "518210"], ["help desk", "cybersecurity", "software", "network"],
                  ["Service-Disabled Veteran-Owned (SDVOSB)"], ["VA", "MD", "DC"], 0, 0)
+
+
+@pytest.fixture
+def shop_profile():
+    """Made-up machine shop (test data only): makes parts, so it gets the defense-manufacturer boost."""
+    from company import save_profile, save_profile_extras
+    save_profile("Harbor Precision Machining (test)", "CNC machined parts for aerospace and defense",
+                 ["332710", "332721", "336413"], ["machined parts", "bushing", "bracket", "housing", "gear"],
+                 ["Small Business"], [], 0, 0)
+    save_profile_extras(primary_naics="332710", psc_codes=["30", "31", "53", "16", "28", "59"],
+                        processes=["CNC machining", "welding"], quality_certs=["AS9100", "ISO 9001"])
