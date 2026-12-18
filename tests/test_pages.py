@@ -80,7 +80,11 @@ def test_posting_page_shows_amendment_history(loaded_db, it_profile):
 
 def test_search_page_highlights_and_saves(loaded_db, it_profile):
     import state
+    from db import get_conn
     from scoring import score_all
+    with get_conn() as conn:  # the fixture's only "software" posting has a real deadline; keep it open
+        conn.execute("UPDATE opportunities SET response_deadline='2099-01-01T12:00:00-05:00', "
+                     "deadline_utc='2099-01-01 17:00:00' WHERE lower(title) LIKE '%software%'")
     score_all()
     at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
     at.run()

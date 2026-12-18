@@ -183,6 +183,20 @@ CREATE TABLE IF NOT EXISTS award_cache (      -- past awards from USAspending, o
     fetched_at TEXT NOT NULL                  -- UTC 'YYYY-MM-DD HH:MM:SS'
 );
 
+CREATE TABLE IF NOT EXISTS attachments (      -- text read from a posting's attached files (attachments.py)
+    url          TEXT PRIMARY KEY,                -- the SAM.gov link for the file
+    notice_id    TEXT NOT NULL,
+    file_name    TEXT,
+    content_type TEXT,
+    size_bytes   INTEGER,
+    pages        INTEGER,
+    text         TEXT,
+    status       TEXT NOT NULL,                   -- read / scanned / too_big / unsupported / failed
+    error        TEXT,
+    fetched_at   TEXT DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX IF NOT EXISTS idx_attachments_notice ON attachments(notice_id);
+
 CREATE TABLE IF NOT EXISTS app_feedback (     -- notes from the "Send feedback" button, kept on this computer
     id   INTEGER PRIMARY KEY AUTOINCREMENT,
     page TEXT,

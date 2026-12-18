@@ -51,13 +51,17 @@ flowchart LR
    Amendments are linked to the original posting so you see what changed (`history.py`).
 2. **Score** (`scoring.py`): compares each posting with your profile and gives 0-100 with reasons.
 3. **Descriptions:** fetches the full text for the day's top matches only (`DESCRIPTIONS_PER_RUN`, 5).
-4. **AI briefs** (`ai_briefs.py`): Claude Haiku reads the saved posting and writes a short summary, key facts,
-   and a bid / no-bid with reasons; plus a requirements checklist when the full text is saved. Results are
+4. **Attachments** (`attachments.py`): downloads the attached files of the top matches (`ATTACHMENTS_PER_RUN`, 5)
+   and pulls the text out of PDFs and Word files. That's where most real requirements live. These downloads
+   don't use the SAM.gov API key. Scanned PDFs are marked; each file is read once.
+5. **AI briefs** (`ai_briefs.py`): Claude Haiku reads the saved posting and its attachments, and writes a short
+   summary, key facts, and a bid / no-bid with reasons; plus a requirements checklist. On a real posting,
+   reading the attachments took the checklist from 6 items to 14 (forms, emails, signatures). Results are
    cached in the database, and a spend cap (`AI_SPEND_CAP_USD`, $2.00 per run) stops it before it can go over.
    Tonight's 50 briefs cost $0.03.
-5. **Past awards** (`awards.py`): looks up contracts from the last 3 years with the same industry code at the
+6. **Past awards** (`awards.py`): looks up contracts from the last 3 years with the same industry code at the
    same agency on USAspending.gov, and turns them into a competition signal.
-6. **Digest** (`digest.py`): builds the email and saves it to `outbox/`; sends it only if an email key is set.
+7. **Digest** (`digest.py`): builds the email and saves it to `outbox/`; sends it only if an email key is set.
 
 Each step has its own error handling, so if SAM.gov is down the AI and digest steps still run on what's saved.
 
@@ -113,6 +117,8 @@ The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder d
 | `ANTHROPIC_API_KEY` | | Claude API key (or run `ant auth login` on this computer) |
 | `SAM_DAILY_CALL_LIMIT` | 8 | Most SAM.gov calls per day (pull pages + description fetches) |
 | `DESCRIPTIONS_PER_RUN` | 5 | Full texts the daily job fetches for the top matches |
+| `ATTACHMENTS_PER_RUN` | 5 | Top matches whose attachments the daily job reads |
+| `ATTACHMENT_FILES_PER_DAY` | 150 | Most attachment files downloaded per day |
 | `AI_MODEL` | `claude-haiku-5-5` | Model for AI briefs |
 | `AI_SPEND_CAP_USD` | 2.00 | Most one run of AI briefs may spend |
 | `AI_BRIEFS_PER_RUN` | 25 | Postings the daily job briefs |
@@ -140,6 +146,7 @@ The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder d
 | `db.py` | Database tables; `init_db()` upgrades an older database safely |
 | `sam_pull.py`, `history.py` | SAM.gov pulls, the call guard, amendment history |
 | `scoring.py`, `feedback.py` | Fit scores and learning from your clicks |
+| `attachments.py` | Downloads attachments and reads PDF / Word text |
 | `ai_briefs.py`, `ai.py` | Claude: quick briefs (Haiku) and detailed summaries (Opus) |
 | `awards.py`, `awards_ui.py` | Past awards from USAspending |
 | `digest.py` | The email digest |
@@ -150,11 +157,9 @@ The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder d
 
 ## Roadmap
 
-- Read attachment PDFs for the requirements checklist
 - SAM.gov Entity API to fill in the profile from your UEI
 - Agency procurement forecasts
 - "Ask this posting a question" chat
 - Draft a capability statement / sources-sought response
-- Instant alert for scores over 90; calendar (.ics) export of deadlines
 - Accounts for teams, so the digest and pipeline are per person
 - A custom front end (Next.js) for drag-and-drop pipeline and instant filtering

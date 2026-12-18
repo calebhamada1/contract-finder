@@ -115,7 +115,17 @@ def descriptions_step() -> bool:
     return done == len(todo)
 
 
-@step("Step 4: AI briefs (bid / no-bid) for the top matches")
+@step("Step 4: read attachments (PDF, Word) for the top matches")
+def attachments_step() -> bool:
+    # Attachment downloads don't use the SAM.gov API key, so they don't count toward its daily limit.
+    import attachments
+    out = attachments.prefetch(top_matches(30))
+    print(f"  {out['postings']} posting(s): {out['read']} file(s) read, {out['scanned']} scanned (no text), "
+          f"{out['other']} skipped, {out['failed']} failed")
+    return True
+
+
+@step("Step 5: AI briefs (bid / no-bid) for the top matches")
 def ai_step(summaries: int, min_score: int) -> bool:
     import ai_briefs
     stats = ai_briefs.run()
@@ -140,7 +150,7 @@ def _has_description(notice_id: str) -> bool:
     return bool(row and row[0])
 
 
-@step("Step 5: past awards from USAspending for the top matches")
+@step("Step 6: past awards from USAspending for the top matches")
 def awards_step() -> bool:
     import awards
     out = awards.prefetch(top_matches(30), _setting("USASPENDING_PER_RUN", DEFAULT_AWARDS))
@@ -150,7 +160,7 @@ def awards_step() -> bool:
     return not out["errors"]
 
 
-@step("Step 6: email digest")
+@step("Step 7: email digest")
 def digest_step() -> bool:
     import digest
     if not digest.due():
@@ -167,6 +177,7 @@ def run(summaries: int = 0, min_score: int = 50, backfill: bool = False) -> bool
         pull_step(backfill),
         score_step(),
         descriptions_step(),
+        attachments_step(),
         ai_step(summaries, min_score),
         awards_step(),
         digest_step(),

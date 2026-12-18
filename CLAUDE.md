@@ -18,12 +18,15 @@ digest. The owner is new to coding: keep code simple, commented on the *why*, an
 - `db.py`: schema. `SCHEMA` is v1 (never edit it); `SCHEMA_V2` and `NEW_COLUMNS` hold every later addition.
 - `sam_pull.py` (SAM.gov API, call guard via `api_calls`), `history.py` (amendments, solicitation keys).
 - `scoring.py` (`explain()` gives parts/ups/downs/caps), `feedback.py` (learned nudges from clicks).
-- `ai_briefs.py` (Haiku briefs + checklists, `ai_results` cache, spend cap), `ai.py` (Opus detailed summary
+- `attachments.py` (download attachments, PDF/DOCX text via pypdf/zipfile, `attachments` table; downloads go to
+  SAM.gov's public file links, not the keyed API, so they're outside the SAM call guard with their own daily limit).
+- `ai_briefs.py` (Haiku briefs + checklists from the posting and attachment text, `ai_results` cache keyed by
+  prompt version + files read, spend cap), `ai.py` (Opus detailed summary
   button, shared `api_errors()`).
 - `awards.py` / `awards_ui.py` (USAspending past awards, `award_cache`), `digest.py` (email digest, outbox).
 - `listing.py` (Filters -> SQL), `queries.py` (shared open/latest/biddable SQL), `codes.py` (NAICS/PSC names
   from `data/*.csv`), `clean.py` (text clean-up), `company.py`, `pipeline.py`, `state.py`, `export.py`.
-- `daily_run.py` + `run_daily.bat`: the 7:00 AM job (pull -> score -> descriptions -> AI briefs -> awards -> digest).
+- `daily_run.py` + `run_daily.bat`: the 7:00 AM job (pull -> score -> descriptions -> attachments -> AI briefs -> awards -> digest).
 - `tests/`: pytest; `conftest.py` gives every test a fresh temp DB via `CONTRACT_FINDER_DB`.
 
 ## Run and test
@@ -56,13 +59,13 @@ After editing shared modules (`ui.py`), restart the Streamlit server; it doesn't
 6. Database changes are additive and safe to re-run, inside `init_db()`: `CREATE ... IF NOT EXISTS` and
    `add_column` only. `tests/test_data.py` upgrades a v1 database and a copy of the real one.
 7. Tests are the gate; they use fixtures and fakes for SAM.gov, Anthropic and USAspending.
-8. Few dependencies (streamlit, plotly, anthropic, pytest). HTTP uses `urllib`.
+8. Few dependencies (streamlit, plotly, anthropic, pypdf, pytest). HTTP uses `urllib`.
 9. Don't deploy, create accounts, send emails or post anything without the owner asking.
 10. Friendly errors: no stack traces in the UI; details go to `logs/app.log` (site) or `logs/daily.log` (job).
 
 ## Current status (2026-12-18)
 
 Steps 1-8 of `OVERNIGHT_PROMPT.md` are done on branch `overnight-build` (see `PROGRESS.md` and
-`MORNING_REPORT.md`). Not done / later: reading attachment PDFs, Entity API UEI fill, agency forecasts,
+`MORNING_REPORT.md`). Not done / later: Entity API UEI fill, agency forecasts,
 posting Q&A chat, real per-user unsubscribe (needs accounts), and a Next.js front end for drag-and-drop
 and instant filtering.

@@ -7,12 +7,14 @@ Nothing paid runs on page load; summaries and descriptions only run when you cli
 
 import html
 import json
+import re
 from datetime import date, datetime, timezone
 
 import streamlit as st
 
 import history as amendments  # "history" is taken by pipeline.history below
 import ai_briefs
+import attachments
 from ai import SummaryError, saved_summary, summarize
 from clean import department_name, dollar_amounts, money
 from codes import naics_label, notice_help, notice_label, psc_label, set_aside_name
@@ -208,9 +210,31 @@ def run_brief() -> None:
         st.error(str(e))
 
 
-def ai_source(model: str | None) -> str:
-    return (f"AI-written from [the posting on SAM.gov]({opp['sam_link']})"
+def ai_source(model: str | None, files_used: int | None = 0) -> str:
+    files = (f" and its {files_used} attachment{'s' if files_used != 1 else ''}" if files_used
+             else ", not its attachments")
+    return (f"AI-written from [the posting on SAM.gov]({opp['sam_link']}){files}"
             + (f" by {model}" if model else "") + ". Check the details before you bid.")
+
+
+def run_files() -> None:
+    try:
+        with st.spinner("Downloading and reading the attachments..."):
+            c = attachments.fetch(opp)
+        st.toast(f"Read {c['read']} file(s)." + (f" {c['scanned']} scanned (no text)." if c["scanned"] else ""),
+                 icon=":material/description:")
+        st.rerun()
+    except attachments.AttachmentError as e:
+        st.error(str(e))
+
+
+def safe_label(text: str) -> str:
+    """File names go into expander labels, which read markdown; strip the characters that would format."""
+    return re.sub(r"[\[\]*_`#<>|~]", " ", text or "").strip() or "Attachment"
+
+
+files_read = attachments.saved(notice_id)
+n_files_read = sum(1 for f in files_read if f["status"] == "read" and f["text"])
 
 
 def run_summary() -> None:
@@ -243,7 +267,7 @@ with main:
                 st.markdown("  \n".join(brief["summary_lines"]))
                 st.markdown("  \n".join(f"{RATING_ICONS.get(r['rating'], '')} **{ai_briefs.FACTOR_NAMES[r['factor']]}:** "
                                          f"{r['note']}" for r in bid["reasons"]))
-                st.caption(ai_source(brief.get("_model")))
+                st.caption(ai_source(brief.get("_model"), brief.get("files_used")))
             else:
                 st.caption("A quick read of the saved posting: a short summary, key facts, and a bid / no-bid call "
                            "with reasons (fit, requirements, competition, cost, risk, time). Costs well under a cent.")
@@ -328,18 +352,18 @@ with main:
                     st.checkbox(label, value=it["key"] in done, key=key, disabled=not cid,
                                 on_change=lambda k=it["key"], w=key: ai_briefs.set_tick(cid, notice_id, k,
                                                                                          st.session_state[w]))
-            st.caption(ai_source(checklist.get("_model")) + " Attachments aren't read yet.")
+            st.caption(ai_source(checklist.get("_model"), checklist.get("files_used")))
         elif checklist:
             st.markdown('<div class="cf-empty">Claude found no specific requirements in the description.</div>',
                         unsafe_allow_html=True)
-        elif description and description != NO_DESCRIPTION:
+        elif (description and description != NO_DESCRIPTION) or n_files_read:
             st.markdown('<div class="cf-empty">No requirements checklist yet. Claude can list every certification, '
                         'form, page limit and deadline from the description.</div>', unsafe_allow_html=True)
             if st.button("Make the checklist", icon=":material/checklist:", key="check_btn"):
                 run_brief()
         else:
-            st.markdown('<div class="cf-empty">The checklist is made from the full description. Fetch it on the '
-                        'Description tab first.</div>', unsafe_allow_html=True)
+            st.markdown('<div class="cf-empty">The checklist is made from the full description and attachments. '
+                        'Fetch the description or read the attachments first.</div>', unsafe_allow_html=True)
 
     with t_desc:
         if description:
@@ -364,8 +388,41 @@ with main:
 
     with t_files:
         if files:
-            st.caption("Downloads come straight from SAM.gov. File names show once downloaded.")
-            st.markdown("  \n".join(f":material/attach_file: [Attachment {i}]({url})" for i, url in enumerate(files, 1)))
+            by_url = {f["url"]: f for f in files_read}
+            unread = [u for u in files[:attachments.MAX_FILES_PER_POSTING] if u not in by_url]
+            if unread:
+                st.markdown(f'<div class="cf-empty">{len(unread)} attachment{"s" if len(unread) != 1 else ""} not read '
+                            'yet. Reading them lets the checklist and bid / no-bid use what\'s inside (statement of '
+                            'work, specs, forms). This doesn\'t use your SAM.gov API calls.</div>',
+                            unsafe_allow_html=True)
+                if st.button("Read attachments", icon=":material/description:", key="files_btn"):
+                    run_files()
+            stale = [r for r in (brief, checklist) if r and (r.get("files_used") or 0) < n_files_read]
+            if n_files_read and stale:
+                st.info("The bid / no-bid and checklist were written before these attachments were read.",
+                        icon=":material/update:")
+                if st.button("Update the AI with the attachments", icon=":material/auto_awesome:", key="files_ai_btn"):
+                    run_brief()
+            for i, url in enumerate(files, 1):
+                f = by_url.get(url)
+                if not f:
+                    st.markdown(f":material/attach_file: [Attachment {i}]({url})")
+                    continue
+                icon = ":material/check_circle:" if f["status"] == "read" else ":material/info:"
+                bits = [safe_label(f["file_name"])]
+                if f["pages"]:
+                    bits.append(f"{f['pages']} page{'s' if f['pages'] != 1 else ''}")
+                if f["status"] != "read":
+                    bits.append(attachments.STATUS_TEXT.get(f["status"], f["status"]))
+                with st.expander(" · ".join(bits), icon=icon):
+                    st.markdown(f":material/download: [Download from SAM.gov]({url})")
+                    if f["text"]:
+                        preview = f["text"][:5000]
+                        with st.container(height=320):
+                            st.text(preview + ("\n\n[... preview cut here; the AI reads more ...]"
+                                               if len(f["text"]) > 5000 else ""))
+                    elif f["status"] == "failed" and f["error"]:
+                        st.caption(f["error"])
         else:
             st.markdown('<div class="cf-empty">No attachments listed on SAM.gov for this posting.</div>',
                         unsafe_allow_html=True)
