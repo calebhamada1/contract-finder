@@ -5,7 +5,15 @@
       "name": "contract-finder",
       "runtimeExecutable": "python",
       "runtimeArgs": ["-m", "streamlit", "run", "app.py", "--server.headless", "true", "--server.port", "8765", "--browser.gatherUsageStats", "false"],
-      "port": 8765, "autoPort": false
+      "port": 8765,
+      "autoPort": false
+    },
+    {
+      "name": "contract-finder-overnight",
+      "runtimeExecutable": "python",
+      "runtimeArgs": ["-m", "streamlit", "run", "app.py", "--server.headless", "true", "--server.port", "8766", "--browser.gatherUsageStats", "false"],
+      "port": 8766,
+      "autoPort": false
     }
   ]
 }
