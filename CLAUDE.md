@@ -13,7 +13,7 @@ digest. The owner is new to coding: keep code simple, commented on the *why*, an
 
 - `app.py`: navigation, logging, last-visit tracking, a last-resort error catcher around every page.
 - `views/`: one file per page: `matches.py` (dashboard), `market.py`, `postings.py`, `search.py`, `detail.py`
-  (posting page, hidden from nav), `pipeline_board.py`, `recompetes.py`, `digest.py`, `profile.py`, `how_scoring.py`, `about.py`.
+  (posting page, hidden from nav), `pipeline_board.py`, `recompetes.py`, `forecasts.py`, `digest.py`, `profile.py`, `how_scoring.py`, `about.py`.
 - `ui.py` (CSS, cards, badges, deadline pills, quick actions), `list_ui.py` (filter rail, chips, result lists).
 - `db.py`: schema. `SCHEMA` is v1 (never edit it); `SCHEMA_V2` and `NEW_COLUMNS` hold every later addition.
 - `sam_pull.py` (SAM.gov API, call guard via `api_calls`), `history.py` (amendments, solicitation keys).
@@ -25,6 +25,9 @@ digest. The owner is new to coding: keep code simple, commented on the *why*, an
   button, shared `api_errors()`).
 - `qa.py` (Ask tab: Haiku answers from description + attachments, quotes verified against the text,
   `posting_questions` table, shares the daily `AI_SPEND_CAP_USD`).
+- `forecasts.py` (`forecasts` table; reads CSV and .xlsx with the standard library, guesses columns by
+  header words, scores rows with `scoring.explain` as posting-shaped dicts, matches to postings by NAICS + title
+  words). Page: `views/forecasts.py`. No live forecast API: the owner uploads files.
 - `outcomes.py` (`bid_outcomes` table: Won/Lost/No bid with reason, prices, winner; `track_record()` for the
   Pipeline page; wins weigh `WIN_WEIGHT`=3 in `feedback.learned_weights`).
 - `alerts.py` (tracked-posting changes from `notice_history` joined to the pipeline, seen marker in `app_state`;
@@ -73,6 +76,7 @@ After editing shared modules (`ui.py`), restart the Streamlit server; it doesn't
 ## Current status (2026-12-18)
 
 Steps 1-8 of `OVERNIGHT_PROMPT.md` are done on branch `overnight-build` (see `PROGRESS.md` and
-`MORNING_REPORT.md`). Not done / later: Entity API UEI fill, agency forecasts,
+`MORNING_REPORT.md`). Branch `improvements` added: attachment reading, Ask a posting, tracked-posting alerts
++ Contracts Ending Soon, win/loss tracking, and Agency Forecasts import. Not done / later: Entity API UEI fill,
 real per-user unsubscribe (needs accounts), and a Next.js front end for drag-and-drop
 and instant filtering.

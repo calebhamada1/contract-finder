@@ -211,6 +211,31 @@ CREATE TABLE IF NOT EXISTS posting_questions (  -- "Ask" tab: questions about a 
 );
 CREATE INDEX IF NOT EXISTS idx_questions_notice ON posting_questions(notice_id);
 
+CREATE TABLE IF NOT EXISTS forecasts (        -- planned purchases from imported spreadsheets (forecasts.py)
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    row_key        TEXT UNIQUE NOT NULL,
+    source_file    TEXT,
+    ref            TEXT,
+    agency         TEXT,
+    office         TEXT,
+    title          TEXT NOT NULL,
+    description    TEXT,
+    naics          TEXT,
+    psc            TEXT,
+    value_text     TEXT,
+    value_low      REAL,
+    value_high     REAL,
+    award_date     TEXT,
+    set_aside      TEXT,
+    set_aside_code TEXT,
+    contract_type  TEXT,
+    place          TEXT,
+    contact        TEXT,
+    raw            TEXT,
+    imported_at    TEXT DEFAULT CURRENT_TIMESTAMP,
+    updated_at     TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS bid_outcomes (     -- what happened to each bid (outcomes.py)
     company_id    INTEGER NOT NULL,
     notice_id     TEXT    NOT NULL,

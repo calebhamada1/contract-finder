@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 from tests.conftest import ROOT
 
 PAGES = ["views/matches.py", "views/market.py", "views/postings.py", "views/search.py",
-         "views/pipeline_board.py", "views/digest.py", "views/recompetes.py", "views/profile.py", "views/how_scoring.py", "views/about.py"]
+         "views/pipeline_board.py", "views/digest.py", "views/recompetes.py", "views/forecasts.py", "views/profile.py", "views/how_scoring.py", "views/about.py"]
 
 
 def run_page(page: str, query: dict | None = None) -> AppTest:
