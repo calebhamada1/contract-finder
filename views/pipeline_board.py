@@ -7,8 +7,10 @@ Real drag-and-drop isn't practical in Streamlit, so each card has a status picke
 import html
 from datetime import datetime, timezone
 
+import pandas as pd
 import streamlit as st
 
+import outcomes
 from company import load_profile
 from export import pipeline_csv, pipeline_ics
 from pipeline import ACTIVE, CLOSED, STATUS_ICONS, STATUSES, entries, remove, set_status
@@ -130,6 +132,50 @@ for tab, status in zip(tabs, ["Won", "Lost", "Archived", "Deleted"]):
                           "(notes and history too). The posting itself stays in the database.",
                           on_click=remove, args=(cid, o["notice_id"]))
 
+# ---- Track record --------------------------------------------------------------------
+st.write("")
+record = outcomes.track_record(cid)
+section("Your track record", len(record["rows"]) or None)
+if not record["rows"]:
+    st.markdown('<div class="cf-empty">No results recorded yet. When you mark a posting Won, Lost or Archived, the '
+                'posting page asks what happened. Over time this shows your win rate, where you win, and why '
+                'you lose, and wins teach the fit score what work you\'re good at.</div>', unsafe_allow_html=True)
+else:
+    n = record["counts"]
+    rate = f"{record['win_rate']:.0%}" if record["win_rate"] is not None else "–"
+    tiles([("Win rate", rate, "Won out of bids with a result (Won + Lost)."),
+           ("Won", f"{n.get('Won', 0)}", "Contracts won."),
+           ("Value won", f"${record['won_value']:,.0f}", "Your price on the contracts you won."),
+           ("Passed on", f"{n.get('No bid', 0)}", "Postings you decided not to bid.")])
+    c1, c2 = st.columns(2, gap="large")
+    with c1:
+        st.markdown("**By agency**")
+        st.dataframe(pd.DataFrame([{"Agency": a, "Won": v.get("Won", 0), "Lost": v.get("Lost", 0),
+                                    "No bid": v.get("No bid", 0)} for a, v in sorted(record["by_agency"].items())]),
+                     hide_index=True, width="stretch")
+    with c2:
+        if record["loss_reasons"]:
+            st.markdown("**Why you lost**")
+            st.markdown("  \n".join(f"{r}: **{k}**" for r, k in record["loss_reasons"]))
+        if record["price_gap"] is not None:
+            gap = record["price_gap"]
+            st.markdown(f"When you lost and know both prices, you were on average **{abs(gap):.0%} "
+                        f"{'above' if gap > 0 else 'below'}** the winning price.")
+        if record["winners"]:
+            st.markdown("**Who beat you:** " + ", ".join(html.escape(w) + (f" ({k})" if k > 1 else "")
+                                                         for w, k in record["winners"]))
+        if record["no_bid_reasons"]:
+            st.markdown("**Why you passed:** " + ", ".join(f"{r} ({k})" for r, k in record["no_bid_reasons"]))
+    with st.expander(f"All results ({len(record['rows'])})"):
+        st.dataframe(pd.DataFrame([{
+            "Posting": r["title"], "Result": r["outcome"], "Reason": r["reason"], "Your price": r["our_price"],
+            "Winning price": r["winning_price"], "Winner": r["winner"], "Notes": r["notes"],
+            "Recorded": (r["decided_at"] or "")[:10]} for r in record["rows"]]),
+            hide_index=True, width="stretch",
+            column_config={"Your price": st.column_config.NumberColumn(format="$%,.0f"),
+                           "Winning price": st.column_config.NumberColumn(format="$%,.0f")})
+
+st.write("")
 c1, c2 = st.columns(2)
 c1.download_button("Download pipeline (CSV)", pipeline_csv(cid), file_name="pipeline.csv", mime="text/csv",
                    icon=":material/download:", type="tertiary")

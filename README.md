@@ -26,6 +26,8 @@ you a short digest.
   dashboard and in the digest until you mark it seen.
 - **Contracts Ending Soon:** past contracts in your industry codes that end in the next 12 months, with the
   current holder and value, from USAspending. The agency usually buys again, so it's a months-early heads-up.
+- **Win/loss tracking:** record what happened on each bid (your price, who won, why). The Pipeline page shows
+  your win rate, results by agency and why you lose; wins count 3x in the score's learning.
 - **Pipeline:** track what you're pursuing (Interested -> Pending -> Bidding -> Won/Lost) with owner, due date
   and notes.
 - **Email Digest:** daily or weekly email of your best new matches and pipeline deadlines (saved to `outbox/`
@@ -154,6 +156,7 @@ The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder d
 | `sam_pull.py`, `history.py` | SAM.gov pulls, the call guard, amendment history |
 | `scoring.py`, `feedback.py` | Fit scores and learning from your clicks |
 | `attachments.py` | Downloads attachments and reads PDF / Word text |
+| `outcomes.py` | Win/loss results and your track record |
 | `alerts.py` | Changes to tracked postings; contracts ending soon (recompetes) |
 | `qa.py` | "Ask" tab: questions answered from the posting, with checked quotes |
 | `ai_briefs.py`, `ai.py` | Claude: quick briefs (Haiku) and detailed summaries (Opus) |

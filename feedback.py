@@ -3,7 +3,9 @@
 Every word in the title of a posting you liked counts +1, every word in one you passed on
 counts -1; the same for the buying office. A new posting's nudge is the sum of the counts
 for its words and office, capped at +/-10 points, with a visible reason.
-Saving a posting to the pipeline counts as "Interested".
+Saving a posting to the pipeline counts as "Interested". A posting you WON counts three times as much
+(WIN_WEIGHT): it's the strongest sign of the work you're good at. Losses don't count against anything,
+because losing on price doesn't mean the work was a bad fit.
 """
 
 import re
@@ -13,6 +15,7 @@ from db import get_conn, init_db
 
 MAX_NUDGE = 10
 MIN_NUDGE = 2  # smaller nudges are noise; ignore them
+WIN_WEIGHT = 3
 
 # Words too common in postings to tell anything apart.
 STOPWORDS = set("""
@@ -59,18 +62,20 @@ def learned_weights(conn, company_id: int) -> tuple[Counter, Counter, set[str]]:
         """SELECT o.notice_id, o.title, o.agency, f.kind FROM feedback f
            JOIN opportunities o ON o.notice_id = f.opportunity_id WHERE f.company_id = ?
            UNION
-           SELECT o.notice_id, o.title, o.agency, 'interested' FROM pipeline p
+           SELECT o.notice_id, o.title, o.agency,
+                  CASE WHEN p.status = 'Won' THEN 'won' ELSE 'interested' END FROM pipeline p
            JOIN opportunities o ON o.notice_id = p.opportunity_id
            WHERE p.company_id = ? AND p.status NOT IN ('Deleted', 'Archived')
              AND p.opportunity_id NOT IN (SELECT opportunity_id FROM feedback
                                           WHERE company_id = ? AND kind = 'not_for_me')""",
         (company_id, company_id, company_id)).fetchall()
     word_w, office_w, seen = Counter(), Counter(), set()
-    for r in rows:
+    # Wins first, so a won posting that was also clicked "Interested" counts as a win.
+    for r in sorted(rows, key=lambda r: r["kind"] != "won"):
         if r["notice_id"] in seen:
             continue
         seen.add(r["notice_id"])
-        sign = 1 if r["kind"] == "interested" else -1
+        sign = {"won": WIN_WEIGHT, "interested": 1}.get(r["kind"], -1)
         for w in words(r["title"]):
             word_w[w] += sign
         if office(r["agency"]):

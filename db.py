@@ -211,6 +211,19 @@ CREATE TABLE IF NOT EXISTS posting_questions (  -- "Ask" tab: questions about a 
 );
 CREATE INDEX IF NOT EXISTS idx_questions_notice ON posting_questions(notice_id);
 
+CREATE TABLE IF NOT EXISTS bid_outcomes (     -- what happened to each bid (outcomes.py)
+    company_id    INTEGER NOT NULL,
+    notice_id     TEXT    NOT NULL,
+    outcome       TEXT    NOT NULL CHECK (outcome IN ('Won', 'Lost', 'No bid')),
+    reason        TEXT,
+    our_price     REAL,
+    winning_price REAL,
+    winner        TEXT,
+    notes         TEXT,
+    decided_at    TEXT DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (company_id, notice_id)
+);
+
 CREATE TABLE IF NOT EXISTS app_feedback (     -- notes from the "Send feedback" button, kept on this computer
     id   INTEGER PRIMARY KEY AUTOINCREMENT,
     page TEXT,

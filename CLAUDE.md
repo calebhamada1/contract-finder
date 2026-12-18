@@ -25,6 +25,8 @@ digest. The owner is new to coding: keep code simple, commented on the *why*, an
   button, shared `api_errors()`).
 - `qa.py` (Ask tab: Haiku answers from description + attachments, quotes verified against the text,
   `posting_questions` table, shares the daily `AI_SPEND_CAP_USD`).
+- `outcomes.py` (`bid_outcomes` table: Won/Lost/No bid with reason, prices, winner; `track_record()` for the
+  Pipeline page; wins weigh `WIN_WEIGHT`=3 in `feedback.learned_weights`).
 - `alerts.py` (tracked-posting changes from `notice_history` joined to the pipeline, seen marker in `app_state`;
   contracts ending soon via 3 size-banded USAspending calls through `awards.post()`, cached weekly in
   `award_cache`). Page: `views/recompetes.py`. Tests block real HTTP in `conftest.py`.

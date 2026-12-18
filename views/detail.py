@@ -15,6 +15,7 @@ import streamlit as st
 import history as amendments  # "history" is taken by pipeline.history below
 import ai_briefs
 import attachments
+import outcomes
 import qa
 from ai import SummaryError, saved_summary, summarize
 from clean import department_name, dollar_amounts, money
@@ -81,6 +82,36 @@ with st.container(key="detail_cols"):  # the key lets CSS put the rail first on 
     main, rail = st.columns([2.2, 1], gap="large")
 
 # ============================ Right rail ======================================
+
+def result_form(outcome: str) -> None:
+    """Record what happened (Won / Lost / No bid). Feeds the track record on the Pipeline page."""
+    saved = outcomes.get(cid, notice_id) or {}
+    title = {"Won": "You won: record it", "Lost": "Record what happened", "No bid": "Why didn't you bid?"}[outcome]
+    with st.expander(f":material/emoji_events: {title}" if outcome == "Won" else title,
+                     expanded=not saved or saved.get("outcome") != outcome):
+        with st.form(f"result_{notice_id}", border=False):
+            reasons = outcomes.REASONS[outcome]
+            old_reason = saved.get("reason") if saved.get("outcome") == outcome else None
+            reason = st.selectbox("Main reason", reasons, index=reasons.index(old_reason) if old_reason in reasons
+                                  else None, placeholder="Pick one")
+            our = won_by = their = None
+            if outcome in ("Won", "Lost"):   # stacked, not side by side: the side panel is narrow
+                our = st.number_input("Your price ($)", min_value=0.0, step=1000.0, format="%.0f",
+                                      value=saved.get("our_price"))
+                if outcome == "Lost":
+                    their = st.number_input("Winning price ($)", min_value=0.0, step=1000.0, format="%.0f",
+                                            value=saved.get("winning_price"))
+                    won_by = st.text_input("Who won", value=saved.get("winner") or "",
+                                           placeholder="From the award notice or debrief")
+            notes = st.text_area("What you learned", value=saved.get("notes") or "", height=70,
+                                 placeholder="Debrief notes, what to do differently next time...")
+            if st.form_submit_button("Save result", width="stretch"):
+                outcomes.save(cid, notice_id, outcome, reason, our or None, their or None, won_by, notes)
+                score_all()   # wins teach the score which work you're good at
+                st.toast("Result saved.", icon=":material/check:")
+                st.rerun()
+
+
 with rail:
     with st.container(border=True):
         if opp["fit_score"] is not None:
@@ -135,6 +166,9 @@ with rail:
                         set_notes(cid, notice_id, notes)
                         set_details(cid, notice_id, due.isoformat() if due else None, owner)
                         st.toast("Saved.", icon=":material/check:")
+                outcome = outcomes.STATUS_TO_OUTCOME.get(entry["status"])
+                if outcome:
+                    result_form(outcome)
             if notice_id in not_for_me_ids(cid):
                 st.button("Show this again", icon=":material/visibility:", type="tertiary",
                           on_click=quick_undo_hide, args=(cid, notice_id))
