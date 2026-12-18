@@ -9,7 +9,7 @@ from streamlit.testing.v1 import AppTest
 from tests.conftest import ROOT
 
 PAGES = ["views/matches.py", "views/market.py", "views/postings.py", "views/search.py",
-         "views/pipeline_board.py", "views/profile.py"]
+         "views/pipeline_board.py", "views/profile.py", "views/how_scoring.py", "views/about.py"]
 
 
 def run_page(page: str, query: dict | None = None) -> AppTest:
@@ -24,6 +24,8 @@ def run_page(page: str, query: dict | None = None) -> AppTest:
 
 def assert_ok(at: AppTest) -> None:
     assert not at.exception, [e.value for e in at.exception]
+    # app.py catches page errors and shows a friendly message; that still counts as a failure here.
+    assert not any("Something went wrong" in e.value for e in at.error), "page raised; see logs/app.log"
 
 
 @pytest.mark.parametrize("page", PAGES)
@@ -71,4 +73,69 @@ def test_posting_page_shows_amendment_history(loaded_db, it_profile):
     assert any("older version" in w.value for w in at.warning)
     at = run_page("views/detail.py", {"id": newer})
     assert_ok(at)
-    assert any("History" in s.value for s in at.subheader)
+    labels = [t.label for t in at.tabs]
+    assert any(lbl.startswith("History (") and lbl != "History (0)" for lbl in labels)
+    assert any("New version posted" in m.value for m in at.markdown)
+
+
+def test_search_page_highlights_and_saves(loaded_db, it_profile):
+    import state
+    from scoring import score_all
+    score_all()
+    at = AppTest.from_file(str(ROOT / "app.py"), default_timeout=60)
+    at.run()
+    at.switch_page("views/search.py").run()
+    at.text_input(key="sr_query").input("software").run()
+    assert_ok(at)
+    assert any("<mark>" in m.value for m in at.markdown)
+    at.text_input(key="sr_save_name").input("Software buys").run()
+    next(b for b in at.button if b.key == "sr_save_btn").click().run()
+    assert_ok(at)
+    assert [s["name"] for s in state.saved_searches(1)] == ["Software buys"]
+
+
+def test_quick_actions_save_and_hide(loaded_db, it_profile):
+    import db
+    from scoring import score_all
+    score_all()
+    at = run_page("views/postings.py")
+    save = next(b for b in at.button if b.key and b.key.startswith("save_ap_"))
+    nid = save.key.removeprefix("save_ap_")
+    save.click().run()
+    assert_ok(at)
+    with db.get_conn() as conn:
+        assert conn.execute("SELECT status FROM pipeline WHERE opportunity_id=?", (nid,)).fetchone()[0] == "Interested"
+    hide = next(b for b in at.button if b.key and b.key.startswith("nfm_ap_"))
+    hidden_id = hide.key.removeprefix("nfm_ap_")
+    hide.click().run()
+    assert_ok(at)
+    assert not any(b.key == f"nfm_ap_{hidden_id}" for b in at.button)   # gone from the list
+
+
+def test_pipeline_board_with_items(loaded_db, it_profile, postings):
+    from pipeline import set_details, set_status
+    from scoring import score_all
+    score_all()
+    set_status(1, postings[0]["noticeId"], "Interested")
+    set_status(1, postings[1]["noticeId"], "Bidding")
+    set_details(1, postings[1]["noticeId"], "2027-01-02", "Pat (test)")
+    set_status(1, postings[2]["noticeId"], "Won")
+    at = run_page("views/pipeline_board.py")
+    assert_ok(at)
+    assert any("Owner: Pat (test)" in m.value for m in at.markdown)
+    box = next(s for s in at.selectbox if s.key == f"move_{postings[0]['noticeId']}")
+    box.set_value("Pending").run()
+    assert_ok(at)
+    from pipeline import get_entry
+    assert get_entry(1, postings[0]["noticeId"])["status"] == "Pending"
+
+
+def test_exports(loaded_db, it_profile, postings):
+    from export import matches_csv, pipeline_csv
+    from pipeline import set_status
+    from scoring import score_all
+    score_all()
+    set_status(1, postings[0]["noticeId"], "Interested")
+    assert pipeline_csv(1).splitlines()[0].startswith("status,owner")
+    assert len(pipeline_csv(1).splitlines()) == 2
+    assert matches_csv(1, 0).splitlines()[0].startswith("fit_score")

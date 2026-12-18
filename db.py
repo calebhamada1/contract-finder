@@ -134,6 +134,29 @@ CREATE TABLE IF NOT EXISTS feedback (         -- "Interested" / "Not for me" cli
     at             TEXT DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (company_id, opportunity_id)
 );
+
+CREATE TABLE IF NOT EXISTS app_state (        -- small settings, e.g. when you last visited
+    key   TEXT PRIMARY KEY,
+    value TEXT
+);
+
+CREATE TABLE IF NOT EXISTS saved_searches (   -- named searches that work like alerts
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    company_id     INTEGER NOT NULL,
+    name           TEXT NOT NULL,
+    query          TEXT NOT NULL,
+    filters        TEXT,                      -- JSON, e.g. {"types": [...]}
+    in_digest      INTEGER DEFAULT 1,
+    created_at     TEXT DEFAULT CURRENT_TIMESTAMP,
+    last_viewed_at TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS usage_counts (     -- local usage counter: page views, saved searches...
+    day   TEXT NOT NULL,
+    event TEXT NOT NULL,
+    count INTEGER NOT NULL DEFAULT 0,
+    PRIMARY KEY (day, event)
+);
 """
 
 # (table, column, type) added after v1.
@@ -157,6 +180,9 @@ NEW_COLUMNS = [
     ("matches", "eligible", "INTEGER DEFAULT 1"),
     ("matches", "ineligible_reason", "TEXT"),
     ("matches", "hidden_reason", "TEXT"),       # set when a "never show me" rule matched
+    # Step 4: pipeline extras
+    ("pipeline", "due_date", "TEXT"),           # your own internal due date (YYYY-MM-DD)
+    ("pipeline", "owner", "TEXT"),              # who on the team owns it (free text)
 ]
 
 NEW_INDEXES = """

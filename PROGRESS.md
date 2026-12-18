@@ -9,8 +9,8 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 | 1. Safety net (fixtures, tests, smoke test) | done (42 tests) |
 | 2. Solid data (notice types, amendment history, closed, codes, clean.py, users) | done |
 | 3. Profile + explainable fit score | done |
-| 4. Professional screens + design review | in progress |
-| 5. AI features (Haiku, cap) | todo |
+| 4. Professional screens + design review | done |
+| 5. AI features (Haiku, cap) | in progress |
 | 6. Past awards (USAspending) | todo |
 | 7. Daily digest | todo |
 | 8. Launch prep (daily_run, README, CLAUDE.md, DEPLOY.md) | todo |
@@ -36,6 +36,11 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 - Feedback learning: title words +-1 and buying office +-2 per click, nudges under 2 points ignored, cap +-10. Saving to the pipeline counts as Interested. Rescoring all 2,194 postings takes ~0.25s, so clicks can rescore right away.
 - "Never show me" postings are still scored but hidden from Matches (hidden_reason says why).
 - Profile page rebuilt as a guided 4-step setup (first run) plus a 4-tab editor sharing the same fields; NAICS/PSC pickers are searchable multiselects over the data/ CSVs.
+- Today's Matches is now the dashboard (top 5 + "See all matches" link into All Postings with ?view=matches). The old full list lives on All Postings, which keeps the v1 table as a "Table" toggle.
+- Filters live in the sidebar under the page nav (st.sidebar inside the page). Real instant filtering/sticky panels are Next.js items.
+- app.py wraps page.run() in a last-resort try/except that logs to logs/app.log and shows a friendly message; the smoke test treats that message as a failure so errors can't hide.
+- Last visit is stored in app_state when a browser session starts; New/Updated badges compare first_seen_at/updated_at with it. updated_at now only changes when the raw SAM record actually changed.
+- Pipeline got due_date and owner columns; status changes show a toast.
 - Empty solicitation numbers ("") are common on Special Notices; they are never used to link amendments.
 
 ## Score weights (Step 3)
@@ -60,4 +65,13 @@ $0.00
 
 ## Design review notes
 
-(filled in during Step 4)
+Checked each page on port 8766 at 1280 px and 375 px (mobile preset):
+- Today's Matches (dashboard): first pass had oversized "Closing this week" titles and truncated pipeline tiles ("Int...") -> smaller mini-list style and HTML count boxes. Phone: four metric tiles stacked into tall rows -> HTML tile grid, 4-up desktop / 2-up phone. Card score badge wrapped onto its own line -> flex-basis fix.
+- All Postings: filter rail, chips (removal tested by clicking "Fit 50+ x"), results header, compact rows, Load more. Header row vertical alignment fixed.
+- Search: highlighted words (<mark>), saved-search popover; covered by an AppTest.
+- Posting page: two columns with tabs; agency read "Veterans Affairs, Department of" -> cleaned; deadline repeated "34 days left" -> date only. Phone: rail landed below all tabs -> wrap-reverse so score, countdown and Open on SAM.gov come first; key facts 2-up.
+- Pipeline: board with counts, pinned Closing this week, owner/due date on cards; 6 tiles go 2-up on phones.
+- Market Map: kept as is, tiles switched to the shared tile grid; checked on phone.
+- Company Profile: tabs on phone fit with horizontal scroll; NAICS picker typing "machine" shows "332710 Machine Shops" first.
+- Empty states: dashboard/pipeline/list pages have friendly messages with a link to the next step (covered by empty-database smoke tests).
+- Gotcha: the running Streamlit server doesn't always reload edited shared modules (ui.py); restart the preview after CSS changes.

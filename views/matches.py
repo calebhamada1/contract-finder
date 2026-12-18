@@ -1,85 +1,138 @@
-from datetime import date, datetime, timedelta, timezone
+"""Today's Matches: the home dashboard. Understand your day in five seconds.
 
+Number tiles, what's new since your last visit, your top 5 matches, what closes this week,
+pipeline counts, saved-search alerts and a small map. Reads only; nothing paid runs here.
+"""
+
+import html
+from collections import Counter
+
+import plotly.graph_objects as go
 import streamlit as st
 
-from company import load_profile
+import state
+from company import STATES, load_profile
 from db import get_conn
+from history import ago
+from listing import Filters, count_since, run
 from pipeline import ACTIVE, statuses_for
-from queries import list_filters
-from scoring import days_until, parse_deadline
-from ui import NOTICE_TYPES, page_header, render_card
+from queries import BIDDABLE_SQL, LATEST_SQL, OPEN_SQL
+from ui import (agency_short, deadline_pill, empty_state, page_header, render_card, section, tiles,
+                tidy_title)
 
 profile = load_profile()
 if not profile:
     page_header("Today's Matches", eyebrow="Explore")
-    st.info("Fill in your company profile first. Matches are scored against it.")
-    st.page_link("views/profile.py", label="Go to Company Profile", icon=":material/apartment:")
+    empty_state("Set up your company profile first. It takes about two minutes, and every posting is "
+                "scored against it.", "views/profile.py", "Set up your company profile", ":material/apartment:")
     st.stop()
 
-with get_conn() as conn:
-    last_pull = conn.execute(
-        "SELECT pulled_at, posted_from FROM pull_log ORDER BY id DESC LIMIT 1"
-    ).fetchone()
+cid = profile["id"]
+prev_visit = st.session_state.get("prev_visit")
+MATCH = 50  # "a match" = fit score 50 or more
 
-pulled = ""
+with get_conn() as conn:
+    last_pull = conn.execute("SELECT pulled_at FROM pull_log WHERE fetched IS NOT NULL ORDER BY id DESC LIMIT 1").fetchone()
+    base = f"""FROM matches m JOIN opportunities o ON o.notice_id = m.opportunity_id
+               WHERE m.company_id = ? AND {LATEST_SQL} AND {OPEN_SQL} AND {BIDDABLE_SQL}
+                 AND COALESCE(m.eligible, 1) = 1 AND m.hidden_reason IS NULL
+                 AND o.notice_id NOT IN (SELECT opportunity_id FROM feedback WHERE kind = 'not_for_me')"""
+    open_matches = conn.execute(f"SELECT COUNT(*) {base} AND m.fit_score >= ?", (cid, MATCH)).fetchone()[0]
+    closing = conn.execute(
+        f"""SELECT o.*, m.fit_score {base} AND m.fit_score >= ? AND o.deadline_utc <= datetime('now', '+7 days')
+            ORDER BY o.deadline_utc LIMIT 8""", (cid, MATCH)).fetchall()
+    closing_total = conn.execute(
+        f"SELECT COUNT(*) {base} AND m.fit_score >= ? AND o.deadline_utc <= datetime('now', '+7 days')",
+        (cid, MATCH)).fetchone()[0]
+    new_matches = conn.execute(f"SELECT COUNT(*) {base} AND m.fit_score >= ? AND o.first_seen_at > ?",
+                               (cid, MATCH, prev_visit or "9999")).fetchone()[0]
+    new_postings = conn.execute(f"SELECT COUNT(*) FROM opportunities o WHERE o.first_seen_at > ? AND {LATEST_SQL}",
+                                (prev_visit or "9999",)).fetchone()[0]
+    map_rows = conn.execute(f"SELECT o.pop_state, COUNT(*) FROM opportunities o WHERE {LATEST_SQL} AND {OPEN_SQL} "
+                            "AND o.pop_state IS NOT NULL GROUP BY 1").fetchall()
+
+updated = ""
 if last_pull:
-    pulled_local = datetime.fromisoformat(last_pull["pulled_at"]).replace(tzinfo=timezone.utc).astimezone()
-    pulled = f" · Updated {pulled_local:%b %d, %I:%M %p}".replace(" 0", " ")
-page_header("Today's Matches", f"Ranked for <b>{profile['name']}</b>{pulled}", eyebrow="Explore")
+    updated = f" · Updated {ago(last_pull['pulled_at'])}"
+page_header("Today's Matches", f"Ranked for <b>{html.escape(profile['name'])}</b>{updated}", eyebrow="Explore")
 
-# ---- Filters (one row) -----------------------------------------------------
-WINDOWS = {"Latest pull": None, "Last 7 days": 7, "Last 30 days": 30, "Everything": 3650}
-c1, c2, c3, c4 = st.columns([2, 2, 3, 1.4])
-window = c1.selectbox("Posted", list(WINDOWS))
-min_score = c2.slider("Minimum fit score", 0, 100, 50, step=5)
-types = c3.multiselect("Notice types", NOTICE_TYPES, placeholder="All types")
-show_closed = c4.toggle("Show closed", help="Include postings whose deadline has passed or that SAM marked inactive.")
-show_ineligible = c4.toggle("Show not eligible", help="Include postings set aside for a program you don't hold.")
+# ---- What's new ---------------------------------------------------------------
+if prev_visit and (new_matches or new_postings):
+    st.markdown(f'<div class="cf-banner">{new_matches:,} new match{"es" if new_matches != 1 else ""} '
+                f'since your last visit ({ago(prev_visit)}), out of {new_postings:,} new postings.</div>',
+                unsafe_allow_html=True)
+elif not prev_visit:
+    st.markdown('<div class="cf-banner">Welcome! Here are the best fits for your company right now.</div>',
+                unsafe_allow_html=True)
 
-if WINDOWS[window] is None:
-    since = last_pull["posted_from"] if last_pull else str(date.today() - timedelta(days=1))
-else:
-    since = str(date.today() - timedelta(days=WINDOWS[window]))
-
-sql = """
-    SELECT o.*, m.fit_score, m.reasons
-    FROM matches m JOIN opportunities o ON o.notice_id = m.opportunity_id
-    WHERE m.company_id = ? AND m.fit_score >= ? AND substr(o.posted_date, 1, 10) >= ?
-"""
-sql += list_filters(show_closed=show_closed, biddable_only=True)
-sql += " AND m.hidden_reason IS NULL"  # "never show me" rules from the profile
-sql += " AND o.notice_id NOT IN (SELECT opportunity_id FROM feedback WHERE kind = 'not_for_me')"
-if not show_ineligible:
-    sql += " AND COALESCE(m.eligible, 1) = 1"
-params: list = [profile["id"], min_score, since]
-if types:
-    sql += f" AND o.notice_type IN ({','.join('?' for _ in types)})"
-    params += types
-sql += " ORDER BY m.fit_score DESC, o.response_deadline ASC LIMIT 200"
-
-with get_conn() as conn:
-    rows = conn.execute(sql, params).fetchall()
-    in_window = conn.execute(
-        "SELECT COUNT(*) FROM opportunities WHERE substr(posted_date, 1, 10) >= ?", (since,)
-    ).fetchone()[0]
-
-# ---- Headline numbers ------------------------------------------------------
-saved = statuses_for(profile["id"])
-now = datetime.now(timezone.utc)
-strong = sum(1 for r in rows if r["fit_score"] >= 70)
-due_soon = sum(1 for r in rows if (d := parse_deadline(r["response_deadline"])) and 0 <= days_until(d, now) <= 7)
-k1, k2, k3, k4 = st.columns(4)
-k1.metric("Postings", f"{in_window:,}")
-k2.metric("Matches", f"{len(rows):,}")
-k3.metric("Strong", f"{strong:,}")
-k4.metric("Saved", f"{sum(1 for s in saved.values() if s in ACTIVE):,}")
-st.caption(f"Matches = fit score {min_score}+. Strong = 70+. Saved = open items in your pipeline."
-           + (f" :material/schedule: {due_soon} matches are due within 7 days." if due_soon else ""))
+# ---- Number tiles --------------------------------------------------------------
+saved = statuses_for(cid)
+active_count = sum(1 for s in saved.values() if s in ACTIVE)
+tiles([("New since last visit", f"{new_matches:,}" if prev_visit else "–", "Matches that arrived since you last opened the site."),
+       ("Open matches", f"{open_matches:,}", f"Fit score {MATCH}+, still open, and you're eligible."),
+       ("Closing this week", f"{closing_total:,}", "Open matches due in the next 7 days."),
+       ("In your pipeline", f"{active_count:,}", "Interested, Pending and Bidding.")], accent_first=bool(new_matches))
 
 st.write("")
-if not rows:
-    st.info("Nothing here yet. Try a lower minimum score, a longer time window, or add NAICS codes "
-            "and keywords to your profile.")
+left, right = st.columns([2.1, 1], gap="large")
 
-for opp in rows:
-    render_card(opp, company_id=profile["id"], status=saved.get(opp["notice_id"]))
+# ---- Top 5 -----------------------------------------------------------------------
+with left:
+    top, _ = run(Filters(min_score=MATCH, biddable_only=True, show_ineligible=False), cid, limit=5)
+    section("Your top matches", open_matches)
+    if not top:
+        empty_state("No open matches right now. Add more keywords or NAICS codes to your profile, or check back "
+                    "after tomorrow's update.", "views/profile.py", "Improve your profile", ":material/tune:")
+    for opp in top:
+        render_card(opp, company_id=cid, status=saved.get(opp["notice_id"]), prev_visit=prev_visit, key_prefix="top_")
+    if open_matches > len(top):
+        st.page_link("views/postings.py", label=f"See all {open_matches:,} matches", icon=":material/arrow_forward:",
+                     query_params={"view": "matches"})
+
+# ---- Right column: closing soon, pipeline, alerts, map ------------------------------
+with right:
+    section("Closing this week", closing_total)
+    if not closing:
+        empty_state("Nothing in your matches closes in the next 7 days.")
+    with st.container(border=True) if closing else st.container():
+        for o in closing:
+            st.markdown(f'<div class="cf-mini"><a class="cf-title" href="detail?id={o["notice_id"]}" target="_self">'
+                        f'{html.escape(tidy_title(o["title"])[:80])}</a> {deadline_pill(o["response_deadline"])}'
+                        f'<div class="cf-meta">Fit {o["fit_score"]} · {html.escape(agency_short(o))}</div></div>',
+                        unsafe_allow_html=True)
+
+    st.write("")
+    section("Pipeline")
+    counts = Counter(saved.values())
+    with st.container(border=True):
+        st.markdown('<div class="cf-counts">' + "".join(
+            f"<div><b>{counts.get(s, 0)}</b><span>{s}</span></div>" for s in ACTIVE) + "</div>",
+            unsafe_allow_html=True)
+        st.page_link("views/pipeline_board.py", label="Open the pipeline board", icon=":material/view_kanban:")
+
+    searches = state.saved_searches(cid)
+    if searches:
+        st.write("")
+        section("Saved search alerts")
+        with st.container(border=True):
+            for s in searches:
+                f = Filters(query=s["query"], types=s["filters"].get("types", []), show_ineligible=True)
+                n = count_since(f, cid, s["last_viewed_at"])
+                label = f"{s['name']}" + (f" · {n} new" if n else "")
+                st.page_link("views/search.py", label=label, icon=":material/notifications:" if n else ":material/search:",
+                             query_params={"saved": str(s["id"])})
+
+    st.write("")
+    section("Where the work is")
+    by_state = {r[0]: r[1] for r in map_rows if r[0] in STATES}
+    if by_state:
+        codes = sorted(by_state)
+        fig = go.Figure(go.Choropleth(
+            locations=codes, z=[by_state[c] for c in codes], locationmode="USA-states",
+            colorscale=[[0, "#cce3fd"], [0.5, "#338ced"], [1, "#0e3d7e"]], showscale=False,
+            marker_line_color="#ffffff", marker_line_width=0.8,
+            text=[f"{STATES[c]}: {by_state[c]:,} open postings" for c in codes], hovertemplate="%{text}<extra></extra>"))
+        fig.update_geos(scope="usa", showlakes=False, bgcolor="#ffffff", landcolor="#f1f3f6", showland=True)
+        fig.update_layout(height=190, margin=dict(l=0, r=0, t=0, b=0), paper_bgcolor="#ffffff", dragmode=False)
+        st.plotly_chart(fig, config={"displayModeBar": False, "staticPlot": True}, width="stretch", key="mini_map")
+    st.page_link("views/market.py", label="Explore the Market Map", icon=":material/map:")

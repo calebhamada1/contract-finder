@@ -65,6 +65,17 @@ def set_notes(company_id: int, notice_id: str, notes: str) -> None:
         )
 
 
+def set_details(company_id: int, notice_id: str, due_date: str | None, owner: str | None) -> None:
+    """Your own due date (YYYY-MM-DD) and the person who owns it."""
+    init_db()
+    with get_conn() as conn:
+        conn.execute(
+            """UPDATE pipeline SET due_date=?, owner=?, updated_at=CURRENT_TIMESTAMP
+               WHERE company_id=? AND opportunity_id=?""",
+            (due_date or None, (owner or "").strip() or None, company_id, notice_id),
+        )
+
+
 def history(company_id: int, notice_id: str) -> list:
     init_db()
     with get_conn() as conn:
@@ -89,7 +100,7 @@ def entries(company_id: int, statuses: list[str]) -> list:
     init_db()
     with get_conn() as conn:
         return conn.execute(
-            f"""SELECT p.status, p.notes, datetime(p.created_at, 'localtime') AS added_at,
+            f"""SELECT p.status, p.notes, p.owner, p.due_date, datetime(p.created_at, 'localtime') AS added_at,
                        (SELECT datetime(MAX(e.at), 'localtime') FROM pipeline_events e
                          WHERE e.company_id = p.company_id
                            AND e.opportunity_id = p.opportunity_id) AS moved_at,

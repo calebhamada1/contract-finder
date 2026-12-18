@@ -1,50 +1,67 @@
+"""The posting page: everything about one posting, in two columns.
+
+Left: tabs for Overview (AI summary, why it fits, contacts), Description, Attachments,
+History and Award history. Right rail: score, deadline countdown, key facts and actions.
+Nothing paid runs on page load; summaries and descriptions only run when you click.
+"""
+
+import html
 import json
+from datetime import date, datetime, timezone
 
 import streamlit as st
 
 import history as amendments  # "history" is taken by pipeline.history below
 from ai import SummaryError, saved_summary, summarize
-from codes import naics_label, notice_help, notice_label, psc_label
+from clean import department_name, dollar_amounts, money
+from codes import naics_label, notice_help, notice_label, psc_label, set_aside_name
 from company import load_profile
 from db import get_conn
-from pipeline import STATUS_ICONS, STATUSES, get_entry, history, set_notes, set_status
+from feedback import not_for_me_ids
+from pipeline import STATUS_ICONS, STATUSES, get_entry, history, set_details, set_notes, set_status
 from sam_pull import NO_DESCRIPTION, SamError, fetch_description
-from scoring import score_all
-from ui import page_header, agency_parts, clean_description, deadline_text, reason_lines, score_badge, short_date, where
+from scoring import QTY_PATTERN, days_until, parse_deadline, score_all
+from ui import (agency_parts, clean_description, deadline_text, is_closed, page_header, posting_badges,
+                quick_not_for_me, quick_save, quick_undo_hide, reason_lines, score_class, short_date, tidy_title,
+                where)
 
 notice_id = st.query_params.get("id")
+st.page_link("views/matches.py", label="Back to matches", icon=":material/arrow_back:")
 if not notice_id:
-    st.info("Pick a posting from Today's Matches, All New Postings or Search to see its details.")
+    st.info("Pick a posting from Today's Matches, All Postings or Search to see its details.")
     st.stop()
 
 profile = load_profile()
+cid = profile["id"] if profile else None
 with get_conn() as conn:
     opp = conn.execute(
-        """SELECT o.*, m.fit_score, m.reasons FROM opportunities o
+        """SELECT o.*, m.fit_score, m.reasons, m.breakdown, m.eligible, m.ineligible_reason, m.hidden_reason
+           FROM opportunities o
            LEFT JOIN matches m ON m.opportunity_id = o.notice_id AND m.company_id = ?
            WHERE o.notice_id = ?""",
-        (profile["id"] if profile else -1, notice_id),
+        (cid or -1, notice_id),
     ).fetchone()
+    if opp:
+        changes = amendments.for_posting(conn, notice_id, opp["solicitation_key"])
+        versions = amendments.versions(conn, opp["solicitation_key"])
 
 if not opp:
-    st.error("That posting isn't in the database.")
+    st.error("That posting isn't in the database. It may have been removed; try Search.")
     st.stop()
 
 raw = json.loads(opp["raw_json"] or "{}")
+description = opp["description"]
+text_for_facts = clean_description(description) if description and description != NO_DESCRIPTION else ""
 
-# ---- Header --------------------------------------------------------------
+# ---- Header ----------------------------------------------------------------
 agency = []
-for part in agency_parts(opp):  # drop offices that just repeat the level above
+for part in [department_name(p) for p in agency_parts(opp)]:  # drop offices that repeat the level above
     if not agency or part.split()[0].lower() != agency[-1].split()[0].lower():
         agency.append(part)
-page_header(opp["title"], " › ".join(agency) or "Unknown agency",
-            eyebrow=f"{opp['notice_type'] or 'Posting'} · {where(opp)} · {deadline_text(opp['response_deadline'])}")
-st.link_button("Open on SAM.gov", opp["sam_link"], icon=":material/open_in_new:", type="primary")
+page_header(tidy_title(opp["title"]) or "Untitled posting", html.escape(" › ".join(agency) or "Unknown agency"),
+            eyebrow=f"{notice_label(opp['notice_type'])} · {where(opp)}")
+st.markdown(posting_badges(opp, st.session_state.get("prev_visit")), unsafe_allow_html=True)
 
-# ---- Amendments ------------------------------------------------------------
-with get_conn() as conn:
-    changes = amendments.for_posting(conn, notice_id, opp["solicitation_key"])
-    versions = amendments.versions(conn, opp["solicitation_key"])
 newest = next((v for v in versions if v["is_latest"]), None)
 if newest and newest["notice_id"] != notice_id:
     st.warning("This is an older version of the posting. A newer version was posted.", icon=":material/history:")
@@ -53,43 +70,100 @@ if newest and newest["notice_id"] != notice_id:
 elif changes:
     st.info(f"**Updated {amendments.ago(changes[0]['changed_at'])}:** {amendments.headline(changes)}",
             icon=":material/update:")
+if opp["notice_type"] and notice_help(opp["notice_type"]):
+    st.caption(notice_help(opp["notice_type"]))
 
-# ---- Pipeline ------------------------------------------------------------
-if profile:
-    cid = profile["id"]
-    entry = get_entry(cid, notice_id)
+with st.container(key="detail_cols"):  # the key lets CSS put the rail first on phones
+    main, rail = st.columns([2.2, 1], gap="large")
+
+# ============================ Right rail ======================================
+with rail:
     with st.container(border=True):
-        if not entry:
-            c1, c2 = st.columns([3, 2])
-            c1.markdown("**Pipeline:** not tracking this posting yet.")
-            c2.button("Save to pipeline", icon=":material/bookmark_add:", type="primary", width="stretch",
-                      on_click=set_status, args=(cid, notice_id, "Interested"))
+        if opp["fit_score"] is not None:
+            st.markdown(f'<div class="cf-rail-label">Fit for {html.escape(profile["name"])}</div>'
+                        f'<div class="cf-rail-score cf-score {score_class(opp["fit_score"])}" '
+                        f'style="display:inline-flex;padding:0.3rem 0.7rem;margin:0.3rem 0">{opp["fit_score"]}</div>',
+                        unsafe_allow_html=True)
+            if opp["eligible"] == 0:
+                st.markdown(f":red[**Not eligible:** {opp['ineligible_reason']}]")
+            if opp["hidden_reason"]:
+                st.caption(f"Hidden from your lists: {opp['hidden_reason']}")
+        dl = parse_deadline(opp["response_deadline"])
+        if dl:
+            days = days_until(dl, datetime.now(timezone.utc))
+            count = ("Closed" if days < 0 else "Due today" if days == 0 else f"{days} day{'s' if days != 1 else ''} left")
+            color = "gray" if days < 0 else "red" if days <= 3 else "orange" if days < 7 else "blue"
+            st.markdown(f'<div class="cf-rail-label">Response deadline</div>', unsafe_allow_html=True)
+            st.markdown(f":{color}[**{count}**]  \n{dl.astimezone().strftime('%a, %b %d, %Y at %I:%M %p').replace(' 0', ' ')}")
         else:
-            c1, c2 = st.columns([1, 2])
-            with c1:
+            st.markdown("**No deadline listed**")
+        st.link_button("Open on SAM.gov", opp["sam_link"], icon=":material/open_in_new:", type="primary",
+                       width="stretch")
+
+    # Actions: pipeline, notes, not for me
+    if cid:
+        entry = get_entry(cid, notice_id)
+        with st.container(border=True):
+            if not entry:
+                st.button("Add to pipeline", icon=":material/bookmark_add:", type="secondary", width="stretch",
+                          on_click=quick_save, args=(cid, notice_id))
+            else:
                 st.selectbox(
                     "Pipeline status", STATUSES, index=STATUSES.index(entry["status"]),
                     format_func=lambda s: f"{STATUS_ICONS[s]} {s}", key=f"status_{notice_id}",
-                    on_change=lambda: set_status(cid, notice_id, st.session_state[f"status_{notice_id}"]),
+                    on_change=lambda: (set_status(cid, notice_id, st.session_state[f"status_{notice_id}"]),
+                                       st.toast(f"Moved to {st.session_state[f'status_{notice_id}']}")),
                 )
-                steps = history(cid, notice_id)
-                if steps:
-                    st.caption("History: " + " → ".join(f"{s['status']} ({s['at'][:10]})" for s in steps))
-            with c2:
                 with st.form(f"notes_{notice_id}", border=False):
-                    notes = st.text_area("Notes", value=entry["notes"] or "", height=100,
+                    c1, c2 = st.columns(2)
+                    due = c1.date_input("Your due date", value=date.fromisoformat(entry["due_date"])
+                                        if entry["due_date"] else None, format="MM/DD/YYYY")
+                    owner = c2.text_input("Owner", value=entry["owner"] or "", placeholder="Who's on it")
+                    notes = st.text_area("Notes", value=entry["notes"] or "", height=90,
                                          placeholder="Teaming partners, questions for the CO, bid/no-bid thoughts...")
-                    if st.form_submit_button("Save notes"):
+                    if st.form_submit_button("Save", width="stretch"):
                         set_notes(cid, notice_id, notes)
-                        st.toast("Notes saved")
+                        set_details(cid, notice_id, due.isoformat() if due else None, owner)
+                        st.toast("Saved.", icon=":material/check:")
+            if notice_id in not_for_me_ids(cid):
+                st.button("Show this again", icon=":material/visibility:", type="tertiary",
+                          on_click=quick_undo_hide, args=(cid, notice_id))
+            else:
+                st.button("Not for me", icon=":material/thumb_down:", type="tertiary",
+                          help="Hide it from your lists and show fewer like it",
+                          on_click=quick_not_for_me, args=(cid, notice_id))
 
-# ---- Fit -----------------------------------------------------------------
-if profile and opp["fit_score"] is not None:
-    with st.container(border=True):
-        st.markdown(f"#### {score_badge(opp['fit_score'])} Fit for {profile['name']}")
-        st.markdown(reason_lines(opp["reasons"]))
+    # Key facts
+    contacts = [c for c in (raw.get("pointOfContact") or []) if c.get("fullName") or c.get("email")]
+    primary = next((c for c in contacts if c.get("type") == "primary"), contacts[0] if contacts else None)
+    amounts = dollar_amounts(text_for_facts)
+    qty = QTY_PATTERN.findall(text_for_facts)
+    facts = {
+        "Agency": agency[0] if agency else None,
+        "Set-aside": set_aside_name(opp["set_aside_code"]) or opp["set_aside"] or "None (open to all)",
+        "Product/service": psc_label(opp["psc_code"]),
+        "Industry (NAICS)": naics_label(opp["naics_code"]),
+        "Place": where(opp),
+        "Value": money(max(amounts)) + " (stated in the text)" if amounts else None,
+        "Quantity": qty[0] if qty else None,
+        "Posted": short_date(opp["posted_date"]),
+        "Solicitation number": opp["solicitation_number"],
+        "Contracting officer": (primary.get("fullName") or "") if primary else None,
+    }
+    ai_facts = {}
+    ai = saved_summary(opp)
+    if ai:
+        for f in ai.get("key_facts", []):
+            if "question" in f["label"].lower():
+                ai_facts["Question deadline"] = f["value"]
+    facts |= ai_facts
+    rows = "".join(f'<div class="cf-fact"><div class="k">{html.escape(k)}</div><div class="v">{html.escape(str(v))}</div></div>'
+                   for k, v in facts.items() if v)
+    st.markdown(f'<div class="cf-facts" style="grid-template-columns:1fr">{rows}</div>', unsafe_allow_html=True)
+    if primary and primary.get("email"):
+        st.markdown(f":material/mail: [{primary['email']}](mailto:{primary['email']})")
 
-# ---- AI summary ----------------------------------------------------------
+# ============================ Main column =====================================
 VERDICT_COLORS = {"Worth a close look": "green", "Maybe": "orange", "Probably skip": "gray"}
 
 
@@ -98,104 +172,130 @@ def run_summary() -> None:
         wait = "" if opp["description"] else " Fetching the full text from SAM.gov first, about a minute."
         with st.spinner("Claude is reading the posting..." + wait):
             summarize(notice_id)
+        st.toast("Summary ready.", icon=":material/auto_awesome:")
         st.rerun()
     except (SummaryError, SamError) as e:
         st.error(str(e))
 
 
-st.subheader(":material/auto_awesome: AI summary")
-ai = saved_summary(opp)
-if ai:
-    with st.container(border=True):
-        color = VERDICT_COLORS.get(ai.get("verdict"), "gray")
-        st.markdown(f":{color}-badge[**{ai.get('verdict', '')}**]")
-        st.markdown(ai.get("summary", ""))
-        if ai.get("fit_for_company"):
-            st.markdown(f"**Fit:** {ai['fit_for_company']}")
-        if ai.get("watch_outs"):
-            st.markdown("**Watch out for:**  \n" + "  \n".join(f":orange[:material/warning:] {w}" for w in ai["watch_outs"]))
-        if ai.get("key_facts"):
-            st.markdown("**Key facts from the full text:**  \n"
-                        + "  \n".join(f"**{f['label']}:** {f['value']}" for f in ai["key_facts"]))
-        st.caption("Written by Claude from the posting text, not its attachments. Check the details on SAM.gov "
-                   "before you bid.")
-    if st.button("Rewrite summary", help="Uses the Claude API again, for example after you change your profile"):
-        run_summary()
-else:
-    st.caption("Claude reads the full posting and gives you a plain-English summary, the key facts, "
-               "risks to watch for and a verdict. Each summary costs a few cents of Claude API usage.")
-    if st.button("Summarize with Claude", icon=":material/auto_awesome:", type="primary"):
-        run_summary()
-
-# ---- Key facts -----------------------------------------------------------
-st.subheader("Key facts")
-facts = {
-    "Notice type": f"{notice_label(opp['notice_type'])} ({opp['notice_type']})" if opp["notice_type"] else None,
-    "Solicitation number": opp["solicitation_number"],
-    "Response deadline": deadline_text(opp["response_deadline"]),
-    "Posted": short_date(opp["posted_date"]) or opp["posted_date"],
-    "NAICS": naics_label(opp["naics_code"]),
-    "Product/service code": psc_label(raw.get("classificationCode")),
-    "Set-aside": opp["set_aside"] or "None listed",
-    "Place of performance": where(opp),
-    "Active": opp["active"],
-}
-left, right = st.columns(2)
-items = [(k, v) for k, v in facts.items() if v]
-half = (len(items) + 1) // 2
-for col, chunk in ((left, items[:half]), (right, items[half:])):
-    col.markdown("  \n".join(f"**{k}:** {v}" for k, v in chunk))
-
-# ---- Contacts ------------------------------------------------------------
-contacts = [c for c in (raw.get("pointOfContact") or []) if c.get("fullName") or c.get("email")]
-if contacts:
-    st.subheader("Contacts")
-    for c in contacts:
-        bits = [f"**{c.get('fullName') or 'Contact'}**"]
-        if c.get("title"):
-            bits.append(c["title"])
-        if c.get("email"):
-            bits.append(f"[{c['email']}](mailto:{c['email']})")
-        if c.get("phone"):
-            bits.append(c["phone"])
-        st.markdown(f"{'⭐ ' if c.get('type') == 'primary' else ''}" + "  ·  ".join(bits))
-
-# ---- Attachments ---------------------------------------------------------
 files = raw.get("resourceLinks") or []
-if files:
-    st.subheader(f"Attachments ({len(files)})")
-    st.caption("Downloads come straight from SAM.gov. File names show once downloaded.")
-    st.markdown("  \n".join(f"[Attachment {i}]({url})" for i, url in enumerate(files, 1)))
+with main:
+    t_over, t_desc, t_files, t_hist, t_awards = st.tabs(
+        ["Overview", "Description", f"Attachments ({len(files)})", f"History ({len(changes)})", "Award history"])
 
-# ---- History ---------------------------------------------------------------
-if changes or len(versions) > 1:
-    st.subheader("History")
-    for c in changes:
-        st.markdown(f"**{amendments.ago(c['changed_at']) or c['changed_at'][:10]}:** {c['text']}")
-    if len(versions) > 1:
-        st.caption("All versions of this posting (SAM.gov gives each amendment its own notice):")
-        for v in versions:
-            mark = " (this one)" if v["notice_id"] == notice_id else ""
-            st.page_link("views/detail.py", query_params={"id": v["notice_id"]},
-                         label=f"{(v['posted_date'] or '')[:10]} · {v['notice_type'] or 'Notice'}{mark}")
+    with t_over:
+        # AI summary at the top, labeled as AI-written.
+        with st.container(border=True):
+            st.markdown('<span class="cf-ai-label">:material/auto_awesome: AI summary · written by Claude</span>',
+                        unsafe_allow_html=True)
+            if ai:
+                color = VERDICT_COLORS.get(ai.get("verdict"), "gray")
+                st.markdown(f":{color}-badge[**{ai.get('verdict', '')}**]")
+                st.markdown(ai.get("summary", ""))
+                if ai.get("fit_for_company"):
+                    st.markdown(f"**Fit:** {ai['fit_for_company']}")
+                if ai.get("watch_outs"):
+                    st.markdown("**Watch out for:**  \n" + "  \n".join(f":orange[:material/warning:] {w}"
+                                                                      for w in ai["watch_outs"]))
+                if ai.get("key_facts"):
+                    with st.expander("Key facts Claude found"):
+                        st.markdown("  \n".join(f"**{f['label']}:** {f['value']}" for f in ai["key_facts"]))
+                st.caption(f"AI-written from [the posting on SAM.gov]({opp['sam_link']}), not its attachments"
+                           + (f" (model: {ai['model']})" if ai.get("model") else "")
+                           + ". Check the details before you bid.")
+                if st.button("Rewrite summary", type="tertiary", icon=":material/refresh:",
+                             help="Uses the Claude API again, for example after you change your profile"):
+                    run_summary()
+            else:
+                st.caption("Claude reads the posting and gives you a plain-English summary, the key facts, risks "
+                           "and a verdict. Each summary costs a fraction of a cent to a few cents.")
+                if st.button("Summarize with Claude", icon=":material/auto_awesome:", type="primary"):
+                    run_summary()
 
-# ---- Description ---------------------------------------------------------
-st.subheader("Description")
-description = opp["description"]
-if description:
-    if description == NO_DESCRIPTION:
-        st.caption(description)
-    else:
-        with st.container(border=True, height=400):
-            st.text(clean_description(description))
-else:
-    st.caption("The full text hasn't been downloaded yet. Fetching it uses 1 of your daily SAM.gov API calls, "
-               "and SAM.gov can take about a minute to answer.")
-    if st.button("Fetch full description"):
+        # Why it fits
+        if opp["fit_score"] is not None and opp["breakdown"]:
+            bd = json.loads(opp["breakdown"])
+            st.markdown("##### Why this score")
+            c1, c2 = st.columns(2)
+            with c1:
+                st.markdown("**What raised it**  \n" + ("  \n".join(f":green[:material/add_circle:] {u}" for u in bd["ups"])
+                                                        or "_Nothing yet._"))
+            with c2:
+                st.markdown("**What lowered it**  \n" + ("  \n".join(f":orange[:material/remove_circle:] {d}" for d in bd["downs"])
+                                                         or "_Nothing._"))
+            for cap in bd.get("caps", []):
+                st.caption(f":material/vertical_align_top: {cap}")
+            for note in bd.get("notes", []):
+                st.info(note, icon=":material/lightbulb:")
+            st.page_link("views/how_scoring.py", label="How the score works", icon=":material/calculate:")
+        elif opp["fit_score"] is not None:
+            st.markdown("##### Why this score")
+            st.markdown(reason_lines(opp["reasons"]))
+        elif not profile:
+            st.caption("Set up your company profile to see how well this fits.")
+
+        if contacts:
+            st.markdown("##### Contacts")
+            for c in contacts:
+                bits = [f"**{c.get('fullName') or 'Contact'}**"]
+                if c.get("title"):
+                    bits.append(c["title"])
+                if c.get("email"):
+                    bits.append(f"[{c['email']}](mailto:{c['email']})")
+                if c.get("phone"):
+                    bits.append(c["phone"])
+                st.markdown(f"{'⭐ ' if c.get('type') == 'primary' else ''}" + "  ·  ".join(bits))
+
+    with t_desc:
+        if description:
+            if description == NO_DESCRIPTION:
+                st.caption(description)
+            else:
+                with st.container(border=True, height=520):
+                    st.text(clean_description(description))
+        else:
+            st.markdown('<div class="cf-empty">The full text hasn\'t been downloaded yet. Fetching it uses 1 of your '
+                        'daily SAM.gov API calls, and SAM.gov can take about a minute to answer.</div>',
+                        unsafe_allow_html=True)
+            if st.button("Fetch full description", icon=":material/download:"):
+                try:
+                    with st.spinner("Asking SAM.gov... this can take about a minute."):
+                        fetch_description(notice_id)
+                        score_all()  # keywords in the new text can change the fit score
+                    st.toast("Description saved.")
+                    st.rerun()
+                except SamError as e:
+                    st.error(str(e))
+
+    with t_files:
+        if files:
+            st.caption("Downloads come straight from SAM.gov. File names show once downloaded.")
+            st.markdown("  \n".join(f":material/attach_file: [Attachment {i}]({url})" for i, url in enumerate(files, 1)))
+        else:
+            st.markdown('<div class="cf-empty">No attachments listed on SAM.gov for this posting.</div>',
+                        unsafe_allow_html=True)
+
+    with t_hist:
+        if changes:
+            for c in changes:
+                st.markdown(f"**{amendments.ago(c['changed_at']) or c['changed_at'][:10]}:** {c['text']}")
+        else:
+            st.markdown('<div class="cf-empty">No changes recorded. If the agency amends this posting, '
+                        'you\'ll see what changed here.</div>', unsafe_allow_html=True)
+        if len(versions) > 1:
+            st.caption("All versions of this posting (SAM.gov gives each amendment its own notice):")
+            for v in versions:
+                mark = " (this one)" if v["notice_id"] == notice_id else ""
+                st.page_link("views/detail.py", query_params={"id": v["notice_id"]},
+                             label=f"{(v['posted_date'] or '')[:10]} · {v['notice_type'] or 'Notice'}{mark}")
+        if cid:
+            steps = history(cid, notice_id)
+            if steps:
+                st.caption("Your pipeline: " + " → ".join(f"{s['status']} ({s['at'][:10]})" for s in steps))
+
+    with t_awards:
         try:
-            with st.spinner("Asking SAM.gov... this can take about a minute."):
-                fetch_description(notice_id)
-                score_all()  # keywords in the new text can change the fit score
-            st.rerun()
-        except SamError as e:
-            st.error(str(e))
+            from awards_ui import render_award_history
+            render_award_history(opp)
+        except ImportError:
+            st.markdown('<div class="cf-empty">Award history is not available yet.</div>', unsafe_allow_html=True)

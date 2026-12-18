@@ -10,7 +10,7 @@ from db import get_conn
 from pipeline import statuses_for
 from queries import list_filters
 from scoring import days_until, parse_deadline
-from ui import agency_parts, page_header, render_card
+from ui import agency_parts, page_header, render_card, tiles
 
 page_header("Market Map", "Where federal work is being posted, who is buying, and what they're buying.",
             eyebrow="Explore")
@@ -68,11 +68,8 @@ located = [r for r in rows if r["pop_state"] in STATES]
 due_week = sum(1 for r in rows if (d := parse_deadline(r["response_deadline"])) and 0 <= days_until(d, now) <= 7)
 strong = sum(1 for r in rows if (r["fit_score"] or 0) >= 70)
 
-k1, k2, k3, k4 = st.columns(4)
-k1.metric("Postings", f"{len(rows):,}")
-k2.metric("On the map", f"{len(located):,}")
-k3.metric("Strong", f"{strong:,}" if profile else "–")
-k4.metric("Due soon", f"{due_week:,}")
+tiles([("Postings", f"{len(rows):,}", None), ("On the map", f"{len(located):,}", None),
+       ("Strong", f"{strong:,}" if profile else "–", None), ("Due soon", f"{due_week:,}", None)])
 st.caption("On the map = postings that list a place of performance. Strong = fit score 70+ for your profile. "
            "Due soon = due within 7 days.")
 
