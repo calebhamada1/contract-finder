@@ -14,7 +14,8 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 | 6. Past awards (USAspending) | done (123 tests) |
 | 7. Daily digest | done (132 tests) |
 | 8. Launch prep (daily_run, README, CLAUDE.md, DEPLOY.md) | done (137 tests) |
-| MORNING_REPORT.md | written 03:15 (updated if more is added) |
+| MORNING_REPORT.md | written 03:05, updated 03:15 |
+| Later: .ics export, 90+ alert, APEX link, feedback button | done (140 tests) |
 
 ## Decisions
 
@@ -63,6 +64,7 @@ Started 2026-12-18 01:58 (EST). Branch `overnight-build`. Prompt: `OVERNIGHT_PRO
 - Checked steps 2, 4, 5, 6 for real on the workspace DB (03:08): 2,194 scored, 26 briefs already cached (0 AI calls), 5 award lookups, digest saved to outbox/. Steps 1 and 3 were not run for real (they need SAM.gov calls); they're covered by tests with fakes.
 - CSV export and the usage counter were done in Step 4 (export.py, state.count/usage_summary).
 - README rewritten (pitch, screenshots placeholder, Mermaid diagram, scoring, run, settings, data sources, roadmap); CLAUDE.md and DEPLOY.md added; .env.example lists every new setting.
+- Later items: .ics files are built by hand (RFC 5545: CRLF lines, 75-char folding, escaped commas/semicolons), 1-hour events at the deadline with a 1-day reminder, no new dependency. 90+ = "excellent fit" banner on the dashboard and first in the digest subject. Feedback notes go to a new app_feedback table (local only, nothing sent).
 - Known nit: Haiku sometimes writes filler lines like "Quantity is not stated." Fix later with a prompt tweak (bump to brief-v2; that re-briefs postings once).
 
 ## Score weights (Step 3)

@@ -102,3 +102,14 @@ def test_digest_page_unsubscribe(ready):
     assert_ok(at)
     assert state.get("digest_enabled") == "0"
     assert any("unsubscribed" in s.value for s in at.success)
+
+
+def test_excellent_fits_in_subject_and_dashboard(ready):
+    from tests.test_pages import assert_ok, run_page
+    with get_conn() as conn:
+        conn.execute("UPDATE matches SET fit_score = 95 WHERE opportunity_id = ?", (ready,))
+    d = digest.build()
+    assert d.subject().startswith("Contract Finder: 1 excellent fit (90+)")
+    at = run_page("views/matches.py")
+    assert_ok(at)
+    assert any("Excellent fit (90+)" in m.value for m in at.markdown)

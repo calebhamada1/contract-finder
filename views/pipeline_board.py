@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 import streamlit as st
 
 from company import load_profile
-from export import pipeline_csv
+from export import pipeline_csv, pipeline_ics
 from pipeline import ACTIVE, CLOSED, STATUS_ICONS, STATUSES, entries, remove, set_status
 from scoring import days_until, parse_deadline
 from ui import DETAIL_PAGE, agency_short, deadline_pill, empty_state, page_header, score_class, section, tidy_title, tiles
@@ -130,5 +130,9 @@ for tab, status in zip(tabs, ["Won", "Lost", "Archived", "Deleted"]):
                           "(notes and history too). The posting itself stays in the database.",
                           on_click=remove, args=(cid, o["notice_id"]))
 
-st.download_button("Download pipeline (CSV)", pipeline_csv(cid), file_name="pipeline.csv", mime="text/csv",
+c1, c2 = st.columns(2)
+c1.download_button("Download pipeline (CSV)", pipeline_csv(cid), file_name="pipeline.csv", mime="text/csv",
                    icon=":material/download:", type="tertiary")
+c2.download_button("Add deadlines to your calendar (.ics)", pipeline_ics(cid), file_name="contract-deadlines.ics",
+                   mime="text/calendar", icon=":material/calendar_add_on:", type="tertiary",
+                   help="Open the file to add every open pipeline deadline to Outlook, Google or Apple Calendar.")

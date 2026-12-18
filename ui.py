@@ -547,6 +547,13 @@ def footer() -> None:
         f'<a href="how_scoring_works" target="_self">How the score works</a> · '
         f'<a href="about" target="_self">About</a></div>',
         unsafe_allow_html=True)
+    with st.popover("Send feedback", icon=":material/feedback:", type="tertiary"):
+        with st.form("feedback_form", clear_on_submit=True, border=False):
+            note = st.text_area("What's confusing, missing or wrong?", height=100)
+            if st.form_submit_button("Save feedback") and note.strip():
+                import state
+                state.save_feedback(st.session_state.get("last_page", ""), note)
+                st.toast("Thanks! Saved on this computer.", icon=":material/check:")
 
 
 def clean_description(text: str) -> str:

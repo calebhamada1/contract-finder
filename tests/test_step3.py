@@ -153,3 +153,19 @@ def test_it_and_machine_shop_get_different_sensible_results(loaded_db, it_profil
     assert {r["notice_id"] for r in it_top[:5]} != {r["notice_id"] for r in shop_top[:5]}
     # The shop's best matches are product buys (PSC starting with a digit).
     assert sum(1 for r in shop_top[:5] if (r["psc_code"] or "x")[0].isdigit()) >= 3
+
+
+def test_ics_calendar_export(loaded_db):
+    """Deadlines export as a valid-looking calendar file with one event per dated posting."""
+    import export
+    from db import get_conn
+    with get_conn() as conn:
+        rows = conn.execute("SELECT notice_id, title, deadline_utc, sam_link FROM opportunities "
+                            "WHERE deadline_utc IS NOT NULL LIMIT 3").fetchall()
+    text = export.ics(rows, now="20261218T080000Z")
+    assert text.startswith("BEGIN:VCALENDAR\r\n") and text.endswith("END:VCALENDAR\r\n")
+    assert text.count("BEGIN:VEVENT") == 3
+    assert all(len(line) <= 75 for line in text.split("\r\n"))
+    dl = rows[0]["deadline_utc"]
+    assert "DTSTART:" + dl.replace("-", "").replace(":", "").replace(" ", "T") + "Z" in text
+    assert export._ics_text("a,b;c\nd") == r"a\,b\;c\nd"

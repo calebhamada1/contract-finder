@@ -171,3 +171,15 @@ def test_posting_page_shows_ai_brief_and_checklist(loaded_db, shop_profile, desc
     box.uncheck().run()
     assert ai_briefs.ticks(1, nid) == set()
     assert_ok(run_page("views/about.py"))
+
+
+def test_feedback_button_saves_locally(loaded_db, it_profile):
+    import state
+    at = run_page("views/about.py")
+    assert_ok(at)
+    at.text_area[0].input("The pipeline board needs drag and drop")   # form values send with the submit click
+    next(b for b in at.button if b.label == "Save feedback").click().run()
+    assert_ok(at)
+    notes = state.feedback_notes()
+    assert notes and notes[0]["text"] == "The pipeline board needs drag and drop"
+    assert notes[0]["page"] == "About"

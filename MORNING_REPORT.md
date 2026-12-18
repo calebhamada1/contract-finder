@@ -1,7 +1,7 @@
 # Morning report: overnight build, 2026-12-18
 
 Everything is on the `overnight-build` branch, one commit per step, nothing pushed or merged.
-All 8 steps are done. **137 tests pass.** Real usage tonight: **0 SAM.gov calls**, **23 USAspending
+All 8 steps are done, plus four small "Later" items. **140 tests pass.** Real usage tonight: **0 SAM.gov calls**, **23 USAspending
 calls**, **$0.03 of Claude API** (Haiku). Details of every decision are in `PROGRESS.md`.
 
 ---
@@ -19,9 +19,16 @@ calls**, **$0.03 of Claude API** (Haiku). Details of every decision are in `PROG
 | 7. Digest | Daily or weekly email of new matches and pipeline deadlines. Preview page; saved to `outbox/`. Sending code for Resend/SendGrid that stays off without a key. | Done |
 | 8. Launch prep | The daily job now runs 6 steps, each protected from the others' failures; a 90-day backfill option; new README with a diagram; `CLAUDE.md`; `DEPLOY.md`. | Done |
 
-**Not built:** the "Later" list (reading attachment PDFs, UEI auto-fill, agency forecasts, posting Q&A
-chat, capability statement drafts, score accuracy test, .ics export, instant 90+ alerts, feedback
-button). See section 8 for anything added after this report was first written.
+**Also added from the "Later" list** (after the main steps were done):
+- **Calendar export:** "Add to calendar" on each posting, and "Add deadlines to your calendar (.ics)" on the
+  Pipeline page. The file has each deadline plus a reminder the day before.
+- **Excellent-fit alert:** postings scoring 90+ get a green banner at the top of Today's Matches and are
+  called out first in the digest subject line.
+- **APEX Accelerator link** on every posting page (free government-funded bid help).
+- **Send feedback** button in the footer of every page; notes are saved on this computer and listed on About.
+
+**Not built:** reading attachment PDFs, UEI auto-fill, agency forecasts, posting Q&A chat, capability
+statement drafts, and a score accuracy test on a hand-labeled set.
 
 ## 2. How to run it and what to click
 

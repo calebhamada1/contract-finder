@@ -35,6 +35,7 @@ log = logging.getLogger(__name__)
 
 OUTBOX = Path(__file__).parent / "outbox"
 MATCH = 50
+HOT = 90          # scores this high are called out in the subject line
 MAX_NEW = 10
 FREQUENCIES = {"daily": 1, "weekly": 7}
 DEFAULT_APP_URL = "http://localhost:8765"
@@ -61,6 +62,9 @@ class Digest:
             bits.append(f"{self.new_total} new match{'es' if self.new_total != 1 else ''}")
         if self.closing:
             bits.append(f"{len(self.closing)} closing this week")
+        hot = [o for o in self.new_matches if (o.get("fit_score") or 0) >= HOT]
+        if hot:
+            bits.insert(0, f"{len(hot)} excellent fit{'s' if len(hot) > 1 else ''} ({HOT}+)")
         return "Contract Finder: " + (", ".join(bits) if bits else "nothing new today")
 
 

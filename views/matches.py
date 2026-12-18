@@ -30,6 +30,7 @@ if not profile:
 cid = profile["id"]
 prev_visit = st.session_state.get("prev_visit")
 MATCH = 50  # "a match" = fit score 50 or more
+HOT = 90    # scores this high get their own alert at the top
 
 with get_conn() as conn:
     last_pull = conn.execute("SELECT pulled_at FROM pull_log WHERE fetched IS NOT NULL ORDER BY id DESC LIMIT 1").fetchone()
@@ -44,6 +45,8 @@ with get_conn() as conn:
     closing_total = conn.execute(
         f"SELECT COUNT(*) {base} AND m.fit_score >= ? AND o.deadline_utc <= datetime('now', '+7 days')",
         (cid, MATCH)).fetchone()[0]
+    hot = conn.execute(f"""SELECT o.notice_id, o.title, m.fit_score {base} AND m.fit_score >= ?
+                           ORDER BY m.fit_score DESC LIMIT 3""", (cid, HOT)).fetchall()
     new_matches = conn.execute(f"SELECT COUNT(*) {base} AND m.fit_score >= ? AND o.first_seen_at > ?",
                                (cid, MATCH, prev_visit or "9999")).fetchone()[0]
     new_postings = conn.execute(f"SELECT COUNT(*) FROM opportunities o WHERE o.first_seen_at > ? AND {LATEST_SQL}",
@@ -57,6 +60,11 @@ if last_pull:
 page_header("Today's Matches", f"Ranked for <b>{html.escape(profile['name'])}</b>{updated}", eyebrow="Explore")
 
 # ---- What's new ---------------------------------------------------------------
+if hot:
+    links = " · ".join(f'<a href="detail?id={h["notice_id"]}" target="_self">{html.escape(tidy_title(h["title"])[:70])} '
+                       f'({h["fit_score"]})</a>' for h in hot)
+    st.markdown(f'<div class="cf-banner" style="border-color:var(--cf-good);background:var(--cf-good-soft)">'
+                f'<b>Excellent fit{"s" if len(hot) > 1 else ""} ({HOT}+):</b> {links}</div>', unsafe_allow_html=True)
 if prev_visit and (new_matches or new_postings):
     st.markdown(f'<div class="cf-banner">{new_matches:,} new match{"es" if new_matches != 1 else ""} '
                 f'since your last visit ({ago(prev_visit)}), out of {new_postings:,} new postings.</div>',

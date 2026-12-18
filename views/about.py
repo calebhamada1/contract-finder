@@ -40,3 +40,9 @@ if spend["total_results"]:
                     f"All time: **${spend['total_usd']:.4f}** for {spend['total_results']} answer(s)  \n"
                     f"Each run stops at **${ai_briefs.spend_cap():.2f}** (AI_SPEND_CAP_USD). "
                     f"Model for quick briefs: `{ai_briefs.model()}`.")
+
+notes = state.feedback_notes()
+if notes:
+    with st.expander(f"Feedback you saved ({len(notes)})"):
+        for n in notes:
+            st.markdown(f"**{n['at'][:16]}** · {n['page'] or 'site'}  \n{n['text']}")

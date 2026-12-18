@@ -100,6 +100,12 @@ with rail:
             st.markdown("**No deadline listed**")
         st.link_button("Open on SAM.gov", opp["sam_link"], icon=":material/open_in_new:", type="primary",
                        width="stretch")
+        if opp["deadline_utc"]:
+            from export import posting_ics
+            st.download_button("Add to calendar", posting_ics(notice_id), file_name=f"deadline-{notice_id[:8]}.ics",
+                               mime="text/calendar", icon=":material/calendar_add_on:", width="stretch",
+                               help="Downloads a calendar file with the deadline and a reminder the day before.")
+        st.caption("Free help with bids: your local [APEX Accelerator](https://www.apexaccelerators.us/).")
 
     # Actions: pipeline, notes, not for me
     if cid:

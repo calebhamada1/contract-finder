@@ -85,3 +85,16 @@ def delete_search(search_id: int) -> None:
 def set_in_digest(search_id: int, on: bool) -> None:
     with get_conn() as conn:
         conn.execute("UPDATE saved_searches SET in_digest=? WHERE id=?", (1 if on else 0, search_id))
+
+
+def save_feedback(page: str, text: str) -> None:
+    """Keep a feedback note on this computer (nothing is sent anywhere)."""
+    init_db()
+    with get_conn() as conn:
+        conn.execute("INSERT INTO app_feedback (page, text) VALUES (?, ?)", (page, text.strip()))
+
+
+def feedback_notes(limit: int = 50) -> list:
+    init_db()
+    with get_conn() as conn:
+        return conn.execute("SELECT page, text, at FROM app_feedback ORDER BY id DESC LIMIT ?", (limit,)).fetchall()

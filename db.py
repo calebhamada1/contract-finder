@@ -183,6 +183,13 @@ CREATE TABLE IF NOT EXISTS award_cache (      -- past awards from USAspending, o
     fetched_at TEXT NOT NULL                  -- UTC 'YYYY-MM-DD HH:MM:SS'
 );
 
+CREATE TABLE IF NOT EXISTS app_feedback (     -- notes from the "Send feedback" button, kept on this computer
+    id   INTEGER PRIMARY KEY AUTOINCREMENT,
+    page TEXT,
+    text TEXT NOT NULL,
+    at   TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
 CREATE TABLE IF NOT EXISTS checklist_ticks (  -- requirement checklist items you've ticked off
     company_id INTEGER NOT NULL,
     notice_id  TEXT    NOT NULL,
