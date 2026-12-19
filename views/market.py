@@ -157,6 +157,8 @@ with tab_agency:
                                hovertemplate="<b>%{y}</b><br>%{x:,} postings<extra></extra>"))
         st.markdown("**Top buying departments**")
         st.plotly_chart(style_bar(fig, 40 * len(top) + 40), config=CHART_CONFIG, width="stretch")
+        st.page_link("views/competitors.py", label="Who wins contracts in your industry codes",
+                     icon=":material/groups:")
         with st.expander("Table view"):
             st.dataframe([{"Department": a, "Postings": n} for a, n in by_agency.most_common()],
                          hide_index=True, width="stretch")

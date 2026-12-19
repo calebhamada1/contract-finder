@@ -1,7 +1,7 @@
 """The posting page: everything about one posting, in two columns.
 
-Left: tabs for Overview (AI summary, why it fits, contacts), Description, Attachments,
-History and Award history. Right rail: score, deadline countdown, key facts and actions.
+Left: tabs for Overview (AI summary, why it fits, contacts), Checklist, Compliance, Ask, Description,
+Attachments, History and Competition (incumbent, who wins this work, past awards at the agency). Right rail: score, deadline countdown, key facts and actions.
 Nothing paid runs on page load; summaries and descriptions only run when you click.
 """
 
@@ -319,7 +319,7 @@ with main:
     t_over, t_check, t_ask, t_desc, t_files, t_hist, t_awards = st.tabs(
         ["Overview", f"Checklist ({n_items})" if checklist else "Checklist",
          f"Ask ({len(asked)})" if asked else "Ask", "Description",
-         f"Attachments ({len(files)})", f"History ({len(changes)})", "Award history"])
+         f"Attachments ({len(files)})", f"History ({len(changes)})", "Competition"])
 
     with t_over:
         # Quick AI brief: bid / no-bid, labeled as AI-written.
@@ -553,8 +553,9 @@ with main:
                 st.caption("Your pipeline: " + " → ".join(f"{s['status']} ({s['at'][:10]})" for s in steps))
 
     with t_awards:
-        try:
-            from awards_ui import render_award_history
-            render_award_history(opp)
-        except ImportError:
-            st.markdown('<div class="cf-empty">Award history is not available yet.</div>', unsafe_allow_html=True)
+        from awards_ui import render_award_history
+        from competitors_ui import render_competition
+        render_competition(opp)
+        st.divider()
+        st.markdown("##### Across the whole agency")
+        render_award_history(opp)

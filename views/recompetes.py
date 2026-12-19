@@ -89,12 +89,23 @@ st.dataframe(df, hide_index=True, width="stretch",
                  "What it's for": st.column_config.TextColumn(width="large"),
              })
 
+holders = sorted({i["incumbent"] for i in rows if i["incumbent"]})
+if holders:
+    c1, c2 = st.columns([3, 2], vertical_alignment="bottom")
+    who = c1.selectbox("Study a current holder", holders, index=None, placeholder="Pick a company",
+                       help="See everything they've won: agencies, sizes, and their other contracts ending soon")
+    if who:
+        with c2:
+            st.page_link("views/competitors.py", label=f"See what {who[:40]} has won", icon=":material/domain:",
+                         query_params={"name": who})
+
 with st.expander("How to use this list"):
     st.markdown(
         "- **4+ months out:** look up the office on SAM.gov and send the contracting officer a short capability "
         "statement. Ask whether they plan to recompete.\n"
-        "- **Study the current holder:** click USAspending to see the full contract, its changes and its "
-        "subcontractors. A big company may want a small business partner.\n"
+        "- **Study the current holder:** pick them above to see everything they've won, or click USAspending "
+        "for the full contract, its changes and its subcontractors. A big company may want a small business "
+        "partner.\n"
         "- **Watch for a sources-sought notice:** agencies often post one a few months before the real "
         "solicitation. Answering it can shape the set-aside.\n"
         "- **Caveat:** contracts can be extended, and option years can push the end date out. Treat the date "
