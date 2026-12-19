@@ -25,7 +25,7 @@ agent wrote the code. Then I reviewed it, tested it in the browser and fixed wha
 government data (thousands of real SAM.gov postings) for a made-up test company, "Sample IT Co."
 
 - **Stack:** Python, Streamlit, SQLite, Plotly, the Claude API, and the SAM.gov and USAspending REST APIs
-- **Size:** about 7,900 lines of Python and 195 automated tests. The tests use fake versions of every outside
+- **Size:** about 9,300 lines of Python and 227 automated tests. The tests use fake versions of every outside
   service, so they never call a real API.
 - **Guardrails:** a daily limit on SAM.gov calls, a spending cap on AI, and cached AI results so nothing is
   paid for twice. Every AI answer is labeled as AI-written.
@@ -36,8 +36,19 @@ government data (thousands of real SAM.gov postings) for a made-up test company,
 - **All Postings / Search:** filters (industry, product code, set-aside, agency, state, type, dates), chips you
   can remove, saved searches that work like alerts, CSV export.
 - **Posting page:** fit score with reasons, deadline countdown, key facts, an **AI bid / no-bid** with reasons
-  from a fixed checklist, a **requirements checklist** you can tick off, amendment history, and **award
-  history** (who won similar contracts in the last 3 years).
+  from a fixed checklist, a **requirements checklist** you can tick off, and amendment history.
+- **Compliance matrix:** Claude reads the solicitation and its attachments and lists every item a proposal
+  must meet: instructions (volumes, page limits, format), how offers are judged, every "shall" in the work,
+  required forms and every deadline. Each item keeps its exact source text, checked against the document.
+  Track each item (Not started / Drafting / Done / N/A) with an owner and notes, see a proposal outline by
+  volume, and export to Excel. On a real 5-attachment posting: 20 items, 19 quotes verified, $0.003.
+- **Competition:** on each posting, the **likely incumbent** (a contract number named in the posting is looked
+  up exactly; otherwise past contracts are matched on title words, office, end date and state), quotes from
+  the posting that mention the incumbent, who wins similar work, and what contracts like it are worth. Below
+  that, agency-wide award history for the industry code.
+- **Competitors:** the companies with the most contract dollars in your NAICS codes (small businesses or all),
+  and a profile for any company: total won, where they win, typical contract size, and their contracts
+  ending in the next 12 months (openings to compete or to team).
 - **Ask a posting anything:** type a question ("Do I need a clearance?") and Claude answers from the
   posting and its attachments, with exact quotes. The app checks every quote really appears in the file it
   names, and flags any it can't find.
@@ -45,6 +56,7 @@ government data (thousands of real SAM.gov postings) for a made-up test company,
   dashboard and in the digest until you mark it seen.
 - **Contracts Ending Soon:** past contracts in your industry codes that end in the next 12 months, with the
   current holder and value, from USAspending. The agency usually buys again, so it's a months-early heads-up.
+  Pick a current holder to open their company profile.
 - **Agency Forecasts:** upload a forecast spreadsheet (GSA's forecast tool or any agency's, CSV or Excel).
   Columns are detected for you; each planned buy is scored against your profile, and flagged when it shows
   up on SAM.gov as a real posting.
@@ -63,8 +75,8 @@ flowchart LR
         P[1. Pull new postings] --> S[2. Score]
         S --> D[3. Fetch full text<br/>for top matches]
         D --> T[4. Read attachments<br/>PDF / Word]
-        T --> A[5. AI briefs<br/>Claude Haiku]
-        A --> W[6. Past awards]
+        T --> A[5. AI briefs + compliance<br/>Claude Haiku]
+        A --> W[6. Past awards +<br/>competition]
         W --> G[7. Digest]
     end
     SAM[(SAM.gov API)] --> P
@@ -83,16 +95,19 @@ flowchart LR
    Amendments are linked to the original posting so you see what changed (`history.py`).
 2. **Score** (`scoring.py`): compares each posting with your profile and gives 0-100 with reasons.
 3. **Descriptions:** fetches the full text for the day's top matches only (`DESCRIPTIONS_PER_RUN`, 5).
-4. **Attachments** (`attachments.py`): downloads the attached files of the top matches (`ATTACHMENTS_PER_RUN`, 5)
+4. **Attachments** (`attachments.py`): downloads the attached files of postings in your pipeline, then the top
+   matches (`ATTACHMENTS_PER_RUN`, 5 postings),
    and pulls the text out of PDFs and Word files. That's where most real requirements live. These downloads
    don't use the SAM.gov API key. Scanned PDFs are marked; each file is read once.
 5. **AI briefs** (`ai_briefs.py`): Claude Haiku reads the saved posting and its attachments, and writes a short
    summary, key facts, and a bid / no-bid with reasons; plus a requirements checklist. On a real posting,
    reading the attachments took the checklist from 6 items to 14 (forms, emails, signatures). Results are
    cached in the database, and a spend cap (`AI_SPEND_CAP_USD`, $2.00 per run) stops it before it can go over.
-   50 briefs cost about $0.03.
+   50 briefs cost about $0.03. Postings in your pipeline also get a compliance matrix (`compliance.py`,
+   `COMPLIANCE_PER_RUN`, 3), rebuilt when new attachments are read.
 6. **Past awards** (`awards.py`): looks up contracts from the last 3 years with the same industry code at the
-   same agency on USAspending.gov, and turns them into a competition signal.
+   same agency on USAspending.gov, and turns them into a competition signal. Postings in your pipeline also
+   get the likely incumbent and who wins similar work (`competitors.py`, `COMPETITION_PER_RUN`, 5).
 7. **Digest** (`digest.py`): builds the email and saves it to `outbox/`; sends it only if an email key is set.
 
 Each step has its own error handling, so if SAM.gov is down the AI and digest steps still run on what's saved.
@@ -154,6 +169,8 @@ The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder d
 | `AI_MODEL` | `claude-haiku-5-5` | Model for AI briefs |
 | `AI_SPEND_CAP_USD` | 2.00 | Most one run of AI briefs may spend |
 | `AI_BRIEFS_PER_RUN` | 25 | Postings the daily job briefs |
+| `COMPLIANCE_PER_RUN` | 3 | Compliance matrices the daily job builds (pipeline postings only) |
+| `COMPETITION_PER_RUN` | 5 | Incumbent / competition lookups for pipeline postings per run |
 | `USASPENDING_PER_RUN` | 5 | Award-history lookups the daily job makes |
 | `USASPENDING_DAILY_CALL_LIMIT` | 40 | Most USAspending calls per day |
 | `AWARDS_CACHE_DAYS` | 14 | How long a past-awards lookup is reused |
@@ -165,7 +182,8 @@ The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder d
 
 - **Contract postings:** [SAM.gov Get Opportunities API](https://open.gsa.gov/api/get-opportunities-public-api/)
   (free key, about 10 calls a day on a basic key).
-- **Past awards and code names:** [USAspending.gov API](https://api.usaspending.gov) (free, no key).
+- **Past awards, incumbents, competitors and code names:** [USAspending.gov API](https://api.usaspending.gov)
+  (free, no key).
 - **AI briefs and summaries:** [Claude](https://www.anthropic.com/claude) by Anthropic. Always labeled as
   AI-written, with a link to the posting.
 
@@ -183,11 +201,13 @@ The daily job runs at 7:00 AM through Windows Task Scheduler ("Contract Finder d
 | `outcomes.py` | Win/loss results and your track record |
 | `alerts.py` | Changes to tracked postings; contracts ending soon (recompetes) |
 | `qa.py` | "Ask" tab: questions answered from the posting, with checked quotes |
+| `compliance.py` | Compliance matrix: requirements from the solicitation, checked quotes, status, Excel export |
+| `competitors.py`, `competitors_ui.py` | Likely incumbent, who wins similar work, top companies, company profiles |
 | `ai_briefs.py`, `ai.py` | Claude: quick briefs (Haiku) and detailed summaries (Opus) |
 | `awards.py`, `awards_ui.py` | Past awards from USAspending |
 | `digest.py` | The email digest |
 | `listing.py`, `queries.py`, `codes.py`, `clean.py` | Filters, shared SQL, code names, text clean-up |
-| `company.py`, `pipeline.py`, `state.py`, `export.py` | Profile, pipeline, small settings, CSV export |
+| `company.py`, `pipeline.py`, `state.py`, `export.py` | Profile, pipeline, small settings, CSV / calendar / Excel export |
 | `daily_run.py`, `run_daily.bat` | The daily job |
 | `tests/` | Tests with saved fixtures; they never call a real API |
 

@@ -15,6 +15,7 @@ import streamlit as st
 import history as amendments  # "history" is taken by pipeline.history below
 import ai_briefs
 import attachments
+import compliance
 import outcomes
 import qa
 from ai import SummaryError, saved_summary, summarize
@@ -290,6 +291,7 @@ def run_question(question: str) -> None:
     try:
         with st.spinner("Claude is reading the posting and its attachments..."):
             qa.ask(opp, question)
+        st.session_state["detail_open_tab"] = "ask"   # its label gains a count, so keep it open
         st.rerun()
     except qa.QuestionError as e:
         st.warning(str(e))
@@ -312,14 +314,41 @@ def run_summary() -> None:
         st.error(str(e))
 
 
+def run_matrix() -> None:
+    try:
+        with st.spinner("Claude is reading the posting and every attachment... (up to a minute for long ones)"):
+            m = compliance.build(opp)
+        st.toast(f"Matrix ready: {len(m['items'])} items.", icon=":material/fact_check:")
+        st.session_state["detail_open_tab"] = "matrix"   # its label gains a count, so keep it open
+        st.rerun()
+    except compliance.ComplianceError as e:
+        st.warning(str(e))
+    except SummaryError as e:
+        st.error(str(e))
+
+
+def save_matrix_edits(items: list, edited, saved: dict) -> None:
+    """Write back only the rows whose status, owner or notes changed in the table."""
+    for it, (_, row) in zip(items, edited.iterrows()):
+        old = saved.get(it["key"], {"status": compliance.STATUSES[0], "owner": "", "notes": ""})
+        new = {"status": row["Status"] or compliance.STATUSES[0], "owner": row["Owner"] or "",
+               "notes": row["Notes"] or ""}
+        if new != old:
+            compliance.set_status(cid, notice_id, it["key"], **new)
+            saved[it["key"]] = new
+
+
 files = raw.get("resourceLinks") or []
+matrix = compliance.latest(notice_id)
 with main:
     n_items = len(checklist["items"]) if checklist else 0
     asked = qa.history(notice_id)
-    t_over, t_check, t_ask, t_desc, t_files, t_hist, t_awards = st.tabs(
-        ["Overview", f"Checklist ({n_items})" if checklist else "Checklist",
-         f"Ask ({len(asked)})" if asked else "Ask", "Description",
-         f"Attachments ({len(files)})", f"History ({len(changes)})", "Competition"])
+    labels = ["Overview", f"Checklist ({n_items})" if checklist else "Checklist",
+              f"Compliance ({len(matrix['items'])})" if matrix else "Compliance",
+              f"Ask ({len(asked)})" if asked else "Ask", "Description",
+              f"Attachments ({len(files)})", f"History ({len(changes)})", "Competition"]
+    reopen = {"matrix": labels[2], "ask": labels[3]}.get(st.session_state.pop("detail_open_tab", None))
+    t_over, t_check, t_matrix, t_ask, t_desc, t_files, t_hist, t_awards = st.tabs(labels, default=reopen)
 
     with t_over:
         # Quick AI brief: bid / no-bid, labeled as AI-written.
@@ -430,6 +459,123 @@ with main:
         else:
             st.markdown('<div class="cf-empty">The checklist is made from the full description and attachments. '
                         'Fetch the description or read the attachments first.</div>', unsafe_allow_html=True)
+
+    with t_matrix:
+        has_text = (description and description != NO_DESCRIPTION) or n_files_read
+        if not matrix:
+            st.markdown('<div class="cf-empty">A <b>compliance matrix</b> lists every requirement your proposal must '
+                        'meet: what to include and how (volumes, page limits, format), how offers are judged, every '
+                        '"shall" in the work, required forms, and every deadline. Each item keeps the exact words it '
+                        'came from, checked against the document. Track each one to done and export it to Excel. '
+                        'Usually one to a few cents.</div>', unsafe_allow_html=True)
+            if not has_text:
+                st.caption("Fetch the description or read the attachments first: there's nothing to read yet.")
+            else:
+                if files and not n_files_read:
+                    st.caption(":material/lightbulb: Read the attachments first (Attachments tab): the instructions "
+                               "and evaluation criteria are almost always in them.")
+                if st.button("Build the compliance matrix", icon=":material/fact_check:", type="primary",
+                             key="matrix_btn"):
+                    run_matrix()
+        else:
+            import pandas as pd
+            items = matrix["items"]
+            saved_status = compliance.statuses(cid, notice_id) if cid else {}
+            st.markdown('<span class="cf-ai-label">:material/auto_awesome: Compliance matrix · AI-written</span>',
+                        unsafe_allow_html=True)
+            progress_slot = st.empty()   # filled in below the table, after any edits are saved
+            if matrix.get("evaluation_basis"):
+                st.markdown(f"**How the award is decided:** {md_safe(matrix['evaluation_basis'])}")
+            if matrix.get("submission"):
+                st.markdown(f"**How to submit:** {md_safe(matrix['submission'])}")
+            unchecked = sum(1 for i in items if not i["verified"])
+            if unchecked:
+                st.caption(f":orange[:material/help:] {unchecked} item{' quotes' if unchecked == 1 else 's quote'} "
+                           "text we couldn't find word for word in the documents (marked ⚠). Check "
+                           f"{'it' if unchecked == 1 else 'those'} against the solicitation.")
+            cov = matrix.get("coverage") or {}
+            if cov.get("skipped_parts"):
+                st.warning(f"This solicitation is very long: the matrix covers the first "
+                           f"{cov['read_chars'] * 100 // max(cov['total_chars'], 1)}% of the text. Check the rest "
+                           "yourself.", icon=":material/warning:")
+            if not compliance.is_current(notice_id, matrix):
+                st.info("More attachments were read since this matrix was built.", icon=":material/update:")
+                if st.button("Rebuild with the new attachments", icon=":material/auto_awesome:", key="matrix_rebuild"):
+                    run_matrix()
+
+            kinds = [k for k in compliance.KINDS if any(i["kind"] == k for i in items)]
+            show = st.pills("Show", ["All"] + [compliance.KIND_NAMES[k] for k in kinds], default="All",
+                            key="matrix_kind", label_visibility="collapsed")
+            pick = [k for k in kinds if compliance.KIND_NAMES[k] == show]
+            visible = [i for i in items if not pick or i["kind"] in pick]
+            df = pd.DataFrame([{
+                "Type": compliance.SHORT_NAMES[i["kind"]],
+                "Section": i["ref"], "Requirement": i["requirement"],
+                "Text": ("" if i["verified"] else "⚠ ") + i["quote"],
+                "Source": i["source"], "Volume": i["volume"], "Page limit": i["page_limit"], "Due": i["due"],
+                "Status": saved_status.get(i["key"], {}).get("status", compliance.STATUSES[0]),
+                "Owner": saved_status.get(i["key"], {}).get("owner", ""),
+                "Notes": saved_status.get(i["key"], {}).get("notes", ""),
+            } for i in visible])
+            edited = st.data_editor(
+                df, hide_index=True, width="stretch", key=f"matrix_{show}",
+                column_order=["Status", "Requirement", "Section", "Type", "Due", "Page limit", "Owner", "Notes",
+                              "Text", "Source", "Volume"],
+                disabled=["Type", "Section", "Requirement", "Text", "Source", "Volume", "Page limit", "Due"]
+                if cid else True,
+                column_config={
+                    "Requirement": st.column_config.TextColumn(width="large", help="Double-click a cell to read it all"),
+                    "Type": st.column_config.TextColumn(width="small"),
+                    "Section": st.column_config.TextColumn(width="small"),
+                    "Text": st.column_config.TextColumn("Exact text", width="medium",
+                                                        help="Copied from the document. ⚠ = not found word for word"),
+                    "Status": st.column_config.SelectboxColumn(options=compliance.STATUSES, required=True),
+                    "Owner": st.column_config.TextColumn(help="Who's writing this part"),
+                    "Notes": st.column_config.TextColumn(width="medium"),
+                })
+            if cid:
+                save_matrix_edits(visible, edited, saved_status)
+            else:
+                st.caption("Set up your company profile to track status, owners and notes.")
+            prog = compliance.progress(items, saved_status)
+            progress_slot.progress(prog["share"], text=f"{prog['done']} of {prog['total']} done"
+                                   + (f" · {prog['drafting']} drafting" if prog["drafting"] else ""))
+
+            with st.expander("Read each item in full", icon=":material/format_quote:"):
+                for n, it in enumerate(visible, 1):
+                    mark = ":green[:material/verified:]" if it["verified"] else ":orange[:material/help:]"
+                    where = " · ".join(x for x in (it["ref"], safe_label(it["source"])) if x)
+                    st.markdown(f"**{n}. {md_safe(it['requirement'])}**  \n{mark} *\u201c{md_safe(it['quote'])}\u201d*"
+                                f"  \n:gray[{compliance.SHORT_NAMES[it['kind']]} · {md_safe(where)}"
+                                + (f" · due {md_safe(it['due'])}" if it["due"] else "")
+                                + (f" · {md_safe(it['page_limit'])}" if it["page_limit"] else "") + "]")
+
+            vols = compliance.outline(items)
+            if vols:
+                with st.expander(f"Proposal outline ({len(vols)} part{'s' if len(vols) != 1 else ''})",
+                                 icon=":material/list_alt:"):
+                    for v in vols:
+                        st.markdown(f"**{md_safe(v['volume'])}**" + (f" · {md_safe(v['page_limit'])}" if v["page_limit"] else ""))
+                        lines = [f"- {md_safe(((it['ref'] + ' ') if it['ref'] else '') + it['requirement'])}"
+                                 for it in v["instructions"]]
+                        lines += [f"- *Judged on:* {md_safe(it['requirement'])}" for it in v["evaluation"]]
+                        st.markdown("\n".join(lines))
+            c1, c2, c3 = st.columns([1, 1, 1.4], vertical_alignment="center")
+            c1.download_button("Excel", compliance.workbook(opp, matrix, saved_status),
+                               file_name=f"compliance-{(opp['solicitation_number'] or notice_id[:8])}.xlsx",
+                               mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                               icon=":material/download:", width="stretch",
+                               help="The matrix, a proposal outline and where it came from, with your status and notes")
+            c2.download_button("CSV", compliance.csv_text(matrix, saved_status),
+                               file_name=f"compliance-{notice_id[:8]}.csv", mime="text/csv",
+                               icon=":material/download:", width="stretch")
+            if c3.button("Rebuild", type="tertiary", icon=":material/refresh:", key="matrix_redo",
+                         help="Read everything again (uses the Claude API). Your status and notes are kept."):
+                run_matrix()   # replaces the saved matrix only once the new one is complete
+            n_src = len(matrix.get("sources") or [])
+            st.caption(f"AI-written by {matrix.get('_model')} from [the posting on SAM.gov]({opp['sam_link']}) and "
+                       f"{n_src} document{'s' if n_src != 1 else ''} (description and attachments) · built "
+                       f"{local_time(matrix.get('_at'))}. Check every item against the solicitation before you submit.")
 
     with t_ask:
         has_text = (description and description != NO_DESCRIPTION) or n_files_read

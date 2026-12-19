@@ -119,18 +119,31 @@ def descriptions_step() -> bool:
 def attachments_step() -> bool:
     # Attachment downloads don't use the SAM.gov API key, so they don't count toward its daily limit.
     import attachments
-    out = attachments.prefetch(top_matches(30))
+    # Your tracked postings first (the compliance matrix needs their files), then the top matches.
+    rows = tracked_postings()
+    ids = {r["notice_id"] for r in rows}
+    rows += [r for r in top_matches(30) if r["notice_id"] not in ids]
+    out = attachments.prefetch(rows)
     print(f"  {out['postings']} posting(s): {out['read']} file(s) read, {out['scanned']} scanned (no text), "
           f"{out['other']} skipped, {out['failed']} failed")
     return True
 
 
-@step("Step 5: AI briefs (bid / no-bid) for the top matches")
+@step("Step 5: AI briefs (bid / no-bid) for the top matches, compliance matrices for your pipeline")
 def ai_step(summaries: int, min_score: int) -> bool:
     import ai_briefs
     stats = ai_briefs.run()
     print(f"  {stats.line()}")
     ok = not stats.errors
+    if not stats.errors:   # a key or credit problem would fail here too
+        import compliance
+        from company import load_profile
+        profile = load_profile()
+        if profile:
+            out = compliance.run_for_pipeline(profile["id"])
+            print(f"  compliance matrices: {out['built']} built, {out['current']} already up to date")
+            for e in out["errors"][:3]:
+                print(f"  compliance: {e}")
     if summaries:  # optional detailed Opus summaries, only for postings whose text is already saved
         from ai import SummaryError, summarize, top_unsummarized
         rows = [r for r in top_unsummarized(summaries * 3, min_score) if _has_description(r["notice_id"])][:summaries]
@@ -142,6 +155,22 @@ def ai_step(summaries: int, min_score: int) -> bool:
                 print(f"  detailed summary skipped: {e}")
                 ok = False
     return ok
+
+
+def tracked_postings() -> list:
+    """Open postings in your pipeline as Interested, Pending or Bidding, soonest deadline first."""
+    from company import load_profile
+    from pipeline import ACTIVE
+    from queries import OPEN_SQL
+    profile = load_profile()
+    if not profile:
+        return []
+    marks = ",".join("?" * len(ACTIVE))
+    with get_conn() as conn:
+        return conn.execute(
+            f"""SELECT o.* FROM pipeline p JOIN opportunities o ON o.notice_id = p.opportunity_id
+                WHERE p.company_id = ? AND p.status IN ({marks}) AND {OPEN_SQL}
+                ORDER BY o.deadline_utc""", (profile["id"], *ACTIVE)).fetchall()
 
 
 def _has_description(notice_id: str) -> bool:
@@ -157,6 +186,20 @@ def awards_step() -> bool:
     print(f"  {out['looked_up']} looked up, {out['already_saved']} already saved")
     for e in out["errors"]:
         print(f"  {e}")
+    # Incumbent and competitors for postings you're tracking (1-2 lookups each, saved a week).
+    import competitors
+    done = 0
+    for opp in tracked_postings():
+        if done >= _setting("COMPETITION_PER_RUN", 5) or out["errors"]:
+            break
+        if competitors.similar_query(opp) and not competitors.cached_for_posting(opp):
+            try:
+                competitors.for_posting(opp)
+                done += 1
+            except awards.AwardsError as e:
+                print(f"  competition: {e}")
+                break
+    print(f"  competition for tracked postings: {done} looked up")
     # Contracts ending soon in your codes: refreshed once a week (3 lookups).
     import alerts
     from company import load_profile

@@ -120,7 +120,7 @@ with st.expander("How to use forecasts"):
     st.markdown(
         "- **Reach out early.** Each forecast usually lists a point of contact or small business specialist. "
         "Ask about the plans, and tell them about your company. This is when you can still shape the buy.\n"
-        "- **Look for the incumbent** on the Contracts Ending Soon page or in Award history.\n"
+        "- **Look for the incumbent** on the Contracts Ending Soon page, the Competitors page, or a posting's Competition tab.\n"
         "- **Watch for 'Now posted'.** When the solicitation appears on SAM.gov, it shows here with a link.")
 
 with st.expander(f"Imported files ({len(have)})"):

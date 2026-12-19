@@ -98,3 +98,25 @@ def test_digest_not_built_twice_a_day(fakes, tmp_path):
     first = digest.state.get("digest_last_built")
     daily_run.run()
     assert digest.state.get("digest_last_built") == first
+
+
+def test_tracked_postings_get_files_matrix_and_competition(fakes):
+    from company import load_profile
+    from pipeline import set_status
+    cid = load_profile()["id"]
+    with get_conn() as conn:
+        opp = conn.execute("SELECT * FROM opportunities WHERE naics_code IS NOT NULL LIMIT 1").fetchone()
+        raw = json.loads(opp["raw_json"])
+        raw["resourceLinks"] = ["https://sam.gov/api/prod/opps/v3/opportunities/resources/files/zz/download"]
+        conn.execute("UPDATE opportunities SET raw_json=?, deadline_utc='2999-01-01 00:00:00' WHERE notice_id=?",
+                     (json.dumps(raw), opp["notice_id"]))
+    set_status(cid, opp["notice_id"], "Bidding")
+    assert daily_run.run() is True
+    assert raw["resourceLinks"][0] in fakes["files"]                    # its file was read first
+    with get_conn() as conn:
+        assert conn.execute("SELECT COUNT(*) FROM ai_results WHERE kind='compliance' AND notice_id=?",
+                            (opp["notice_id"],)).fetchone()[0] == 1
+    assert any("keywords" in b["filters"] or "naics_codes" in b["filters"] and "award_amounts" not in b["filters"]
+               for b in fakes["awards"])
+    import competitors
+    assert competitors.cached_for_posting(opp) is not None

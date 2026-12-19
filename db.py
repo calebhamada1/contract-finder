@@ -249,6 +249,17 @@ CREATE TABLE IF NOT EXISTS bid_outcomes (     -- what happened to each bid (outc
     PRIMARY KEY (company_id, notice_id)
 );
 
+CREATE TABLE IF NOT EXISTS compliance_status (  -- your progress on each compliance matrix item (compliance.py)
+    company_id INTEGER NOT NULL,
+    notice_id  TEXT    NOT NULL,
+    item_key   TEXT    NOT NULL,                -- stable ID from the item's quoted text, survives a rebuild
+    status     TEXT    NOT NULL DEFAULT 'Not started',  -- Not started / Drafting / Done / N/A
+    owner      TEXT,
+    notes      TEXT,
+    updated_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    PRIMARY KEY (company_id, notice_id, item_key)
+);
+
 CREATE TABLE IF NOT EXISTS app_feedback (     -- notes from the "Send feedback" button, kept on this computer
     id   INTEGER PRIMARY KEY AUTOINCREMENT,
     page TEXT,

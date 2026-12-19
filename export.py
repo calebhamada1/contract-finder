@@ -107,3 +107,97 @@ def pipeline_ics(company_id: int) -> str:
                 WHERE p.company_id = ? AND p.status IN ('Interested', 'Pending', 'Bidding') AND {OPEN_SQL}
                 ORDER BY o.deadline_utc""", (company_id,)).fetchall()
     return ics(rows)
+
+
+# ---- Excel (.xlsx) -------------------------------------------------------------------
+# An .xlsx file is a zip of small XML files. Writing the few we need with the standard library keeps
+# the app free of a spreadsheet dependency. Text is stored inline; the header row is bold, frozen and
+# filterable, and long text wraps.
+
+def _col(n: int) -> str:
+    """0 -> 'A', 25 -> 'Z', 26 -> 'AA'."""
+    s = ""
+    n += 1
+    while n:
+        n, r = divmod(n - 1, 26)
+        s = chr(65 + r) + s
+    return s
+
+
+def _cell(ref: str, value, style: int) -> str:
+    from xml.sax.saxutils import escape
+    if isinstance(value, bool) or value is None:
+        value = "" if value is None else ("Yes" if value else "No")
+    if isinstance(value, (int, float)):
+        return f'<c r="{ref}" s="{style}"><v>{value}</v></c>'
+    text = escape(str(value)).replace("\r", "")
+    text = "".join(ch for ch in text if ch in "\t\n" or ord(ch) >= 32)   # XML can't hold control characters
+    return f'<c r="{ref}" s="{style}" t="inlineStr"><is><t xml:space="preserve">{text[:32000]}</t></is></c>'
+
+
+def _sheet(header: list, rows: list) -> str:
+    widths = []
+    for i in range(len(header)):
+        longest = max([len(str(header[i]))] + [len(str(r[i])) for r in rows if i < len(r)] or [8])
+        widths.append(max(8, min(60, longest + 2)))
+    cols = "".join(f'<col min="{i + 1}" max="{i + 1}" width="{w}" customWidth="1"/>' for i, w in enumerate(widths))
+    out = [f'<row r="1">' + "".join(_cell(f"{_col(i)}1", h, 1) for i, h in enumerate(header)) + "</row>"]
+    for n, r in enumerate(rows, 2):
+        out.append(f'<row r="{n}">' + "".join(_cell(f"{_col(i)}{n}", v, 2) for i, v in enumerate(r)) + "</row>")
+    last = f"{_col(len(header) - 1)}{len(rows) + 1}"
+    return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">'
+            '<sheetViews><sheetView workbookViewId="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" '
+            'state="frozen"/></sheetView></sheetViews>'
+            f'<cols>{cols}</cols><sheetData>{"".join(out)}</sheetData>'
+            f'<autoFilter ref="A1:{last}"/></worksheet>')
+
+
+def xlsx(sheets: list[tuple[str, list, list]]) -> bytes:
+    """An Excel workbook from [(sheet name, header row, rows)]. Returns the file's bytes."""
+    import zipfile
+    from xml.sax.saxutils import escape
+    ns = "http://schemas.openxmlformats.org"
+    names = [escape(n[:31]) for n, _, _ in sheets]
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("[Content_Types].xml",
+                   '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+                   f'<Types xmlns="{ns}/package/2006/content-types">'
+                   '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+                   '<Default Extension="xml" ContentType="application/xml"/>'
+                   '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'
+                   '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'
+                   + "".join(f'<Override PartName="/xl/worksheets/sheet{i}.xml" ContentType="application/vnd.'
+                             'openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'
+                             for i in range(1, len(sheets) + 1)) + "</Types>")
+        z.writestr("_rels/.rels",
+                   f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="{ns}/package/2006/relationships">'
+                   f'<Relationship Id="rId1" Type="{ns}/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'
+                   "</Relationships>")
+        z.writestr("xl/workbook.xml",
+                   f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="{ns}/spreadsheetml/2006/main" '
+                   f'xmlns:r="{ns}/officeDocument/2006/relationships"><sheets>'
+                   + "".join(f'<sheet name="{n}" sheetId="{i}" r:id="rId{i}"/>' for i, n in enumerate(names, 1))
+                   + "</sheets></workbook>")
+        z.writestr("xl/_rels/workbook.xml.rels",
+                   f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="{ns}/package/2006/relationships">'
+                   + "".join(f'<Relationship Id="rId{i}" Type="{ns}/officeDocument/2006/relationships/worksheet" '
+                             f'Target="worksheets/sheet{i}.xml"/>' for i in range(1, len(sheets) + 1))
+                   + f'<Relationship Id="rId{len(sheets) + 1}" Type="{ns}/officeDocument/2006/relationships/styles" '
+                     'Target="styles.xml"/></Relationships>')
+        # Styles: 0 default, 1 bold header with a light fill, 2 wrapped text aligned to the top.
+        z.writestr("xl/styles.xml",
+                   f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="{ns}/spreadsheetml/2006/main">'
+                   '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>'
+                   '<font><b/><sz val="11"/><name val="Calibri"/></font></fonts>'
+                   '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'
+                   '<fill><patternFill patternType="solid"><fgColor rgb="FFE8EEF7"/></patternFill></fill></fills>'
+                   '<borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs>'
+                   '<cellXfs count="3"><xf/>'
+                   '<xf fontId="1" fillId="2" applyFont="1" applyFill="1"/>'
+                   '<xf applyAlignment="1"><alignment wrapText="1" vertical="top"/></xf></cellXfs>'
+                   "</styleSheet>")
+        for i, (_, header, rows) in enumerate(sheets, 1):
+            z.writestr(f"xl/worksheets/sheet{i}.xml", _sheet(header, rows))
+    return buf.getvalue()

@@ -78,7 +78,7 @@ for i, r in enumerate(rows, 1):
     c1.markdown(f"**{i}**")
     with c2:
         company_link(r["name"])
-    c3.progress(min(1.0, r["amount"] / top) if top else 0.0, text=money(r["amount"]))
+    c3.progress(min(1.0, r["amount"] / top) if top else 0.0, text=money(r["amount"]).replace("$", "\\$"))
 
 with st.expander("How to use this"):
     st.markdown(

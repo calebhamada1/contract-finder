@@ -13,7 +13,8 @@ digest. The owner is new to coding: keep code simple, commented on the *why*, an
 
 - `app.py`: navigation, logging, last-visit tracking, a last-resort error catcher around every page.
 - `views/`: one file per page: `matches.py` (dashboard), `market.py`, `postings.py`, `search.py`, `detail.py`
-  (posting page, hidden from nav), `pipeline_board.py`, `recompetes.py`, `forecasts.py`, `digest.py`, `profile.py`, `how_scoring.py`, `about.py`.
+  (posting page, hidden from nav), `pipeline_board.py`, `recompetes.py`, `competitors.py` (`?name=` opens a
+  company profile), `forecasts.py`, `digest.py`, `profile.py`, `how_scoring.py`, `about.py`.
 - `ui.py` (CSS, cards, badges, deadline pills, quick actions), `list_ui.py` (filter rail, chips, result lists).
 - `db.py`: schema. `SCHEMA` is v1 (never edit it); `SCHEMA_V2` and `NEW_COLUMNS` hold every later addition.
 - `sam_pull.py` (SAM.gov API, call guard via `api_calls`), `history.py` (amendments, solicitation keys).
@@ -25,6 +26,15 @@ digest. The owner is new to coding: keep code simple, commented on the *why*, an
   button, shared `api_errors()`).
 - `qa.py` (Ask tab: Haiku answers from description + attachments, quotes verified against the text,
   `posting_questions` table, shares the daily `AI_SPEND_CAP_USD`).
+- `compliance.py` (compliance matrix: Haiku reads description + attachments in up to `MAX_PARTS` parts, items
+  keep exact quotes checked with `qa.check_quotes`, saved in `ai_results` kind `compliance`; your status/owner/notes
+  in `compliance_status` keyed by a hash of the quote so they survive a rebuild; `workbook()` uses
+  `export.xlsx`, a standard-library Excel writer). Posting page "Compliance" tab.
+- `competitors.py` / `competitors_ui.py` (likely incumbent from contract numbers named in the posting, exact
+  lookup, contracts then IDVs, or a scored match on title words/office/end date/state; who wins similar work;
+  top companies in your NAICS via USAspending's spending-by-recipient search; company profiles). All calls go
+  through `awards.post` (daily limit), cached a week in `award_cache` with `competition|`, `market|`, `company|`
+  keys. Posting page "Competition" tab (agency-wide award history sits below it).
 - `forecasts.py` (`forecasts` table; reads CSV and .xlsx with the standard library, guesses columns by
   header words, scores rows with `scoring.explain` as posting-shaped dicts, matches to postings by NAICS + title
   words). Page: `views/forecasts.py`. No live forecast API: the owner uploads files.
@@ -36,7 +46,8 @@ digest. The owner is new to coding: keep code simple, commented on the *why*, an
 - `awards.py` / `awards_ui.py` (USAspending past awards, `award_cache`), `digest.py` (email digest, outbox).
 - `listing.py` (Filters -> SQL), `queries.py` (shared open/latest/biddable SQL), `codes.py` (NAICS/PSC names
   from `data/*.csv`), `clean.py` (text clean-up), `company.py`, `pipeline.py`, `state.py`, `export.py`.
-- `daily_run.py` + `run_daily.bat`: the 7:00 AM job (pull -> score -> descriptions -> attachments -> AI briefs -> awards -> digest).
+- `daily_run.py` + `run_daily.bat`: the 7:00 AM job (pull -> score -> descriptions -> attachments -> AI briefs +
+  compliance matrices for pipeline postings -> awards + competition for pipeline postings -> digest).
 - `tests/`: pytest; `conftest.py` gives every test a fresh temp DB via `CONTRACT_FINDER_DB`.
 
 ## Run and test
@@ -73,10 +84,11 @@ After editing shared modules (`ui.py`), restart the Streamlit server; it doesn't
 9. Don't deploy, create accounts, send emails or post anything without the owner asking.
 10. Friendly errors: no stack traces in the UI; details go to `logs/app.log` (site) or `logs/daily.log` (job).
 
-## Current status (2026-12-18)
+## Current status (2026-12-19)
 
 Steps 1-8 of `OVERNIGHT_PROMPT.md` are done on branch `overnight-build` (see `PROGRESS.md` and
 `MORNING_REPORT.md`). Branch `improvements` added: attachment reading, Ask a posting, tracked-posting alerts
-+ Contracts Ending Soon, win/loss tracking, and Agency Forecasts import. Not done / later: Entity API UEI fill,
++ Contracts Ending Soon, win/loss tracking, and Agency Forecasts import (merged to main). Branch `bid-intel`
+added the Competition tab + Competitors page and the Compliance matrix. Not done / later: Entity API UEI fill,
 real per-user unsubscribe (needs accounts), and a Next.js front end for drag-and-drop
 and instant filtering.

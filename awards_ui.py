@@ -1,4 +1,4 @@
-"""The "Award history" tab on the posting page: who won similar work before."""
+"""Agency-wide award history on the posting page's Competition tab: who won work with this code at this agency."""
 
 import html
 
